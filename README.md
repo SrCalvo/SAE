@@ -1,61 +1,68 @@
 # SAE — Sistema de Acompañamiento Emocional
 
-El **Sistema de Acompañamiento Emocional (SAE)** es un proyecto en desarrollo que busca proporcionar una plataforma web segura, interactiva y compasiva para el acompañamiento socioemocional de niñas, niños y adolescentes en México, utilizando herramientas tecnológicas de apoyo y (próximamente) agentes de inteligencia artificial.
+El **Sistema de Acompañamiento Emocional (SAE)** es una plataforma web interactiva y compasiva para el acompañamiento socioemocional de niñas, niños y adolescentes de 3 a 15 años en México, construida bajo el concepto visual **"Refugio Seguro"**.
 
-> **Advertencia:** Este proyecto se encuentra en una etapa temprana (Prototipo). **El SAE no sustituye a psicólogos, terapeutas, familiares ni profesionales especializados de la salud mental.**
+🌐 **Aplicación Web Oficial:** [https://srcalvo.github.io/SAE/](https://srcalvo.github.io/SAE/)
 
-## Objetivos del Proyecto
-- Ofrecer un espacio seguro y privado para la expresión emocional.
-- Promover el bienestar psicológico desde etapas tempranas mediante herramientas de relajación y escucha empática.
-- Estructurar la interacción según las etapas del desarrollo cognitivo y emocional.
+> **Advertencia:** SAE es un prototipo digital de acompañamiento. **No sustituye a psicólogos, terapeutas, familiares ni profesionales especializados de la salud mental, ni presta atención de emergencias médicas.**
 
-## Población Objetivo
-- **Preescolar:** 3 a 5 años.
-- **Primaria:** 6 a 11 años.
-- **Secundaria:** 12 a 15 años.
+---
 
-## Estado actual del desarrollo
-Actualmente, el proyecto funciona como una aplicación web estática de una sola página (SPA). No cuenta todavía con integración autónoma de backend, persistencia de bases de datos, ni llamadas automáticas a una API de Inteligencia Artificial.
+## 🌟 Características Principales
+- **Interacción por Edades:** Experiencias adaptadas cognitiva y visualmente para 3–6, 7–11 y 12–15 años.
+- **Mascota "Lumi":** Acompañante virtual de formas suaves con animaciones contextuales y empáticas.
+- **Lluvia de Pétalos de Sakura 🌸:** Efecto decorativo de fondo en HTML5 Canvas (optimizado para móviles, configurable desde "Mi Espacio").
+- **Sistema de Personalización ("Mi Espacio"):** Temas Menta, Lavanda y Atardecer, Modo Claro/Oscuro, Estilo de Tarjetas y Accesibilidad (Texto grande, reducción de movimiento).
+- **Contención de Emergencia (SOS):** Modal independiente con acceso directo verificado a líneas oficiales (911 y Línea de la Vida 800 911 2000 en México).
+- **Herramientas de Bienestar:** Ejercicio interactivo de respiración guiada 4-4-4, diario de reflexiones y música relajante.
 
-En su estado actual, la plataforma:
-1. Recopila información del estado anímico mediante un formulario.
-2. Genera de forma local un *Prompt* (instrucción) formateado.
-3. Requiere que el usuario copie y pegue este *Prompt* en una herramienta de IA externa (como DeepSeek o ChatGPT) para obtener su mensaje de apoyo.
+---
 
-## Tecnologías detectadas
-- **Frontend Estático:** HTML5, CSS3, JavaScript (Vanilla).
-- **Integraciones de Terceros:** iFrame de Spotify (Música relajante), Google Fonts.
+## 🛠️ Arquitectura y Tecnologías
+- **Frontend Oficial (Raíz):** React 18, Vite, TypeScript, CSS Custom Properties (Design System v1) y `HashRouter` para compatibilidad total con GitHub Pages y WebView Android (Capacitor).
+- **Fuente del Frontend (`sae-app/`):** Código fuente modular basado en componentes, contexts y hooks.
+- **Backend Previsto (`/server`):** Micro-servidor FastAPI (Python) para orquestación segura del agente de IA (Nemotron) y filtro NLP/Regex de salvaguarda.
 
-## Estructura del Repositorio
-Se ha organizado el proyecto para soportar el crecimiento seguro y ordenado de sus funcionalidades:
+---
 
-```
+## 📁 Estructura del Repositorio
+
+```text
 SAE/
-├── docs/                 # Documentación del proyecto (Vision, Arquitectura, Requisitos, etc.)
-│   ├── architecture/
-│   ├── project/
-│   ├── requirements/
-│   ├── security/
-│   └── ux/
-├── assets/               # Carpeta reservada para imágenes, iconos y recursos multimedia
-├── tests/                # Carpeta reservada para futuros tests automatizados
-├── index.html            # Interfaz principal de la aplicación web
-├── script.js             # Lógica del lado del cliente
-├── styles.css            # Estilos de la aplicación web
-└── README.md             # Documentación principal
+├── assets/               # Assets compilados de la aplicación React oficial (Raíz)
+├── index.html            # Punto de entrada principal de la web pública
+├── sae-app/              # Código fuente de desarrollo en React + Vite + TypeScript
+│   ├── src/
+│   │   ├── components/   # UI Kit y estructuras de layout
+│   │   ├── contexts/     # Estado global de UI y preferencias
+│   │   ├── pages/        # Pantallas (Welcome, Dashboard, Chat, etc.)
+│   │   └── styles/       # Design Tokens y estilos
+│   ├── package.json
+│   └── vite.config.ts
+├── docs/                 # Documentación técnica, UX, arquitectura y requisitos
+├── v2/                   # Redirección automática a la raíz del sitio
+└── README.md             # Documentación principal del proyecto
 ```
 
-## Cómo ejecutar la versión actual
-Al ser una aplicación estática sin dependencias de servidor:
-1. Clona este repositorio o descarga sus archivos.
-2. Abre el archivo `index.html` en tu navegador web de preferencia.
-3. No requiere instalación de paquetes (npm/yarn) ni configuración de entorno de momento.
+---
 
-## Documentación interna
-Puedes revisar la documentación técnica y funcional detallada en la carpeta `docs/`. Destacan especialmente:
-- [Visión del Proyecto](./docs/project/vision.md)
-- [Arquitectura Actual](./docs/architecture/current-architecture.md)
-- [Principios de Seguridad](./docs/security/security-principles.md)
+## 💻 Desarrollo Local
 
-## Repositorio Original
-Este repositorio tiene como base el código público disponible en: [https://github.com/SrCalvo/SAE](https://github.com/SrCalvo/SAE).
+Para ejecutar y modificar la aplicación React en tu entorno local:
+
+```bash
+cd sae-app
+npm install
+npm run dev
+```
+
+Para compilar a producción e implementar cambios:
+
+```bash
+npm run build
+```
+
+---
+
+## 📄 Licencia
+Este proyecto es de código abierto bajo la licencia MIT.
