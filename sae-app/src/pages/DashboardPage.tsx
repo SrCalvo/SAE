@@ -8,8 +8,6 @@ const DashboardPage: React.FC = () => {
   const navigate = useNavigate();
   const { state } = useAppContext();
 
-  const isTeen = state.ageGroup === '12-15';
-
   return (
     <div style={{ marginTop: '10px' }}>
 
@@ -28,7 +26,7 @@ const DashboardPage: React.FC = () => {
       <div style={{ display: 'grid', gap: '15px' }}>
 
         <button
-          onClick={() => navigate('/emotions')}
+          onClick={() => navigate('/chat')}
           style={{
             display: 'flex',
             alignItems: 'center',
@@ -37,6 +35,32 @@ const DashboardPage: React.FC = () => {
             padding: '20px',
             borderRadius: 'var(--radius-card)',
             border: '2px solid var(--primary-color)',
+            boxShadow: '0 6px 16px rgba(77, 182, 172, 0.25)',
+            cursor: 'pointer',
+            textAlign: 'left',
+            transition: 'all var(--transition)'
+          }}
+        >
+          <span style={{ fontSize: '2.8rem' }}>🤖</span>
+          <div>
+            <div style={{ display: 'flex', alignItems: 'center', gap: '8px' }}>
+              <h3 style={{ margin: 0, fontSize: '1.25rem', color: 'var(--text-main)' }}>Asistente Personal Lumi</h3>
+              <span style={{ fontSize: '0.65rem', backgroundColor: '#81C784', color: 'white', padding: '2px 6px', borderRadius: '10px', fontWeight: 700 }}>🟢 En Línea</span>
+            </div>
+            <p style={{ margin: '4px 0 0', fontSize: '0.9rem', color: 'var(--text-muted)' }}>Conversa por escrito o dictado de voz con Lumi</p>
+          </div>
+        </button>
+
+        <button
+          onClick={() => navigate('/emotions')}
+          style={{
+            display: 'flex',
+            alignItems: 'center',
+            gap: '18px',
+            backgroundColor: 'var(--surface)',
+            padding: '20px',
+            borderRadius: 'var(--radius-card)',
+            border: '2px solid var(--secondary-color)',
             boxShadow: 'var(--shadow-soft)',
             cursor: 'pointer',
             textAlign: 'left',
@@ -46,34 +70,9 @@ const DashboardPage: React.FC = () => {
           <span style={{ fontSize: '2.8rem' }}>💬</span>
           <div>
             <h3 style={{ margin: 0, fontSize: '1.2rem', color: 'var(--text-main)' }}>Check-in Emocional</h3>
-            <p style={{ margin: '4px 0 0', fontSize: '0.9rem', color: 'var(--text-muted)' }}>Expresa cómo te sientes en este momento</p>
+            <p style={{ margin: '4px 0 0', fontSize: '0.9rem', color: 'var(--text-muted)' }}>Identifica tus emociones paso a paso</p>
           </div>
         </button>
-
-        {isTeen && (
-          <button
-            onClick={() => navigate('/chat')}
-            style={{
-              display: 'flex',
-              alignItems: 'center',
-              gap: '18px',
-              backgroundColor: 'var(--surface)',
-              padding: '20px',
-              borderRadius: 'var(--radius-card)',
-              border: '2px solid var(--secondary-color)',
-              boxShadow: 'var(--shadow-soft)',
-              cursor: 'pointer',
-              textAlign: 'left',
-              transition: 'all var(--transition)'
-            }}
-          >
-            <span style={{ fontSize: '2.8rem' }}>📝</span>
-            <div>
-              <h3 style={{ margin: 0, fontSize: '1.2rem', color: 'var(--text-main)' }}>Conversar con Lumi</h3>
-              <p style={{ margin: '4px 0 0', fontSize: '0.9rem', color: 'var(--text-muted)' }}>Platica libremente en un entorno de prueba</p>
-            </div>
-          </button>
-        )}
 
         <button
           onClick={() => navigate('/activities')}
@@ -94,7 +93,7 @@ const DashboardPage: React.FC = () => {
           <span style={{ fontSize: '2.8rem' }}>🧘‍♂️</span>
           <div>
             <h3 style={{ margin: 0, fontSize: '1.2rem', color: 'var(--text-main)' }}>Actividades & Respiración</h3>
-            <p style={{ margin: '4px 0 0', fontSize: '0.9rem', color: 'var(--text-muted)' }}>Pausas guiadas, música y lecturas de apoyo</p>
+            <p style={{ margin: '4px 0 0', fontSize: '0.9rem', color: 'var(--text-muted)' }}>Pausas guiadas, Lo-Fi y Google Académico</p>
           </div>
         </button>
 

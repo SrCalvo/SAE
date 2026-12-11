@@ -5,6 +5,7 @@ import { Lumi } from '../components/ui/Lumi';
 import { Button } from '../components/ui/Button';
 import { VoiceInput } from '../components/ui/VoiceInput';
 import { TextToSpeech } from '../components/ui/TextToSpeech';
+import { useAppContext } from '../contexts/AppContext';
 
 interface Message {
   id: number;
@@ -12,17 +13,33 @@ interface Message {
   sender: 'user' | 'lumi';
 }
 
-const DEMO_RESPONSES = [
-  "Te escucho con atención. Hablar de lo que sentimos es muy valioso.",
-  "Entiendo lo que me dices. Recuerda que no tienes que resolver todo de golpe.",
-  "Gracias por compartir esto conmigo. ¿Te gustaría intentar un ejercicio de respiración en la sección de actividades?",
+const CHIP_SUGGESTIONS = [
+  { label: '💡 Manejar la rabia', prompt: '¿Cómo puedo manejar la rabia o frustración?' },
+  { label: '🧘 Ansiedad escolar', prompt: 'Tengo mucha ansiedad por la escuela o exámenes' },
+  { label: '🤝 Hacer amigos', prompt: 'Siento que me cuesta trabajo hacer amigos' },
+  { label: '✨ Platicar mi día', prompt: 'Solo quiero platicar sobre cómo estuvo mi día' }
+];
+
+const RESPONSES_BY_KEYWORD: Record<string, string> = {
+  rabia: "Sentir rabia o enojo es totalmente natural. Una buena técnica es hacer una pausa de 10 segundos, apretar los puños y luego soltarlos lentamente mientras exhalas.",
+  frustración: "La frustración nos avisa que algo no salió como esperábamos. Está bien hacer una pausa y volver a intentarlo cuando tu mente esté más tranquila.",
+  ansiedad: "Cuando sientas ansiedad, intenta la técnica del 'Anclaje': nombra 3 cosas que veas a tu alrededor y haz 3 respiraciones profundas.",
+  amigos: "Construir amistades toma tiempo. Ser amable, escuchar con atención y compartir pequeños momentos es un gran comienzo.",
+  día: "Me alegra mucho que quieras compartir tu día conmigo. Platícame, ¿cuál fue el momento más especial o tranquilo de hoy?"
+};
+
+const DEFAULT_RESPONSES = [
+  "Te escucho con mucha atención. Expresar lo que sientes es un gran paso.",
+  "Entiendo lo que me dices. Recuerda que no tienes que resolver todo al mismo tiempo.",
+  "Gracias por compartir esto conmigo. ¿Te gustaría realizar un ejercicio de respiración en la sección de actividades?",
   "Es totalmente válido sentirse así. Estoy aquí para acompañarte mientras ordenas tus pensamientos."
 ];
 
 const ChatPage: React.FC = () => {
   const navigate = useNavigate();
+  const { state, updateState } = useAppContext();
   const [messages, setMessages] = useState<Message[]>([
-    { id: 1, text: '¡Hola! Soy Lumi. Este es un espacio tranquilo donde puedes platicar lo que quieras (escribiendo o hablando por micrófono).', sender: 'lumi' }
+    { id: 1, text: `¡Hola! Soy Lumi, tu asistente socioemocional. Puedes escribirme, usar el micrófono o elegir un tema de abajo.`, sender: 'lumi' }
   ]);
   const [input, setInput] = useState('');
   const [isTyping, setIsTyping] = useState(false);
@@ -35,30 +52,45 @@ const ChatPage: React.FC = () => {
     }
   }, [messages, isTyping]);
 
-  const handleSend = () => {
-    if (!input.trim() || isTyping) return;
+  const sendPromptText = (userText: string) => {
+    if (!userText.trim() || isTyping) return;
 
-    const userText = input.trim();
-    const newMsg: Message = { id: Date.now(), text: userText, sender: 'user' };
-
+    const newMsg: Message = { id: Date.now(), text: userText.trim(), sender: 'user' };
     setMessages(prev => [...prev, newMsg]);
     setInput('');
     setIsTyping(true);
     setLumiState('listening');
 
+    // Determine smart response
+    let matchedReply = '';
+    const lower = userText.toLowerCase();
+    for (const key of Object.keys(RESPONSES_BY_KEYWORD)) {
+      if (lower.includes(key)) {
+        matchedReply = RESPONSES_BY_KEYWORD[key];
+        break;
+      }
+    }
+    if (!matchedReply) {
+      matchedReply = DEFAULT_RESPONSES[Math.floor(Math.random() * DEFAULT_RESPONSES.length)];
+    }
+
     // Simulate AI response delay
     setTimeout(() => {
-      const randomReply = DEMO_RESPONSES[Math.floor(Math.random() * DEMO_RESPONSES.length)];
-      setMessages(prev => [...prev, {
-        id: Date.now(),
-        text: randomReply,
-        sender: 'lumi'
-      }]);
+      const replyMsg: Message = { id: Date.now(), text: matchedReply, sender: 'lumi' };
+      setMessages(prev => [...prev, replyMsg]);
       setIsTyping(false);
       setLumiState('empathy');
 
+      // Auto-read voice if enabled
+      if (state.autoReadVoice && 'speechSynthesis' in window) {
+        window.speechSynthesis.cancel();
+        const utterance = new SpeechSynthesisUtterance(matchedReply);
+        utterance.lang = 'es-MX';
+        window.speechSynthesis.speak(utterance);
+      }
+
       setTimeout(() => setLumiState('default'), 3000);
-    }, 1400);
+    }, 1200);
   };
 
   const handleVoiceTranscript = (transcriptText: string) => {
@@ -69,26 +101,45 @@ const ChatPage: React.FC = () => {
   return (
     <Card style={{ padding: 0, height: '78dvh', display: 'flex', flexDirection: 'column', overflow: 'hidden', marginTop: '10px' }}>
 
-      {/* Header with Lumi Hero Card styling */}
+      {/* Header with Lumi Hero Identity styling */}
       <div style={{ padding: '12px 18px', borderBottom: '2px solid var(--bg-secondary)', backgroundColor: 'var(--surface)', display: 'flex', alignItems: 'center', justifyContent: 'space-between' }}>
         <Button variant="back" onClick={() => navigate('/dashboard')} style={{ margin: 0, padding: 0 }}>⬅ Volver</Button>
 
         <div style={{ display: 'flex', alignItems: 'center', gap: '10px' }}>
           <Lumi size="mini" state={lumiState} />
           <div>
-            <span style={{ fontWeight: 700, fontSize: '1.05rem', color: 'var(--text-main)', display: 'block' }}>Lumi</span>
-            <span style={{ fontSize: '0.75rem', color: 'var(--primary-color)', fontWeight: 600 }}>Acompañante Virtual</span>
+            <div style={{ display: 'flex', alignItems: 'center', gap: '6px' }}>
+              <span style={{ fontWeight: 700, fontSize: '1.05rem', color: 'var(--text-main)' }}>Lumi</span>
+              <span style={{ fontSize: '0.65rem', backgroundColor: '#81C784', color: 'white', padding: '2px 6px', borderRadius: '10px', fontWeight: 700 }}>🟢 En línea</span>
+            </div>
+            <span style={{ fontSize: '0.75rem', color: 'var(--primary-color)', fontWeight: 600 }}>Asistente Socioemocional</span>
           </div>
         </div>
 
-        <span style={{ fontSize: '0.75rem', backgroundColor: 'var(--bg-secondary)', padding: '4px 8px', borderRadius: '8px', color: 'var(--text-muted)' }}>
-          Demo
-        </span>
+        <button
+          onClick={() => updateState({ autoReadVoice: !state.autoReadVoice })}
+          title={state.autoReadVoice ? 'Auto-lectura por voz Activada' : 'Activar Auto-lectura por voz'}
+          style={{
+            backgroundColor: state.autoReadVoice ? 'var(--primary-color)' : 'var(--bg-secondary)',
+            color: state.autoReadVoice ? 'var(--primary-text)' : 'var(--text-main)',
+            border: 'none',
+            padding: '6px 10px',
+            borderRadius: '12px',
+            fontSize: '0.8rem',
+            fontWeight: 600,
+            cursor: 'pointer',
+            display: 'flex',
+            alignItems: 'center',
+            gap: '4px'
+          }}
+        >
+          🔊 {state.autoReadVoice ? 'Voz On' : 'Voz Off'}
+        </button>
       </div>
 
-      {/* Demo Mode Notice Banner */}
+      {/* Notice Banner */}
       <div style={{ backgroundColor: 'var(--bg-secondary)', padding: '6px 12px', textAlign: 'center', fontSize: '0.8rem', color: 'var(--text-muted)' }}>
-        ℹ️ Modo Demostración Ilustrativa: Respuestas simuladas. Puedes escribir o usar el micrófono.
+        ℹ️ Asistente Virtual en Modo Demostración Ilustrativa.
       </div>
 
       {/* Messages Feed */}
@@ -136,7 +187,33 @@ const ChatPage: React.FC = () => {
         )}
       </div>
 
-      {/* Input Field with Mic Button */}
+      {/* Suggestion Chips */}
+      {messages.length <= 3 && !isTyping && (
+        <div style={{ padding: '8px 12px', backgroundColor: 'var(--bg-secondary)', display: 'flex', gap: '8px', overflowX: 'auto' }}>
+          {CHIP_SUGGESTIONS.map((chip, idx) => (
+            <button
+              key={idx}
+              onClick={() => sendPromptText(chip.prompt)}
+              style={{
+                backgroundColor: 'var(--surface)',
+                border: '1px solid var(--primary-color)',
+                borderRadius: '16px',
+                padding: '6px 12px',
+                fontSize: '0.82rem',
+                fontWeight: 600,
+                color: 'var(--text-main)',
+                cursor: 'pointer',
+                whiteSpace: 'nowrap',
+                transition: 'transform 0.2s'
+              }}
+            >
+              {chip.label}
+            </button>
+          ))}
+        </div>
+      )}
+
+      {/* Input Area */}
       <div style={{ display: 'flex', padding: '12px 15px', gap: '8px', backgroundColor: 'var(--surface)', borderTop: '2px solid var(--bg-secondary)', alignItems: 'center' }}>
 
         <VoiceInput onTranscript={handleVoiceTranscript} />
@@ -150,7 +227,7 @@ const ChatPage: React.FC = () => {
           onKeyDown={(e) => {
             if (e.key === 'Enter' && !e.shiftKey) {
               e.preventDefault();
-              handleSend();
+              sendPromptText(input);
             }
           }}
           placeholder="Escribe o habla por micrófono..."
@@ -168,7 +245,7 @@ const ChatPage: React.FC = () => {
           }}
         />
         <button
-          onClick={handleSend}
+          onClick={() => sendPromptText(input)}
           disabled={!input.trim() || isTyping}
           style={{
             backgroundColor: input.trim() && !isTyping ? 'var(--primary-color)' : 'var(--bg-secondary)',
