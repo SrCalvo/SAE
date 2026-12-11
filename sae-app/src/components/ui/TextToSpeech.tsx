@@ -1,4 +1,4 @@
-import React, { useState, useEffect } from 'react';
+import React, { useState, useEffect, useCallback } from 'react';
 import { useAppContext } from '../../contexts/AppContext';
 
 interface TextToSpeechProps {
@@ -10,13 +10,65 @@ interface TextToSpeechProps {
 export const TextToSpeech: React.FC<TextToSpeechProps> = ({ text, className = '', size = 18 }) => {
   const [speaking, setSpeaking] = useState(false);
   const [supported, setSupported] = useState(true);
+  const [voicesLoaded, setVoicesLoaded] = useState(false);
   const { state } = useAppContext();
 
   useEffect(() => {
     if (!('speechSynthesis' in window)) {
       setSupported(false);
+      return;
+    }
+
+    const updateVoices = () => {
+      const v = window.speechSynthesis.getVoices();
+      if (v.length > 0) {
+        setVoicesLoaded(true);
+      }
+    };
+
+    updateVoices();
+    if (window.speechSynthesis.onvoiceschanged !== undefined) {
+      window.speechSynthesis.onvoiceschanged = updateVoices;
     }
   }, []);
+
+  const getFemaleSpanishVoice = useCallback(() => {
+    if (!('speechSynthesis' in window)) return null;
+    const voices = window.speechSynthesis.getVoices();
+
+    // Priority female voice search criteria
+    const femaleKeywords = [
+      'paulina', 'monica', 'sabina', 'paloma', 'luciana', 'hilda', 'dalia',
+      'margarita', 'mia', 'lupe', 'victoria', 'helena', 'elvira', 'laura',
+      'marta', 'google español', 'microsoft sabina', 'femenino', 'female', 'soft'
+    ];
+
+    // 1. First priority: Mexican Spanish female voice
+    let bestMatch = voices.find(v =>
+      (v.lang === 'es-MX' || v.lang === 'es_MX') &&
+      femaleKeywords.some(kw => v.name.toLowerCase().includes(kw))
+    );
+
+    // 2. Second priority: Any Spanish female voice
+    if (!bestMatch) {
+      bestMatch = voices.find(v =>
+        v.lang.startsWith('es') &&
+        femaleKeywords.some(kw => v.name.toLowerCase().includes(kw))
+      );
+    }
+
+    // 3. Third priority: Any Mexican Spanish voice
+    if (!bestMatch) {
+      bestMatch = voices.find(v => v.lang === 'es-MX' || v.lang === 'es_MX');
+    }
+
+    // 4. Fallback: Any Spanish voice
+    if (!bestMatch) {
+      bestMatch = voices.find(v => v.lang.startsWith('es'));
+    }
+
+    return bestMatch || null;
+  }, [voicesLoaded]);
 
   const speak = () => {
     if (!supported || !text) {
@@ -33,31 +85,19 @@ export const TextToSpeech: React.FC<TextToSpeechProps> = ({ text, className = ''
     window.speechSynthesis.cancel(); // Stop active speech
 
     const utterance = new SpeechSynthesisUtterance(text);
-    utterance.lang = 'es-MX'; // Mexican Spanish
+    utterance.lang = 'es-MX'; // Default Mexican Spanish
 
-    // Look for a female Spanish voice
-    const voices = window.speechSynthesis.getVoices();
-    const femaleVoiceNames = ['paulina', 'monica', 'sabina', 'paloma', 'luciana', 'hilda', 'dalia', 'margarita', 'google español', 'femenino', 'female', 'soft'];
-
-    let selectedVoice = voices.find(v =>
-      v.lang.startsWith('es') && femaleVoiceNames.some(name => v.name.toLowerCase().includes(name))
-    );
-
-    // Fallback to any Spanish voice if specific female voice isn't explicitly named
-    if (!selectedVoice) {
-      selectedVoice = voices.find(v => v.lang.startsWith('es'));
-    }
-
+    const selectedVoice = getFemaleSpanishVoice();
     if (selectedVoice) {
       utterance.voice = selectedVoice;
     }
 
-    // Pitch: 1.30 gives a warm, sweet, young female tone for Lumi
-    utterance.pitch = 1.30;
+    // Pitch: 1.32 creates a warm, clear, friendly female AI tone
+    utterance.pitch = 1.32;
 
-    // Speed Rate
+    // Rate: Speed control
     if (state.voiceSpeed === 'slow') {
-      utterance.rate = 0.75;
+      utterance.rate = 0.78;
     } else if (state.voiceSpeed === 'fast') {
       utterance.rate = 1.20;
     } else {
@@ -78,7 +118,7 @@ export const TextToSpeech: React.FC<TextToSpeechProps> = ({ text, className = ''
       type="button"
       onClick={speak}
       className={className}
-      title={speaking ? 'Detener voz de Lumi' : 'Escuchar voz femenina de Lumi'}
+      title={speaking ? 'Detener voz femenina de Lumi' : 'Escuchar voz femenina IA de Lumi'}
       aria-label={speaking ? 'Detener lectura' : 'Escuchar voz de Lumi'}
       style={{
         background: 'none',
@@ -97,7 +137,7 @@ export const TextToSpeech: React.FC<TextToSpeechProps> = ({ text, className = ''
       }}
     >
       <span style={{ fontSize: `${size}px` }}>{speaking ? '🔊' : '🔈'}</span>
-      <span>{speaking ? 'Detener' : 'Escuchar'}</span>
+      <span>{speaking ? 'Detener' : 'Voz Femenina IA'}</span>
     </button>
   );
 };
