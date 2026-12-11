@@ -5,6 +5,7 @@ import { Lumi } from '../components/ui/Lumi';
 import { Button } from '../components/ui/Button';
 import { VoiceInput } from '../components/ui/VoiceInput';
 import { TextToSpeech } from '../components/ui/TextToSpeech';
+import { speakFemaleText } from '../utils/speech';
 import { useAppContext } from '../contexts/AppContext';
 
 interface Message {
@@ -100,12 +101,9 @@ const ChatPage: React.FC = () => {
       setIsTyping(false);
       setLumiState('empathy');
 
-      // Auto-read voice if enabled
-      if (state.autoReadVoice && 'speechSynthesis' in window) {
-        window.speechSynthesis.cancel();
-        const utterance = new SpeechSynthesisUtterance(matchedReply);
-        utterance.lang = 'es-MX';
-        window.speechSynthesis.speak(utterance);
+      // Auto-read voice using centralized female voice synthesis
+      if (state.autoReadVoice) {
+        speakFemaleText(matchedReply, state.voiceSpeed);
       }
 
       setTimeout(() => setLumiState('default'), 3000);
@@ -135,13 +133,13 @@ const ChatPage: React.FC = () => {
               <span style={{ fontWeight: 700, fontSize: '1.05rem', color: 'var(--text-main)' }}>Lumi</span>
               <span style={{ fontSize: '0.65rem', backgroundColor: '#81C784', color: 'white', padding: '2px 6px', borderRadius: '10px', fontWeight: 700 }}>🟢 En línea</span>
             </div>
-            <span style={{ fontSize: '0.75rem', color: 'var(--primary-color)', fontWeight: 600 }}>Acompañante Socioemocional</span>
+            <span style={{ fontSize: '0.75rem', color: 'var(--primary-color)', fontWeight: 600 }}>Acompañante Femenina</span>
           </div>
         </div>
 
         <button
           onClick={() => updateState({ autoReadVoice: !state.autoReadVoice })}
-          title={state.autoReadVoice ? 'Auto-lectura por voz Activada' : 'Activar Auto-lectura por voz'}
+          title={state.autoReadVoice ? 'Auto-lectura por voz femenina Activada' : 'Activar Auto-lectura por voz femenina'}
           style={{
             backgroundColor: state.autoReadVoice ? 'var(--primary-color)' : 'var(--bg-secondary)',
             color: state.autoReadVoice ? 'var(--primary-text)' : 'var(--text-main)',
@@ -169,7 +167,7 @@ const ChatPage: React.FC = () => {
 
       {/* Demo Banner */}
       <div style={{ backgroundColor: 'var(--bg-secondary)', padding: '5px 12px', textAlign: 'center', fontSize: '0.78rem', color: 'var(--text-muted)' }}>
-        ℹ️ Stream Chat UI Kit • Modo Demostración Ilustrativa
+        ℹ️ Voz Femenina de Lumi Activada • Modo Demostración Ilustrativa
       </div>
 
       {/* Stream Chat Message List */}

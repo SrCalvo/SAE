@@ -5,6 +5,7 @@ import { LofiPlayer } from '../components/ui/LofiPlayer';
 import { VoiceInput } from '../components/ui/VoiceInput';
 import { TextToSpeech } from '../components/ui/TextToSpeech';
 import { ScholarIcon, SearchIcon, ExternalLinkIcon, BookIcon } from '../components/ui/Icons';
+import { speakFemaleText } from '../utils/speech';
 import { useAppContext } from '../contexts/AppContext';
 
 const ActivitiesPage: React.FC = () => {
@@ -62,7 +63,7 @@ const ActivitiesPage: React.FC = () => {
   );
 };
 
-/* Interactive Breathing Widget with Voice Pronunciation */
+/* Interactive Breathing Widget with Female Voice Pronunciation */
 const BreathingWidget: React.FC = () => {
   const { state } = useAppContext();
   const [isActive, setIsActive] = useState(false);
@@ -70,13 +71,8 @@ const BreathingWidget: React.FC = () => {
   const [timer, setTimer] = useState(4);
 
   const speakPhase = (text: string) => {
-    if ('speechSynthesis' in window && state.motion !== 'motion-reduced') {
-      window.speechSynthesis.cancel();
-      const utterance = new SpeechSynthesisUtterance(text);
-      utterance.lang = 'es-MX';
-      utterance.rate = 0.85;
-      utterance.pitch = 1.0;
-      window.speechSynthesis.speak(utterance);
+    if (state.motion !== 'motion-reduced') {
+      speakFemaleText(text, 'slow');
     }
   };
 
@@ -124,8 +120,8 @@ const BreathingWidget: React.FC = () => {
 
   return (
     <Card style={{ marginTop: '20px', textAlign: 'center' }}>
-      <h3 style={{ marginBottom: '10px' }}>🌬️ Respiración Guiada con Voz de Lumi (4-4-4)</h3>
-      <p style={{ fontSize: '0.9rem', marginBottom: '20px' }}>Inhala paz, exhala tensión. Escucha las instrucciones en voz alta.</p>
+      <h3 style={{ marginBottom: '10px' }}>🌬️ Respiración Guiada por la Voz de Lumi (4-4-4)</h3>
+      <p style={{ fontSize: '0.9rem', marginBottom: '20px' }}>Inhala paz, exhala tensión. Escucha las instrucciones en voz femenina suave.</p>
 
       <div style={{ display: 'flex', justifyContent: 'center', margin: '20px 0' }}>
         <div
@@ -150,7 +146,7 @@ const BreathingWidget: React.FC = () => {
       </div>
 
       <Button onClick={toggleBreathing} variant={isActive ? 'outline' : 'primary'}>
-        {isActive ? 'Detener Ejercicio' : 'Comenzar Respiración con Voz'}
+        {isActive ? 'Detener Ejercicio' : 'Comenzar Respiración con Voz Femenina'}
       </Button>
     </Card>
   );
