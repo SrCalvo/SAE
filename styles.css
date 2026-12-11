@@ -273,6 +273,7 @@ p {
     max-width: 300px;
     margin: 10px auto;
     box-shadow: 0 4px 6px rgba(0,0,0,0.1);
+    text-decoration: none;
 }
 .btn:hover, .btn:focus {
     transform: translateY(-2px);
@@ -287,6 +288,211 @@ p {
 }
 .btn.btn-outline:hover {
     background-color: var(--bg-secondary);
+}
+.btn-back {
+    background: none;
+    border: none;
+    color: var(--text-muted);
+    font-family: 'Poppins', sans-serif;
+    font-size: 1rem;
+    cursor: pointer;
+    padding: 10px 0;
+    margin-bottom: 10px;
+    display: inline-block;
+}
+.btn-back:hover {
+    color: var(--primary-color);
+    text-decoration: underline;
+}
+
+/* Chat UI */
+.chat-container {
+    display: flex;
+    flex-direction: column;
+    height: 70dvh;
+    padding: 0;
+    overflow: hidden;
+}
+.chat-header {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    padding: 15px 20px;
+    border-bottom: 2px solid var(--bg-secondary);
+    background-color: var(--surface);
+    border-radius: var(--radius-card) var(--radius-card) 0 0;
+}
+.chat-lumi-identity {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    font-weight: 600;
+    color: var(--text-main);
+}
+.lumi-mini {
+    width: 32px;
+    height: 32px;
+    background-color: var(--primary-color);
+    border-radius: 40% 60% 70% 30% / 40% 50% 60% 50%;
+    position: relative;
+}
+.lumi-mini::before, .lumi-mini::after {
+    content: '';
+    position: absolute;
+    width: 4px;
+    height: 4px;
+    background-color: var(--primary-text);
+    border-radius: 50%;
+    top: 12px;
+}
+.lumi-mini::before { left: 8px; }
+.lumi-mini::after { right: 8px; }
+
+.chat-messages {
+    flex-grow: 1;
+    padding: 20px;
+    overflow-y: auto;
+    display: flex;
+    flex-direction: column;
+    gap: 15px;
+    background-color: var(--bg-primary);
+}
+.chat-bubble {
+    max-width: 80%;
+    padding: 12px 16px;
+    font-size: 1rem;
+    line-height: 1.4;
+    animation: fadeIn 0.3s ease-in-out;
+}
+.lumi-bubble {
+    align-self: flex-start;
+    background-color: var(--bg-secondary);
+    color: var(--text-main);
+    border-radius: var(--radius-md) var(--radius-md) var(--radius-md) 4px;
+}
+.user-bubble {
+    align-self: flex-end;
+    background-color: var(--primary-color);
+    color: var(--primary-text);
+    border-radius: var(--radius-md) var(--radius-md) 4px var(--radius-md);
+}
+
+.chat-input-area {
+    display: flex;
+    padding: 15px;
+    gap: 10px;
+    background-color: var(--surface);
+    border-top: 2px solid var(--bg-secondary);
+    border-radius: 0 0 var(--radius-card) var(--radius-card);
+    align-items: center;
+}
+.chat-input-area textarea {
+    flex-grow: 1;
+    border: 2px solid var(--bg-secondary);
+    border-radius: var(--radius-btn);
+    padding: 12px 20px;
+    resize: none;
+    font-family: 'Poppins', sans-serif;
+    font-size: 1rem;
+    background-color: var(--bg-primary);
+    color: var(--text-main);
+}
+.chat-input-area textarea:focus {
+    outline: none;
+    border-color: var(--primary-color);
+}
+.btn-send {
+    background-color: var(--primary-color);
+    color: var(--primary-text);
+    border: none;
+    border-radius: 50%;
+    width: 48px;
+    height: 48px;
+    font-size: 1.2rem;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    cursor: pointer;
+    transition: transform var(--transition);
+}
+.btn-send:hover {
+    transform: scale(1.05);
+}
+
+/* Modal SOS */
+.modal {
+    position: fixed;
+    top: 0; left: 0; right: 0; bottom: 0;
+    background-color: rgba(0,0,0,0.6);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    z-index: 999;
+    padding: 20px;
+}
+.modal.hidden {
+    display: none;
+}
+.card-sos {
+    background-color: var(--surface);
+    border-radius: var(--radius-card);
+    padding: 40px 30px;
+    max-width: 500px;
+    width: 100%;
+    text-align: center;
+    box-shadow: 0 10px 30px rgba(0,0,0,0.2);
+}
+.btn-sos-primary {
+    background-color: var(--alert-color);
+    color: white;
+}
+.btn-sos-primary:hover {
+    background-color: #d32f2f;
+}
+.sos-actions {
+    display: flex;
+    flex-direction: column;
+    gap: 15px;
+}
+
+/* Dashboard Grid */
+.action-grid {
+    display: grid;
+    grid-template-columns: 1fr;
+    gap: 15px;
+    margin-top: 20px;
+}
+.action-card {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    background-color: var(--primary-color);
+    color: var(--primary-text);
+    padding: 20px;
+    border-radius: var(--radius-card);
+    border: none;
+    cursor: pointer;
+    font-family: 'Poppins', sans-serif;
+    font-size: 1.1rem;
+    font-weight: 600;
+    transition: all var(--transition);
+}
+.action-card:hover {
+    transform: translateY(-2px);
+    box-shadow: 0 6px 15px rgba(0,0,0,0.1);
+}
+.action-card.outline {
+    background-color: transparent;
+    border: 2px solid var(--primary-color);
+    color: var(--text-main);
+}
+.action-card.outline:hover {
+    background-color: var(--bg-secondary);
+}
+.emoji-xl {
+    font-size: 2.5rem;
+    margin-bottom: 10px;
 }
 
 /* Formularios Antiguos Adaptados */
@@ -435,5 +641,8 @@ body[data-age="12-15"] .hide-for-teens { display: none !important; }
     }
     .container {
         padding-bottom: 100px; /* Space for the bottom navbar */
+    }
+    .chat-container {
+        height: 80dvh; /* Maximize space for chat on mobile */
     }
 }

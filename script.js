@@ -5,6 +5,7 @@ document.addEventListener('DOMContentLoaded', function() {
         age: document.getElementById('screen-age'),
         dashboard: document.getElementById('screen-dashboard'),
         emotions: document.getElementById('screen-emotions'),
+        chat: document.getElementById('screen-chat'),
         activities: document.getElementById('screen-activities'),
         settings: document.getElementById('screen-settings')
     };
@@ -22,6 +23,7 @@ document.addEventListener('DOMContentLoaded', function() {
     const btnStartSae = document.getElementById('btn-start-sae');
     const ageButtons = document.querySelectorAll('#age-selector .select-card');
     const btnToEmotions = document.getElementById('btn-to-emotions');
+    const btnToChat = document.getElementById('btn-to-chat');
     const btnToActivities = document.getElementById('btn-to-activities-dash');
     const aliasInput = document.getElementById('alias-input');
     const greetingTitle = document.getElementById('greeting-title');
@@ -35,6 +37,15 @@ document.addEventListener('DOMContentLoaded', function() {
     const emotionCards = document.querySelectorAll('.btn-emotion');
     const hiddenMood = document.getElementById('mood');
     const btnKidsFinish = document.getElementById('btn-kids-finish');
+
+    // Botones de Regreso
+    document.getElementById('btn-back-from-emotions').addEventListener('click', () => showScreen('dashboard'));
+    document.getElementById('btn-back-from-chat').addEventListener('click', () => showScreen('dashboard'));
+
+    // Modal SOS
+    const modalSos = document.getElementById('modal-sos');
+    const btnCloseSos = document.getElementById('btn-close-sos');
+    const btnSosAdult = document.getElementById('btn-sos-adult');
 
     // 3. Estado de la Aplicación
     let appState = {
@@ -109,10 +120,19 @@ document.addEventListener('DOMContentLoaded', function() {
     nav.settings.addEventListener('click', () => showScreen('settings'));
     
     nav.sos.addEventListener('click', () => {
-        alert("Simulación: En una versión real, esto pausaría la aplicación y mostraría números de emergencia y contactos de confianza.");
+        modalSos.classList.remove('hidden');
+    });
+
+    btnCloseSos.addEventListener('click', () => {
+        modalSos.classList.add('hidden');
+    });
+
+    btnSosAdult.addEventListener('click', () => {
+        alert("Simulación: En la versión final, esto enviará un mensaje directo a la persona de confianza registrada.");
     });
 
     btnToEmotions.addEventListener('click', () => showScreen('emotions'));
+    if (btnToChat) btnToChat.addEventListener('click', () => showScreen('chat'));
     btnToActivities.addEventListener('click', () => showScreen('activities'));
 
     // 6. Lógica de Edad y Alias
@@ -230,6 +250,45 @@ document.addEventListener('DOMContentLoaded', function() {
         });
         mainMessageInput.addEventListener('blur', () => {
             lumis.forEach(l => l.classList.remove('listening'));
+        });
+    }
+
+    // Lógica del Chat
+    const chatInput = document.getElementById('chat-input');
+    const btnSendChat = document.getElementById('btn-send-chat');
+    const chatMessages = document.getElementById('chat-messages');
+
+    function appendMessage(text, sender) {
+        const bubble = document.createElement('div');
+        bubble.classList.add('chat-bubble');
+        bubble.classList.add(sender === 'user' ? 'user-bubble' : 'lumi-bubble');
+        bubble.textContent = text;
+        chatMessages.appendChild(bubble);
+        chatMessages.scrollTop = chatMessages.scrollHeight;
+    }
+
+    function processChatInput() {
+        const text = chatInput.value.trim();
+        if (!text) return;
+
+        appendMessage(text, 'user');
+        chatInput.value = '';
+
+        // Simular respuesta de IA
+        lumis.forEach(l => l.classList.add('empathy'));
+        setTimeout(() => {
+            appendMessage("Te entiendo perfectamente. Aquí estoy para escucharte. ¿Te gustaría intentar un ejercicio de respiración o contarme un poco más?", 'lumi');
+            lumis.forEach(l => l.classList.remove('empathy'));
+        }, 1500);
+    }
+
+    if (btnSendChat && chatInput) {
+        btnSendChat.addEventListener('click', processChatInput);
+        chatInput.addEventListener('keypress', (e) => {
+            if (e.key === 'Enter' && !e.shiftKey) {
+                e.preventDefault();
+                processChatInput();
+            }
         });
     }
 

@@ -16,9 +16,22 @@
            <button id="nav-dashboard" aria-label="Ir al inicio" title="Inicio">🏠<span>Inicio</span></button>
            <button id="nav-activities" aria-label="Ir a actividades" title="Actividades">🎧<span>Relajar</span></button>
            <button id="nav-settings" aria-label="Mi espacio (Configuración)" title="Mi espacio">⚙️<span>Espacio</span></button>
-           <button id="nav-sos" class="btn-sos" aria-label="Ayuda rápida (Simulación)">SOS</button>
+           <button id="nav-sos" class="btn-sos" aria-label="Ayuda rápida">SOS</button>
         </div>
     </nav>
+
+    <!-- Modal SOS / Contención -->
+    <div id="modal-sos" class="modal hidden">
+        <div class="modal-content card-sos">
+            <h2 style="color: var(--alert-color);">No estás solo.</h2>
+            <p>Lo que sientes es muy importante. SAE es un programa y no puede ayudarte en una emergencia real, pero hay personas que sí pueden y quieren escucharte.</p>
+            <div class="sos-actions" style="margin-top: 20px;">
+                <a href="tel:911" class="btn btn-sos-primary">📞 Llamar al 911 (Emergencias)</a>
+                <button id="btn-sos-adult" class="btn btn-outline" style="border-color:var(--alert-color); color:var(--text-main);">👤 Avisar a mi Adulto de Confianza</button>
+            </div>
+            <button id="btn-close-sos" class="btn" style="margin-top: 20px; background-color: var(--bg-secondary); color: var(--text-main);">Volver a SAE</button>
+        </div>
+    </div>
 
     <div class="container">
         <!-- 1. Pantalla de Bienvenida -->
@@ -56,21 +69,34 @@
 
         <!-- 3. Tablero Principal -->
         <div id="screen-dashboard" class="screen hidden">
-            <div class="card" style="text-align: center;">
+            <div class="card dashboard-card">
                 <div class="lumi-container" aria-hidden="true">
                     <div class="lumi"></div>
                 </div>
                 <h1 id="greeting-title">¡Hola! Qué bueno verte.</h1>
-                <p>¿Qué te gustaría hacer hoy?</p>
-                <button id="btn-to-emotions" class="btn">Quiero contarte cómo me siento</button>
-                <button id="btn-to-activities-dash" class="btn btn-outline">Quiero hacer una actividad</button>
+                <p class="subtitle">¿Qué te gustaría hacer hoy?</p>
+                <div class="action-grid">
+                    <button id="btn-to-emotions" class="action-card">
+                        <span class="emoji-xl">💬</span>
+                        <span>Quiero contarte cómo me siento</span>
+                    </button>
+                    <button id="btn-to-chat" class="action-card hide-for-kids hide-for-tweens">
+                        <span class="emoji-xl">📝</span>
+                        <span>Quiero platicar un rato</span>
+                    </button>
+                    <button id="btn-to-activities-dash" class="action-card outline">
+                        <span class="emoji-xl">🎨</span>
+                        <span>Quiero hacer una actividad</span>
+                    </button>
+                </div>
             </div>
         </div>
 
-        <!-- 4. Cuestionario Emocional (Envuelve al formulario original adaptado) -->
+        <!-- 4. Cuestionario Emocional (Check-in) -->
         <div id="screen-emotions" class="screen hidden">
             <div class="card" id="emotion-input-area">
-                <h2>¿Cómo te sientes en este momento?</h2>
+                <button class="btn-back" id="btn-back-from-emotions">⬅ Volver</button>
+                <h2 style="margin-top:10px;">¿Cómo te sientes en este momento?</h2>
                 <div class="grid-3" id="quick-emotion-selector">
                     <button type="button" class="select-card btn-emotion" data-emotion="excelente"><span class="emoji-lg">😊</span>Feliz</button>
                     <button type="button" class="select-card btn-emotion" data-emotion="regular"><span class="emoji-lg">😐</span>Normal</button>
@@ -138,6 +164,28 @@
 
                 <div style="text-align: center; margin-top: 20px;">
                     <button id="new-request-btn" class="btn btn-outline">Volver al Tablero</button>
+                </div>
+            </div>
+        </div>
+
+        <!-- 4.5. Conversación (Chat UI - 12-15) -->
+        <div id="screen-chat" class="screen hidden">
+            <div class="chat-container card">
+                <div class="chat-header">
+                    <button class="btn-back" id="btn-back-from-chat">⬅ Volver</button>
+                    <div class="chat-lumi-identity">
+                        <div class="lumi-mini"></div>
+                        <span>Lumi</span>
+                    </div>
+                </div>
+                <div class="chat-messages" id="chat-messages">
+                    <div class="chat-bubble lumi-bubble">
+                        ¡Hola! Este es un espacio seguro. Puedes platicarme lo que necesites o simplemente estar aquí.
+                    </div>
+                </div>
+                <div class="chat-input-area">
+                    <textarea id="chat-input" rows="1" placeholder="Escribe aquí..." aria-label="Escribe tu mensaje"></textarea>
+                    <button id="btn-send-chat" class="btn-send" aria-label="Enviar mensaje">➤</button>
                 </div>
             </div>
         </div>
