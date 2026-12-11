@@ -1,11 +1,13 @@
 import React, { createContext, useContext, useState, useEffect } from 'react';
 
-type Theme = 'theme-menta' | 'theme-lavanda' | 'theme-atardecer';
+type Theme = 'theme-menta' | 'theme-lavanda' | 'theme-atardecer' | 'theme-bosque' | 'theme-noche';
 type Mode = 'light' | 'dark-mode';
 type CardStyle = 'card-suave' | 'card-compacto' | 'card-ilustrado';
 type BgStyle = 'bg-limpio' | 'bg-formas' | 'bg-ilustrado';
 type TextStyle = 'text-normal' | 'text-large';
+type FontFamily = 'font-poppins' | 'font-dyslexic';
 type MotionStyle = 'motion-normal' | 'motion-reduced';
+type VoiceSpeed = 'normal' | 'slow' | 'fast';
 type AgeGroup = 'none' | '3-6' | '7-11' | '12-15';
 
 interface AppState {
@@ -14,8 +16,11 @@ interface AppState {
   card: CardStyle;
   bg: BgStyle;
   text: TextStyle;
+  font: FontFamily;
   motion: MotionStyle;
   sakuraEnabled: boolean;
+  voiceSpeed: VoiceSpeed;
+  autoReadVoice: boolean;
   ageGroup: AgeGroup;
   alias: string;
 }
@@ -32,8 +37,11 @@ const defaultState: AppState = {
   card: 'card-suave',
   bg: 'bg-limpio',
   text: 'text-normal',
+  font: 'font-poppins',
   motion: 'motion-normal',
   sakuraEnabled: true,
+  voiceSpeed: 'normal',
+  autoReadVoice: false,
   ageGroup: 'none',
   alias: ''
 };
@@ -61,7 +69,7 @@ export const AppProvider: React.FC<{ children: React.ReactNode }> = ({ children 
     localStorage.setItem('sae-prefs', JSON.stringify(visualPrefs));
 
     // Apply classes to body
-    document.body.className = `${state.theme} ${state.mode} ${state.card} ${state.bg} ${state.text} ${state.motion}`;
+    document.body.className = `${state.theme} ${state.mode} ${state.card} ${state.bg} ${state.text} ${state.font} ${state.motion}`;
   }, [state]);
 
   const updateState = (updates: Partial<AppState>) => {

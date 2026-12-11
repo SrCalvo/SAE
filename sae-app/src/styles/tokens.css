@@ -31,6 +31,20 @@ body.theme-atardecer {
     --secondary-color: #FFE0CC;
 }
 
+/* Tema Bosque Sereno */
+body.theme-bosque {
+    --bg-secondary: #E8F5E9;
+    --primary-color: #81C784;
+    --secondary-color: #C8E6C9;
+}
+
+/* Tema Cielo Noche / Índigo */
+body.theme-noche {
+    --bg-secondary: #E8EAF6;
+    --primary-color: #9FA8DA;
+    --secondary-color: #C5CAE9;
+}
+
 /* Modo Oscuro */
 body.dark-mode {
     --bg-primary: #121212;
@@ -51,10 +65,24 @@ body.dark-mode.theme-atardecer {
 body.dark-mode.theme-menta {
     --primary-color: #00796B;
 }
+body.dark-mode.theme-bosque {
+    --primary-color: #2E7D32;
+}
+body.dark-mode.theme-noche {
+    --primary-color: #3F51B5;
+}
 
 /* Text Size Prefs */
 body.text-large {
     --font-base: 20px;
+}
+
+/* Font Family Prefs (Dyslexic / Accessible typography) */
+body.font-dyslexic {
+    font-family: 'Atkinson Hyperlegible', 'Verdana', sans-serif !important;
+    letter-spacing: 0.04em;
+    word-spacing: 0.08em;
+    line-height: 1.75;
 }
 
 /* Motion Reduce Pref */

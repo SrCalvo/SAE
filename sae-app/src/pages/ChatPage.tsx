@@ -4,6 +4,7 @@ import { Card } from '../components/ui/Card';
 import { Lumi } from '../components/ui/Lumi';
 import { Button } from '../components/ui/Button';
 import { VoiceInput } from '../components/ui/VoiceInput';
+import { TextToSpeech } from '../components/ui/TextToSpeech';
 
 interface Message {
   id: number;
@@ -108,10 +109,18 @@ const ChatPage: React.FC = () => {
                 : '18px 18px 18px 4px',
               boxShadow: '0 2px 6px rgba(0,0,0,0.04)',
               border: m.sender === 'lumi' ? '1px solid var(--bg-secondary)' : 'none',
-              animation: 'fadeIn 0.3s ease-in-out'
+              animation: 'fadeIn 0.3s ease-in-out',
+              display: 'flex',
+              flexDirection: 'column',
+              gap: '6px'
             }}
           >
-            {m.text}
+            <div>{m.text}</div>
+            {m.sender === 'lumi' && (
+              <div style={{ alignSelf: 'flex-start', marginTop: '2px' }}>
+                <TextToSpeech text={m.text} size={16} />
+              </div>
+            )}
           </div>
         ))}
 
