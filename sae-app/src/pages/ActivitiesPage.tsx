@@ -1,7 +1,8 @@
 import React, { useState, useEffect } from 'react';
 import { Card } from '../components/ui/Card';
 import { Button } from '../components/ui/Button';
-import { ScholarIcon, SearchIcon, ExternalLinkIcon, BookIcon } from '../components/ui/Icons';
+import { LofiPlayer } from '../components/ui/LofiPlayer';
+import { ScholarIcon, SearchIcon, ExternalLinkIcon, BookIcon, TeacherIcon } from '../components/ui/Icons';
 
 const ActivitiesPage: React.FC = () => {
   return (
@@ -19,7 +20,10 @@ const ActivitiesPage: React.FC = () => {
       {/* Gratitude & Reflection Card */}
       <ReflectionWidget />
 
-      {/* Google Scholar / Investigación Académica Widget */}
+      {/* Lo-Fi Music Player Widget with Options */}
+      <LofiPlayer />
+
+      {/* Google Scholar / Investigación Académica & Docente Widget */}
       <GoogleScholarWidget />
 
       {/* Wellness Reading / Advice Cards */}
@@ -32,7 +36,7 @@ const ActivitiesPage: React.FC = () => {
           <div style={{ backgroundColor: 'var(--bg-secondary)', padding: '16px', borderRadius: 'var(--radius-card)', borderLeft: '4px solid var(--primary-color)' }}>
             <h4 style={{ margin: '0 0 5px' }}>🤝 Pedir ayuda es de valientes</h4>
             <p style={{ margin: 0, fontSize: '0.9rem' }}>
-              No tienes que resolver todo tú solo. Hablar con un amigo, maestro o adulto de confianza aligera la carga.
+              No tienes que resolver todo tú solo. Hablar con un amigo, maestro, orientadora o psicólogo aligera la carga.
             </p>
           </div>
 
@@ -42,23 +46,6 @@ const ActivitiesPage: React.FC = () => {
               Las emociones son como olas: llegan, alcanzan su punto alto y luego se retiran. Ninguna tormenta dura para siempre.
             </p>
           </div>
-        </div>
-      </Card>
-
-      {/* Spotify Playlist Widget */}
-      <Card style={{ marginTop: '20px' }}>
-        <h3 style={{ marginBottom: '15px' }}>🎧 Música Relajante</h3>
-        <div style={{ borderRadius: '12px', overflow: 'hidden' }}>
-          <iframe
-            src="https://open.spotify.com/embed/playlist/37i9dQZF1EIdrY8F1us1pO?utm_source=generator"
-            width="100%"
-            height="352"
-            frameBorder="0"
-            allow="autoplay; clipboard-write; encrypted-media; fullscreen; picture-in-picture"
-            loading="lazy"
-            title="Reproductor de música relajante"
-            style={{ borderRadius: '12px', border: 'none' }}
-          />
         </div>
       </Card>
 
@@ -184,7 +171,7 @@ const ReflectionWidget: React.FC = () => {
   );
 };
 
-/* Google Scholar Research Widget */
+/* Google Scholar Research Widget for Students & Educators */
 const GoogleScholarWidget: React.FC = () => {
   const [query, setQuery] = useState('');
 
@@ -204,10 +191,10 @@ const GoogleScholarWidget: React.FC = () => {
     <Card style={{ marginTop: '20px' }}>
       <div style={{ display: 'flex', alignItems: 'center', gap: '10px', marginBottom: '10px' }}>
         <ScholarIcon size={28} color="var(--primary-color)" />
-        <h3 style={{ margin: 0 }}>Google Académico (Investigación & Escuela)</h3>
+        <h3 style={{ margin: 0 }}>Google Académico (Alumnos, Psicólogos & Maestros)</h3>
       </div>
       <p style={{ fontSize: '0.9rem', marginBottom: '15px' }}>
-        Encuentra artículos científicos, tareas y estudios académicos confiables para la escuela o investigación socioemocional.
+        Buscador académico especializado para alumnos, orientadoras, psicólogos y docentes. Encuentra investigaciones, tareas y evidencias sobre desarrollo infantil.
       </p>
 
       <form onSubmit={handleSearch} style={{ display: 'flex', gap: '10px', marginBottom: '15px' }}>
@@ -215,7 +202,7 @@ const GoogleScholarWidget: React.FC = () => {
           type="text"
           value={query}
           onChange={(e) => setQuery(e.target.value)}
-          placeholder="Ej: inteligencia emocional en adolescentes, acoso escolar..."
+          placeholder="Ej: terapia de juego, clima escolar, estrategias docente..."
           style={{
             flexGrow: 1,
             padding: '12px 16px',
@@ -234,11 +221,11 @@ const GoogleScholarWidget: React.FC = () => {
 
       <div style={{ marginTop: '15px', paddingTop: '12px', borderTop: '1px solid var(--bg-secondary)' }}>
         <span style={{ fontSize: '0.85rem', fontWeight: 600, color: 'var(--text-muted)', display: 'block', marginBottom: '8px' }}>
-          Temas recomendados de consulta:
+          Consultas rápidas para Educadores y Psicólogos:
         </span>
         <div style={{ display: 'flex', flexWrap: 'wrap', gap: '8px' }}>
           <button
-            onClick={() => handleQuickSearch('inteligencia emocional niños')}
+            onClick={() => handleQuickSearch('terapia de juego en psicologia infantil')}
             style={{
               backgroundColor: 'var(--bg-secondary)',
               border: 'none',
@@ -249,10 +236,10 @@ const GoogleScholarWidget: React.FC = () => {
               color: 'var(--text-main)'
             }}
           >
-            Inteligencia Emocional 🎓
+            Terapia de Juego 🧸
           </button>
           <button
-            onClick={() => handleQuickSearch('prevencion acoso escolar bullying')}
+            onClick={() => handleQuickSearch('intervencion orientadora escolar acoso acoso escolar')}
             style={{
               backgroundColor: 'var(--bg-secondary)',
               border: 'none',
@@ -263,10 +250,10 @@ const GoogleScholarWidget: React.FC = () => {
               color: 'var(--text-main)'
             }}
           >
-            Prevención Bullying 🛡️
+            Orientación Escolar 🏫
           </button>
           <button
-            onClick={() => handleQuickSearch('tecnicas autorregulacion emocional adolescentes')}
+            onClick={() => handleQuickSearch('desarrollo socioemocional prescolar y primaria')}
             style={{
               backgroundColor: 'var(--bg-secondary)',
               border: 'none',
@@ -277,7 +264,7 @@ const GoogleScholarWidget: React.FC = () => {
               color: 'var(--text-main)'
             }}
           >
-            Autorregulación 🧘‍♂️
+            Desarrollo Socioemocional 🧠
           </button>
         </div>
       </div>

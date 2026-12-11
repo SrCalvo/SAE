@@ -3,6 +3,7 @@ import { useNavigate } from 'react-router-dom';
 import { Card } from '../components/ui/Card';
 import { Lumi } from '../components/ui/Lumi';
 import { Button } from '../components/ui/Button';
+import { VoiceInput } from '../components/ui/VoiceInput';
 
 interface Message {
   id: number;
@@ -20,7 +21,7 @@ const DEMO_RESPONSES = [
 const ChatPage: React.FC = () => {
   const navigate = useNavigate();
   const [messages, setMessages] = useState<Message[]>([
-    { id: 1, text: '¡Hola! Soy Lumi. Este es un espacio tranquilo donde puedes platicar lo que quieras.', sender: 'lumi' }
+    { id: 1, text: '¡Hola! Soy Lumi. Este es un espacio tranquilo donde puedes platicar lo que quieras (escribiendo o hablando por micrófono).', sender: 'lumi' }
   ]);
   const [input, setInput] = useState('');
   const [isTyping, setIsTyping] = useState(false);
@@ -59,6 +60,11 @@ const ChatPage: React.FC = () => {
     }, 1400);
   };
 
+  const handleVoiceTranscript = (transcriptText: string) => {
+    setInput(prev => prev ? `${prev} ${transcriptText}` : transcriptText);
+    setLumiState('listening');
+  };
+
   return (
     <Card style={{ padding: 0, height: '78dvh', display: 'flex', flexDirection: 'column', overflow: 'hidden', marginTop: '10px' }}>
 
@@ -81,7 +87,7 @@ const ChatPage: React.FC = () => {
 
       {/* Demo Mode Notice Banner */}
       <div style={{ backgroundColor: 'var(--bg-secondary)', padding: '6px 12px', textAlign: 'center', fontSize: '0.8rem', color: 'var(--text-muted)' }}>
-        ℹ️ Modo Demostración Ilustrativa: Respuestas simuladas offline por seguridad.
+        ℹ️ Modo Demostración Ilustrativa: Respuestas simuladas. Puedes escribir o usar el micrófono.
       </div>
 
       {/* Messages Feed */}
@@ -121,8 +127,11 @@ const ChatPage: React.FC = () => {
         )}
       </div>
 
-      {/* Input Field */}
-      <div style={{ display: 'flex', padding: '12px 15px', gap: '10px', backgroundColor: 'var(--surface)', borderTop: '2px solid var(--bg-secondary)' }}>
+      {/* Input Field with Mic Button */}
+      <div style={{ display: 'flex', padding: '12px 15px', gap: '8px', backgroundColor: 'var(--surface)', borderTop: '2px solid var(--bg-secondary)', alignItems: 'center' }}>
+
+        <VoiceInput onTranscript={handleVoiceTranscript} />
+
         <textarea
           rows={1}
           value={input}
@@ -135,8 +144,8 @@ const ChatPage: React.FC = () => {
               handleSend();
             }
           }}
-          placeholder="Escribe tu mensaje aquí..."
-          aria-label="Escribe tu mensaje"
+          placeholder="Escribe o habla por micrófono..."
+          aria-label="Escribe o habla tu mensaje"
           style={{
             flexGrow: 1,
             border: '2px solid var(--bg-secondary)',

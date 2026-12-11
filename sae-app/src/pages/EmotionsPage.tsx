@@ -3,6 +3,7 @@ import { useNavigate } from 'react-router-dom';
 import { Button } from '../components/ui/Button';
 import { Card } from '../components/ui/Card';
 import { Lumi } from '../components/ui/Lumi';
+import { VoiceInput } from '../components/ui/VoiceInput';
 import { useAppContext } from '../contexts/AppContext';
 
 const NUANCED_WORDS: Record<string, string[]> = {
@@ -37,6 +38,10 @@ const EmotionsPage: React.FC = () => {
 
   const handleFinish = () => {
     setCompleted(true);
+  };
+
+  const handleVoiceTranscript = (text: string) => {
+    setNotes(prev => prev ? `${prev} ${text}` : text);
   };
 
   if (completed) {
@@ -143,14 +148,17 @@ const EmotionsPage: React.FC = () => {
 
           {!isKid && (
             <div style={{ marginBottom: '20px' }}>
-              <label style={{ display: 'block', marginBottom: '8px', fontWeight: 600 }}>
-                (Opcional) ¿Quieres escribir unas palabras sobre lo que pasó?
-              </label>
+              <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center', marginBottom: '8px' }}>
+                <label style={{ fontWeight: 600 }}>
+                  (Opcional) ¿Quieres escribir o hablar sobre lo que pasó?
+                </label>
+                <VoiceInput onTranscript={handleVoiceTranscript} />
+              </div>
               <textarea
                 rows={4}
                 value={notes}
                 onChange={(e) => setNotes(e.target.value)}
-                placeholder="Escribe lo que sientes aquí..."
+                placeholder="Escribe o presiona el micrófono para hablar..."
                 style={{
                   width: '100%',
                   padding: '14px',
