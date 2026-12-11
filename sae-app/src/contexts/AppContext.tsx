@@ -9,6 +9,7 @@ type FontFamily = 'font-poppins' | 'font-dyslexic';
 type MotionStyle = 'motion-normal' | 'motion-reduced';
 type VoiceSpeed = 'normal' | 'slow' | 'fast';
 type AgeGroup = 'none' | '3-6' | '7-11' | '12-15';
+type Gender = 'girl' | 'boy' | 'neutral';
 
 export interface CheckInContextData {
   emotion: string;
@@ -30,6 +31,7 @@ interface AppState {
   autoReadVoice: boolean;
   selectedVoiceName: string;
   ageGroup: AgeGroup;
+  gender: Gender;
   alias: string;
   activeCheckIn: CheckInContextData | null;
 }
@@ -39,6 +41,7 @@ interface AppContextType {
   updateState: (updates: Partial<AppState>) => void;
   resetSettings: () => void;
   clearCheckIn: () => void;
+  resetAppFromScratch: () => void;
 }
 
 const defaultState: AppState = {
@@ -54,6 +57,7 @@ const defaultState: AppState = {
   autoReadVoice: false,
   selectedVoiceName: '',
   ageGroup: 'none',
+  gender: 'neutral',
   alias: '',
   activeCheckIn: null
 };
@@ -92,17 +96,23 @@ export const AppProvider: React.FC<{ children: React.ReactNode }> = ({ children 
     setState(prev => ({ ...prev, activeCheckIn: null }));
   };
 
+  const resetAppFromScratch = () => {
+    localStorage.clear();
+    setState(defaultState);
+  };
+
   const resetSettings = () => {
     setState(prev => ({
       ...defaultState,
       ageGroup: prev.ageGroup,
+      gender: prev.gender,
       alias: prev.alias,
       activeCheckIn: null
     }));
   };
 
   return (
-    <AppContext.Provider value={{ state, updateState, resetSettings, clearCheckIn }}>
+    <AppContext.Provider value={{ state, updateState, resetSettings, clearCheckIn, resetAppFromScratch }}>
       {children}
     </AppContext.Provider>
   );

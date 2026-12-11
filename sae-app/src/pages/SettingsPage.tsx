@@ -1,12 +1,14 @@
 import React, { useState, useEffect } from 'react';
+import { useNavigate } from 'react-router-dom';
 import { Card } from '../components/ui/Card';
 import { Button } from '../components/ui/Button';
-import { TrashIcon, SunIcon, MoonIcon } from '../components/ui/Icons';
+import { TrashIcon, SunIcon, MoonIcon, RotateCcwIcon } from '../components/ui/Icons';
 import { useAppContext } from '../contexts/AppContext';
 import { getFemaleSpanishVoices, speakFemaleText } from '../utils/speech';
 
 const SettingsPage: React.FC = () => {
-  const { state, updateState, resetSettings, clearCheckIn } = useAppContext();
+  const navigate = useNavigate();
+  const { state, updateState, resetSettings, clearCheckIn, resetAppFromScratch } = useAppContext();
   const [clearedNotice, setClearedNotice] = useState(false);
   const [availableVoices, setAvailableVoices] = useState<SpeechSynthesisVoice[]>([]);
 
@@ -31,6 +33,11 @@ const SettingsPage: React.FC = () => {
     setTimeout(() => setClearedNotice(false), 4000);
   };
 
+  const handleResetFromScratch = () => {
+    resetAppFromScratch();
+    navigate('/age-select');
+  };
+
   const handleTestVoice = () => {
     speakFemaleText(
       "Hola, soy Lumi. Esta es mi voz femenina para acompañarte en tu día.",
@@ -44,8 +51,54 @@ const SettingsPage: React.FC = () => {
       <h2>Mi Espacio (Ajustes de diseño y accesibilidad)</h2>
       <p>Personaliza SAE para que sea tu refugio perfecto. Estos cambios solo se guardan en tu dispositivo.</p>
 
-      {/* Themes */}
+      {/* Gender Selection */}
       <div style={{ marginBottom: '30px', marginTop: '20px' }}>
+        <h3 style={{ borderBottom: '2px solid var(--bg-secondary)', paddingBottom: '10px', marginBottom: '15px' }}>👤 Identidad y Tratamiento de Lenguaje</h3>
+        <span style={{ fontSize: '0.9rem', color: 'var(--text-muted)', display: 'block', marginBottom: '12px' }}>
+          Adaptación del lenguaje de Lumi:
+        </span>
+        <div className="grid-3">
+          <button
+            type="button"
+            onClick={() => updateState({ gender: 'girl' })}
+            style={{
+              backgroundColor: state.gender === 'girl' ? '#B39DDB' : 'var(--bg-secondary)',
+              color: state.gender === 'girl' ? 'white' : 'var(--text-main)',
+              border: `2px solid ${state.gender === 'girl' ? '#7E57C2' : 'transparent'}`,
+              padding: '12px', borderRadius: 'var(--radius-card)', cursor: 'pointer', fontWeight: 700
+            }}
+          >
+            👧 Niña (Bienvenida)
+          </button>
+          <button
+            type="button"
+            onClick={() => updateState({ gender: 'boy' })}
+            style={{
+              backgroundColor: state.gender === 'boy' ? '#90CAF9' : 'var(--bg-secondary)',
+              color: state.gender === 'boy' ? '#1565C0' : 'var(--text-main)',
+              border: `2px solid ${state.gender === 'boy' ? '#1565C0' : 'transparent'}`,
+              padding: '12px', borderRadius: 'var(--radius-card)', cursor: 'pointer', fontWeight: 700
+            }}
+          >
+            👦 Niño (Bienvenido)
+          </button>
+          <button
+            type="button"
+            onClick={() => updateState({ gender: 'neutral' })}
+            style={{
+              backgroundColor: state.gender === 'neutral' ? '#80CBC4' : 'var(--bg-secondary)',
+              color: state.gender === 'neutral' ? '#004D40' : 'var(--text-main)',
+              border: `2px solid ${state.gender === 'neutral' ? '#004D40' : 'transparent'}`,
+              padding: '12px', borderRadius: 'var(--radius-card)', cursor: 'pointer', fontWeight: 700
+            }}
+          >
+            🌟 Amigo / Neutro
+          </button>
+        </div>
+      </div>
+
+      {/* Themes */}
+      <div style={{ marginBottom: '30px' }}>
         <h3 style={{ borderBottom: '2px solid var(--bg-secondary)', paddingBottom: '10px', marginBottom: '15px' }}>🎨 Temas de Color</h3>
         <div style={{ display: 'flex', gap: '15px', flexWrap: 'wrap' }}>
           <ColorBtn bg="#4DB6AC" label="Menta" sel={state.theme === 'theme-menta'} onClick={() => updateState({ theme: 'theme-menta' })} />
@@ -144,26 +197,6 @@ const SettingsPage: React.FC = () => {
         </div>
       </div>
 
-      {/* Card Style */}
-      <div style={{ marginBottom: '30px' }}>
-        <h3 style={{ borderBottom: '2px solid var(--bg-secondary)', paddingBottom: '10px', marginBottom: '15px' }}>🖼️ Estilo de Tarjetas</h3>
-        <div className="grid-3">
-          <SelectBtn text="Suave" sel={state.card === 'card-suave'} onClick={() => updateState({ card: 'card-suave' })} />
-          <SelectBtn text="Compacto" sel={state.card === 'card-compacto'} onClick={() => updateState({ card: 'card-compacto' })} />
-          <SelectBtn text="Ilustrado" sel={state.card === 'card-ilustrado'} onClick={() => updateState({ card: 'card-ilustrado' })} />
-        </div>
-      </div>
-
-      {/* Backgrounds */}
-      <div style={{ marginBottom: '30px' }}>
-        <h3 style={{ borderBottom: '2px solid var(--bg-secondary)', paddingBottom: '10px', marginBottom: '15px' }}>✨ Fondos</h3>
-        <div className="grid-3">
-          <SelectBtn text="Limpio" sel={state.bg === 'bg-limpio'} onClick={() => updateState({ bg: 'bg-limpio' })} />
-          <SelectBtn text="Formas suaves" sel={state.bg === 'bg-formas'} onClick={() => updateState({ bg: 'bg-formas' })} />
-          <SelectBtn text="Ilustrado" sel={state.bg === 'bg-ilustrado'} onClick={() => updateState({ bg: 'bg-ilustrado' })} />
-        </div>
-      </div>
-
       {/* Typography & Accessibility */}
       <div style={{ marginBottom: '30px' }}>
         <h3 style={{ borderBottom: '2px solid var(--bg-secondary)', paddingBottom: '10px', marginBottom: '15px' }}>🔤 Accesibilidad y Tipografía</h3>
@@ -184,26 +217,35 @@ const SettingsPage: React.FC = () => {
       {/* Advanced Data Clear & Privacy Section */}
       <div style={{ marginBottom: '30px', backgroundColor: 'var(--bg-secondary)', padding: '20px', borderRadius: 'var(--radius-card)' }}>
         <h3 style={{ marginBottom: '10px', display: 'flex', alignItems: 'center', gap: '8px' }}>
-          <TrashIcon size={22} color="var(--alert-color)" /> Gestión de Memoria Local & Datos
+          <TrashIcon size={22} color="var(--alert-color)" /> Configuración Avanzada & Empezar de 0
         </h3>
         <p style={{ fontSize: '0.88rem', color: 'var(--text-muted)', marginBottom: '15px' }}>
-          Para pruebas en navegador local, puedes purgar de forma inmediata todas las preferencias guardadas en tu memoria `localStorage`:
+          Si deseas reiniciar todo el sistema local para volver a ingresar la edad, si es niña o niño y el alias desde el principio:
         </p>
 
         {clearedNotice && (
           <div style={{ backgroundColor: '#81C784', color: 'white', padding: '10px', borderRadius: '8px', marginBottom: '12px', textAlign: 'center', fontWeight: 600 }}>
-            ✓ Se ha borrado toda la memoria local y reiniciado la sesión.
+            ✓ Se ha borrado toda la memoria local. Redirigiendo a registro inicial...
           </div>
         )}
 
-        <Button
-          onClick={handleClearMemory}
-          variant="outline"
-          fullWidth
-          style={{ borderColor: 'var(--alert-color)', color: 'var(--alert-color)' }}
-        >
-          Borrar Memoria Local y Reiniciar Sesión
-        </Button>
+        <div style={{ display: 'flex', flexDirection: 'column', gap: '10px' }}>
+          <Button
+            onClick={handleResetFromScratch}
+            style={{ backgroundColor: 'var(--alert-color)', color: 'white', display: 'flex', alignItems: 'center', justifyContent: 'center', gap: '8px' }}
+          >
+            <RotateCcwIcon size={20} color="white" /> Reiniciar Aplicación y Empezar de 0
+          </Button>
+
+          <Button
+            onClick={handleClearMemory}
+            variant="outline"
+            fullWidth
+            style={{ borderColor: 'var(--text-muted)', color: 'var(--text-main)' }}
+          >
+            Borrar Preferencias de Pantalla
+          </Button>
+        </div>
       </div>
 
       <Button variant="outline" onClick={resetSettings} fullWidth>

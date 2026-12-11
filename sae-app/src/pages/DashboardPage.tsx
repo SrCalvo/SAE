@@ -10,6 +10,10 @@ const DashboardPage: React.FC = () => {
   const navigate = useNavigate();
   const { state } = useAppContext();
 
+  const greetingWord = state.gender === 'girl' ? '¡Bienvenida' : state.gender === 'boy' ? '¡Bienvenido' : '¡Hola';
+  const defaultName = state.gender === 'girl' ? 'amiga' : state.gender === 'boy' ? 'amigo' : 'amigo';
+  const greeting = `${greetingWord}, ${state.alias || defaultName}!`;
+
   const dailyQuote = "Sentir cualquier emoción está bien. Darte permiso para sentirla es el primer paso para estar en paz.";
 
   return (
@@ -29,7 +33,7 @@ const DashboardPage: React.FC = () => {
       >
         <Lumi />
         <h1 id="greeting-title" style={{ fontSize: '1.9rem', marginBottom: '6px' }}>
-          ¡Hola, {state.alias || 'amigo'}!
+          {greeting}
         </h1>
         <p style={{ margin: 0, fontSize: '1.02rem', color: 'var(--text-main)' }}>
           ¿Cómo te gustaría cuidar de ti hoy?
