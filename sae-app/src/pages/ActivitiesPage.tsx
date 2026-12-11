@@ -1,6 +1,7 @@
 import React, { useState, useEffect } from 'react';
 import { Card } from '../components/ui/Card';
 import { Button } from '../components/ui/Button';
+import { ScholarIcon, SearchIcon, ExternalLinkIcon, BookIcon } from '../components/ui/Icons';
 
 const ActivitiesPage: React.FC = () => {
   return (
@@ -18,9 +19,14 @@ const ActivitiesPage: React.FC = () => {
       {/* Gratitude & Reflection Card */}
       <ReflectionWidget />
 
+      {/* Google Scholar / Investigación Académica Widget */}
+      <GoogleScholarWidget />
+
       {/* Wellness Reading / Advice Cards */}
       <Card style={{ marginTop: '20px' }}>
-        <h3 style={{ marginBottom: '15px' }}>💡 Consejos y Lecturas</h3>
+        <h3 style={{ marginBottom: '15px', display: 'flex', alignItems: 'center', gap: '8px' }}>
+          <BookIcon size={22} color="var(--primary-color)" /> Consejos y Lecturas
+        </h3>
 
         <div style={{ display: 'flex', flexDirection: 'column', gap: '12px' }}>
           <div style={{ backgroundColor: 'var(--bg-secondary)', padding: '16px', borderRadius: 'var(--radius-card)', borderLeft: '4px solid var(--primary-color)' }}>
@@ -73,7 +79,6 @@ const BreathingWidget: React.FC = () => {
       setTimer((prev) => {
         if (prev > 1) return prev - 1;
 
-        // Transition phases
         if (phase === 'Inhala...') {
           setPhase('Mantén...');
           return 4;
@@ -175,6 +180,126 @@ const ReflectionWidget: React.FC = () => {
           </Button>
         </div>
       )}
+    </Card>
+  );
+};
+
+/* Google Scholar Research Widget */
+const GoogleScholarWidget: React.FC = () => {
+  const [query, setQuery] = useState('');
+
+  const handleSearch = (e: React.FormEvent) => {
+    e.preventDefault();
+    if (!query.trim()) return;
+    const url = `https://scholar.google.com/scholar?q=${encodeURIComponent(query.trim())}&hl=es`;
+    window.open(url, '_blank', 'noopener,noreferrer');
+  };
+
+  const handleQuickSearch = (topic: string) => {
+    const url = `https://scholar.google.com/scholar?q=${encodeURIComponent(topic)}&hl=es`;
+    window.open(url, '_blank', 'noopener,noreferrer');
+  };
+
+  return (
+    <Card style={{ marginTop: '20px' }}>
+      <div style={{ display: 'flex', alignItems: 'center', gap: '10px', marginBottom: '10px' }}>
+        <ScholarIcon size={28} color="var(--primary-color)" />
+        <h3 style={{ margin: 0 }}>Google Académico (Investigación & Escuela)</h3>
+      </div>
+      <p style={{ fontSize: '0.9rem', marginBottom: '15px' }}>
+        Encuentra artículos científicos, tareas y estudios académicos confiables para la escuela o investigación socioemocional.
+      </p>
+
+      <form onSubmit={handleSearch} style={{ display: 'flex', gap: '10px', marginBottom: '15px' }}>
+        <input
+          type="text"
+          value={query}
+          onChange={(e) => setQuery(e.target.value)}
+          placeholder="Ej: inteligencia emocional en adolescentes, acoso escolar..."
+          style={{
+            flexGrow: 1,
+            padding: '12px 16px',
+            border: '2px solid var(--bg-secondary)',
+            borderRadius: 'var(--radius-btn)',
+            fontFamily: 'inherit',
+            fontSize: '0.95rem',
+            backgroundColor: 'var(--surface)',
+            color: 'var(--text-main)'
+          }}
+        />
+        <Button type="submit" style={{ padding: '12px 20px', minWidth: 'auto' }}>
+          <SearchIcon size={18} color="var(--primary-text)" />
+        </Button>
+      </form>
+
+      <div style={{ marginTop: '15px', paddingTop: '12px', borderTop: '1px solid var(--bg-secondary)' }}>
+        <span style={{ fontSize: '0.85rem', fontWeight: 600, color: 'var(--text-muted)', display: 'block', marginBottom: '8px' }}>
+          Temas recomendados de consulta:
+        </span>
+        <div style={{ display: 'flex', flexWrap: 'wrap', gap: '8px' }}>
+          <button
+            onClick={() => handleQuickSearch('inteligencia emocional niños')}
+            style={{
+              backgroundColor: 'var(--bg-secondary)',
+              border: 'none',
+              padding: '6px 12px',
+              borderRadius: '16px',
+              fontSize: '0.85rem',
+              cursor: 'pointer',
+              color: 'var(--text-main)'
+            }}
+          >
+            Inteligencia Emocional 🎓
+          </button>
+          <button
+            onClick={() => handleQuickSearch('prevencion acoso escolar bullying')}
+            style={{
+              backgroundColor: 'var(--bg-secondary)',
+              border: 'none',
+              padding: '6px 12px',
+              borderRadius: '16px',
+              fontSize: '0.85rem',
+              cursor: 'pointer',
+              color: 'var(--text-main)'
+            }}
+          >
+            Prevención Bullying 🛡️
+          </button>
+          <button
+            onClick={() => handleQuickSearch('tecnicas autorregulacion emocional adolescentes')}
+            style={{
+              backgroundColor: 'var(--bg-secondary)',
+              border: 'none',
+              padding: '6px 12px',
+              borderRadius: '16px',
+              fontSize: '0.85rem',
+              cursor: 'pointer',
+              color: 'var(--text-main)'
+            }}
+          >
+            Autorregulación 🧘‍♂️
+          </button>
+        </div>
+      </div>
+
+      <div style={{ marginTop: '15px', textAlign: 'right' }}>
+        <a
+          href="https://scholar.google.com/?hl=es"
+          target="_blank"
+          rel="noopener noreferrer"
+          style={{
+            fontSize: '0.85rem',
+            color: 'var(--primary-color)',
+            fontWeight: 600,
+            textDecoration: 'none',
+            display: 'inline-flex',
+            alignItems: 'center',
+            gap: '4px'
+          }}
+        >
+          Abrir Google Académico directo <ExternalLinkIcon size={14} color="var(--primary-color)" />
+        </a>
+      </div>
     </Card>
   );
 };
