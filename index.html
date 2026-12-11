@@ -3,137 +3,263 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Sistema de Apoyo Emocional</title>
+    <title>SAE - Sistema de Acompañamiento Emocional</title>
     <link rel="stylesheet" href="styles.css">
     <link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@400;600;700&family=Poppins:wght@300;400;600&display=swap" rel="stylesheet">
 </head>
-<body>
+<body class="theme-menta bg-limpio card-suave text-normal motion-normal" data-age="none">
+
+    <!-- Navbar Global -->
+    <nav id="main-nav" class="navbar hidden">
+        <div class="nav-brand">SAE</div>
+        <div class="nav-actions">
+           <button id="nav-dashboard" aria-label="Ir al inicio" title="Inicio">🏠<span>Inicio</span></button>
+           <button id="nav-activities" aria-label="Ir a actividades" title="Actividades">🎧<span>Relajar</span></button>
+           <button id="nav-settings" aria-label="Mi espacio (Configuración)" title="Mi espacio">⚙️<span>Espacio</span></button>
+           <button id="nav-sos" class="btn-sos" aria-label="Ayuda rápida">SOS</button>
+        </div>
+    </nav>
+
+    <!-- Modal SOS / Contención -->
+    <div id="modal-sos" class="modal hidden">
+        <div class="modal-content card-sos">
+            <h2 style="color: var(--alert-color);">No estás solo.</h2>
+            <p>Lo que sientes es muy importante. SAE es un programa y no puede ayudarte en una emergencia real, pero hay personas que sí pueden y quieren escucharte.</p>
+            <div class="sos-actions" style="margin-top: 20px;">
+                <a href="tel:911" class="btn btn-sos-primary">📞 Llamar al 911 (Emergencias)</a>
+                <button id="btn-sos-adult" class="btn btn-outline" style="border-color:var(--alert-color); color:var(--text-main);">👤 Avisar a mi Adulto de Confianza</button>
+            </div>
+            <button id="btn-close-sos" class="btn" style="margin-top: 20px; background-color: var(--bg-secondary); color: var(--text-main);">Volver a SAE</button>
+        </div>
+    </div>
+
     <div class="container">
-        <!-- Animación de Bienvenida -->
-        <div id="welcome-screen" class="welcome-screen">
-            <div class="welcome-content">
-                <h1 class="welcome-title">Bienvenido al Sistema de Apoyo</h1>
-                <p class="welcome-text">Estamos aquí para escucharte y apoyarte en lo que necesites.</p>
-                <div class="heart-animation">❤️</div>
-                <button id="start-btn" class="btn">Comenzar</button>
+        <!-- 1. Pantalla de Bienvenida -->
+        <div id="screen-welcome" class="screen active" style="text-align: center;">
+            <div class="lumi-container" aria-hidden="true">
+                <div class="lumi"></div>
+            </div>
+            <h1 class="welcome-title">Bienvenido a SAE</h1>
+            <p class="welcome-text">Soy tu acompañante virtual. No soy un doctor ni una persona real, pero estoy aquí para escucharte, ayudarte a respirar y acompañarte.</p>
+            <p class="welcome-text"><strong>Recuerda:</strong> Si necesitas ayuda humana urgente, siempre podrás pedir auxilio.</p>
+            <button id="btn-to-age" class="btn">Comenzar</button>
+        </div>
+
+        <!-- 2. Pantalla de Edad -->
+        <div id="screen-age" class="screen hidden" style="text-align: center;">
+            <h2>Primero, vamos a configurar tu espacio</h2>
+            <div class="form-group" style="max-width: 400px; margin: 0 auto 20px; text-align: left;">
+                <label for="alias-input">¿Cómo te gustaría llamarte aquí? (Opcional)</label>
+                <input type="text" id="alias-input" placeholder="Tu alias, apodo o nombre inventado" autocomplete="off">
+            </div>
+            <h3>Selecciona tu edad:</h3>
+            <div class="grid-3" id="age-selector">
+                <button class="select-card" data-val="3-6" aria-label="De 3 a 6 años">
+                    <span class="emoji-lg">🧸</span>3 a 6 años
+                </button>
+                <button class="select-card" data-val="7-11" aria-label="De 7 a 11 años">
+                    <span class="emoji-lg">🎒</span>7 a 11 años
+                </button>
+                <button class="select-card" data-val="12-15" aria-label="De 12 a 15 años">
+                    <span class="emoji-lg">📱</span>12 a 15 años
+                </button>
+            </div>
+            <button id="btn-start-sae" class="btn" disabled>Continuar</button>
+        </div>
+
+        <!-- 3. Tablero Principal -->
+        <div id="screen-dashboard" class="screen hidden">
+            <div class="card dashboard-card">
+                <div class="lumi-container" aria-hidden="true">
+                    <div class="lumi"></div>
+                </div>
+                <h1 id="greeting-title">¡Hola! Qué bueno verte.</h1>
+                <p class="subtitle">¿Qué te gustaría hacer hoy?</p>
+                <div class="action-grid">
+                    <button id="btn-to-emotions" class="action-card">
+                        <span class="emoji-xl">💬</span>
+                        <span>Quiero contarte cómo me siento</span>
+                    </button>
+                    <button id="btn-to-chat" class="action-card hide-for-kids hide-for-tweens">
+                        <span class="emoji-xl">📝</span>
+                        <span>Quiero platicar un rato</span>
+                    </button>
+                    <button id="btn-to-activities-dash" class="action-card outline">
+                        <span class="emoji-xl">🎨</span>
+                        <span>Quiero hacer una actividad</span>
+                    </button>
+                </div>
             </div>
         </div>
 
-        <!-- Contenido Principal -->
-        <div id="main-content" class="main-content hidden">
-            <header>
-                <h1>Sistema de Apoyo Emocional</h1>
-                <div class="quote-of-the-day">
-                    <h3>Frase del día</h3>
-                    <p id="daily-quote">"La vida es 10% lo que te ocurre y 90% cómo reaccionas a ello."</p>
+        <!-- 4. Cuestionario Emocional (Check-in) -->
+        <div id="screen-emotions" class="screen hidden">
+            <div class="card" id="emotion-input-area">
+                <button class="btn-back" id="btn-back-from-emotions">⬅ Volver</button>
+                <h2 style="margin-top:10px;">¿Cómo te sientes en este momento?</h2>
+                <div class="grid-3" id="quick-emotion-selector">
+                    <button type="button" class="select-card btn-emotion" data-emotion="excelente"><span class="emoji-lg">😊</span>Feliz</button>
+                    <button type="button" class="select-card btn-emotion" data-emotion="regular"><span class="emoji-lg">😐</span>Normal</button>
+                    <button type="button" class="select-card btn-emotion" data-emotion="mal"><span class="emoji-lg">😢</span>Triste</button>
+                    <button type="button" class="select-card btn-emotion" data-emotion="enojado"><span class="emoji-lg">😠</span>Enojado</button>
+                    <button type="button" class="select-card btn-emotion" data-emotion="miedo"><span class="emoji-lg">😨</span>Preocupado</button>
+                    <button type="button" class="select-card btn-emotion" data-emotion="nose"><span class="emoji-lg">🤔</span>No lo sé</button>
                 </div>
-            </header>
 
-            <main>
-                <section class="music-section">
-                    <h2>Música Relajante</h2>
-                    <div class="youtube-player">
-<iframe style="border-radius:12px" src="https://open.spotify.com/embed/playlist/37i9dQZF1EIdrY8F1us1pO?utm_source=generator" width="100%" height="352" frameBorder="0" allowfullscreen="" allow="autoplay; clipboard-write; encrypted-media; fullscreen; picture-in-picture" loading="lazy"></iframe>                    </div>
-                </section>
+                <form id="support-form" class="hide-for-kids">
+                    <p style="margin-top:20px;"><em>(Opcional) Si quieres, puedes contarme un poco más:</em></p>
 
-                <section class="questions-section">
-                    <h2>Cuéntanos cómo te sientes</h2>
-                    <form id="support-form">
-                        <div class="form-group">
-                            <label for="mood">¿Cómo describirías tu estado de ánimo hoy?</label>
-                            <select id="mood" required>
-                                <option value="">Selecciona una opción</option>
-                                <option value="excelente">Excelente</option>
-                                <option value="bien">Bien</option>
-                                <option value="regular">Regular</option>
-                                <option value="mal">Mal</option>
-                                <option value="terrible">Terrible</option>
-                            </select>
-                        </div>
-
-                        <div class="form-group">
-                            <label for="energy">¿Cómo está tu nivel de energía hoy?</label>
-                            <select id="energy" required>
-                                <option value="">Selecciona una opción</option>
-                                <option value="alta">Alta</option>
-                                <option value="normal">Normal</option>
-                                <option value="baja">Baja</option>
-                                <option value="agotado">Agotado</option>
-                            </select>
-                        </div>
-
-                        <div class="form-group">
-                            <label for="sleep">¿Cómo dormiste anoche?</label>
-                            <select id="sleep" required>
-                                <option value="">Selecciona una opción</option>
-                                <option value="muy_bien">Muy bien</option>
-                                <option value="bien">Bien</option>
-                                <option value="regular">Regular</option>
-                                <option value="mal">Mal</option>
-                                <option value="poco">Muy poco</option>
-                            </select>
-                        </div>
-
-                        <div class="form-group">
-                            <label for="stress">¿Qué nivel de estrés estás experimentando?</label>
-                            <select id="stress" required>
-                                <option value="">Selecciona una opción</option>
-                                <option value="nada">Nada</option>
-                                <option value="poco">Poco</option>
-                                <option value="moderado">Moderado</option>
-                                <option value="mucho">Mucho</option>
-                                <option value="extremo">Extremo</option>
-                            </select>
-                        </div>
-
-                        <div class="form-group">
-                            <label for="support">¿Tienes suficiente apoyo de amigos/familia?</label>
-                            <select id="support" required>
-                                <option value="">Selecciona una opción</option>
-                                <option value="mucho">Mucho</option>
-                                <option value="algo">Algo</option>
-                                <option value="poco">Poco</option>
-                                <option value="nada">Nada</option>
-                            </select>
-                        </div>
-
-                        <div class="form-group">
-                            <label for="challenge">¿Qué desafío estás enfrentando actualmente?</label>
-                            <select id="challenge" required>
-                                <option value="">Selecciona una opción</option>
-                                <option value="trabajo">Trabajo/Estudio</option>
-                                <option value="relaciones">Relaciones</option>
-                                <option value="salud">Salud</option>
-                                <option value="finanzas">Finanzas</option>
-                                <option value="autoestima">Autoestima</option>
-                                <option value="otro">Otro</option>
-                            </select>
-                        </div>
-
-                        <div class="form-group">
-                            <label for="message">Por favor, comparte con nosotros lo que sientes o lo que te preocupa. Sé sincero, estamos aquí para ayudarte:</label>
-                            <textarea id="message" rows="6" required placeholder="Escribe aquí tus pensamientos, sentimientos o preocupaciones..."></textarea>
-                        </div>
-
-                        <button type="submit" class="btn">Obtener mensaje de apoyo</button>
-                    </form>
-                </section>
-
-                <section id="result-section" class="result-section hidden">
-                    <h2>Tu mensaje de apoyo</h2>
-                    <div class="prompt-container">
-                        <h3>Prompt generado:</h3>
-                        <textarea id="generated-prompt" rows="6" readonly></textarea>
-                        <p class="instructions">Copia este texto y pégualo en DeepSeek Chat o tu IA preferida para obtener un mensaje personalizado de apoyo.</p>
+                    <!-- Selects antiguos (ocultos o adaptados según edad) -->
+                    <div class="form-group hide-for-teens">
+                        <label for="energy">¿Cómo está tu nivel de energía hoy?</label>
+                        <select id="energy">
+                            <option value="normal">Selecciona una opción</option>
+                            <option value="alta">Mucha energía</option>
+                            <option value="normal">Normal</option>
+                            <option value="baja">Poca energía</option>
+                            <option value="agotado">Muy cansado</option>
+                        </select>
                     </div>
-                    <div class="response-container hidden">
-                        <h3>Respuesta de apoyo:</h3>
-                        <div id="ai-response" class="ai-response"></div>
+
+                    <div class="form-group hide-for-teens">
+                        <label for="sleep">¿Cómo dormiste anoche?</label>
+                        <select id="sleep">
+                            <option value="bien">Selecciona una opción</option>
+                            <option value="muy_bien">Muy bien</option>
+                            <option value="bien">Bien</option>
+                            <option value="regular">Regular</option>
+                            <option value="mal">Mal</option>
+                            <option value="poco">Muy poco</option>
+                        </select>
                     </div>
-                    <button id="new-request-btn" class="btn">Hacer nueva consulta</button>
-                </section>
-            </main>
+
+                    <!-- Selects originales requeridos por el script viejo (ocultos) -->
+                    <select id="mood" class="hidden" required><option value="regular" selected>Regular</option><option value="excelente">Excelente</option><option value="bien">Bien</option><option value="regular">Regular</option><option value="mal">Mal</option><option value="terrible">Terrible</option></select>
+                    <select id="stress" class="hidden" required><option value="nada" selected>Nada</option></select>
+                    <select id="support" class="hidden" required><option value="mucho" selected>Mucho</option></select>
+                    <select id="challenge" class="hidden" required><option value="otro" selected>Otro</option></select>
+
+                    <div class="form-group">
+                        <label for="message">Si quieres, escríbeme lo que estás pensando (nadie más leerá esto):</label>
+                        <textarea id="message" rows="4" placeholder="Escribe aquí tus pensamientos..."></textarea>
+                    </div>
+
+                    <button type="submit" class="btn">Terminar y dejar ir</button>
+                </form>
+
+                <!-- Boton simple para los ninos (3-6) que no usan el form -->
+                <button id="btn-kids-finish" class="btn hide-for-teens" style="display:none; margin-top:20px;">Ya terminé de decirte cómo me siento</button>
+            </div>
+
+            <!-- Result section original adaptada -->
+            <div id="result-section" class="card hidden">
+                <div class="lumi-container"><div class="lumi"></div></div>
+                <h2 style="text-align: center;">Gracias por compartirlo conmigo.</h2>
+                <p style="text-align: center;">Hablar de lo que sentimos es de valientes. Como esta es una versión de prueba, lo que escribiste se ha esfumado de forma segura y no se guardó en ningún lugar.</p>
+
+                <div class="prompt-container hide-for-kids hide-for-teens" style="margin-top:20px; border-top: 1px solid var(--bg-secondary); padding-top: 20px;">
+                    <h3>Texto de prueba generado por el sistema:</h3>
+                    <textarea id="generated-prompt" rows="3" readonly></textarea>
+                </div>
+
+                <div style="text-align: center; margin-top: 20px;">
+                    <button id="new-request-btn" class="btn btn-outline">Volver al Tablero</button>
+                </div>
+            </div>
         </div>
+
+        <!-- 4.5. Conversación (Chat UI - 12-15) -->
+        <div id="screen-chat" class="screen hidden">
+            <div class="chat-container card">
+                <div class="chat-header">
+                    <button class="btn-back" id="btn-back-from-chat">⬅ Volver</button>
+                    <div class="chat-lumi-identity">
+                        <div class="lumi-mini"></div>
+                        <span>Lumi</span>
+                    </div>
+                </div>
+                <div class="chat-messages" id="chat-messages">
+                    <div class="chat-bubble lumi-bubble">
+                        ¡Hola! Este es un espacio seguro. Puedes platicarme lo que necesites o simplemente estar aquí.
+                    </div>
+                </div>
+                <div class="chat-input-area">
+                    <textarea id="chat-input" rows="1" placeholder="Escribe aquí..." aria-label="Escribe tu mensaje"></textarea>
+                    <button id="btn-send-chat" class="btn-send" aria-label="Enviar mensaje">➤</button>
+                </div>
+            </div>
+        </div>
+
+        <!-- 5. Actividades -->
+        <div id="screen-activities" class="screen hidden">
+            <div class="card">
+                <h2>Actividades para sentirte mejor</h2>
+                <p>Aquí tienes un espacio para respirar y relajarte.</p>
+
+                <div class="music-section" style="margin-top: 20px;">
+                    <h3>🎧 Música Relajante (Spotify)</h3>
+                    <div class="youtube-player" style="margin-top: 10px;">
+                        <iframe style="border-radius:12px" src="https://open.spotify.com/embed/playlist/37i9dQZF1EIdrY8F1us1pO?utm_source=generator" width="100%" height="352" frameBorder="0" allowfullscreen="" allow="autoplay; clipboard-write; encrypted-media; fullscreen; picture-in-picture" loading="lazy" title="Reproductor de música relajante"></iframe>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- 6. Mi Espacio (Personalización) -->
+        <div id="screen-settings" class="screen hidden">
+            <div class="card">
+                <h2>Mi Espacio (Ajustes visuales)</h2>
+                <p>Personaliza SAE para que sea tu refugio perfecto. Estos cambios solo se guardan en tu dispositivo.</p>
+
+                <div class="settings-group">
+                    <h3>🎨 Temas y Colores</h3>
+                    <button class="color-circle c-menta selected" data-pref="theme" data-val="theme-menta" aria-label="Tema Menta"></button>
+                    <button class="color-circle c-lavanda" data-pref="theme" data-val="theme-lavanda" aria-label="Tema Lavanda"></button>
+                    <button class="color-circle c-atardecer" data-pref="theme" data-val="theme-atardecer" aria-label="Tema Atardecer"></button>
+                </div>
+
+                <div class="settings-group">
+                    <h3>🌓 Modo de Pantalla</h3>
+                    <div class="grid-2">
+                        <button class="select-card selected" data-pref="mode" data-val="light">Modo Claro ☀️</button>
+                        <button class="select-card" data-pref="mode" data-val="dark-mode">Modo Oscuro 🌙</button>
+                    </div>
+                </div>
+
+                <div class="settings-group">
+                    <h3>🖼️ Estilo de Tarjetas</h3>
+                    <div class="grid-3">
+                        <button class="select-card selected" data-pref="card" data-val="card-suave">Suave</button>
+                        <button class="select-card" data-pref="card" data-val="card-compacto">Compacto</button>
+                        <button class="select-card" data-pref="card" data-val="card-ilustrado">Ilustrado</button>
+                    </div>
+                </div>
+
+                <div class="settings-group">
+                    <h3>✨ Fondos</h3>
+                    <div class="grid-3">
+                        <button class="select-card selected" data-pref="bg" data-val="bg-limpio">Limpio</button>
+                        <button class="select-card" data-pref="bg" data-val="bg-formas">Formas suaves</button>
+                        <button class="select-card" data-pref="bg" data-val="bg-ilustrado">Ilustrado</button>
+                    </div>
+                </div>
+
+                <div class="settings-group">
+                    <h3>🔤 Accesibilidad</h3>
+                    <div class="grid-2">
+                        <button class="select-card selected" data-pref="text" data-val="text-normal">Texto Normal</button>
+                        <button class="select-card" data-pref="text" data-val="text-large">Texto Grande</button>
+                    </div>
+                    <div class="grid-2">
+                        <button class="select-card selected" data-pref="motion" data-val="motion-normal">Animaciones Activas</button>
+                        <button class="select-card" data-pref="motion" data-val="motion-reduced">Reducir Movimiento</button>
+                    </div>
+                </div>
+
+                <button id="btn-reset-settings" class="btn btn-outline">Restaurar Valores por Defecto</button>
+            </div>
+        </div>
+
     </div>
 
     <script src="script.js"></script>
