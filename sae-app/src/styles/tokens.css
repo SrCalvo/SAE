@@ -1,0 +1,86 @@
+:root {
+    /* Menta (Default) */
+    --bg-primary: #FDFDFD;
+    --bg-secondary: #F0F7F5;
+    --surface: #FFFFFF;
+    --primary-color: #4DB6AC;
+    --primary-text: #333333;
+    --secondary-color: #B2DFDB;
+    --text-main: #333333;
+    --text-muted: #555555;
+    --alert-color: #E57373;
+
+    --radius-card: 16px;
+    --radius-btn: 24px;
+    --shadow-soft: 0 4px 12px rgba(0,0,0,0.05);
+    --font-base: 16px;
+    --transition: 0.3s ease-in-out;
+}
+
+/* Tema Lavanda */
+body.theme-lavanda {
+    --bg-secondary: #F4F0FC;
+    --primary-color: #D9CCF5;
+    --secondary-color: #E6E0F8;
+}
+
+/* Tema Atardecer */
+body.theme-atardecer {
+    --bg-secondary: #FFF5F0;
+    --primary-color: #FFC6A5;
+    --secondary-color: #FFE0CC;
+}
+
+/* Modo Oscuro */
+body.dark-mode {
+    --bg-primary: #121212;
+    --bg-secondary: #1E1E1E;
+    --surface: #2A2A2A;
+    --primary-color: #388E3C;
+    --text-main: #F5F5F5;
+    --text-muted: #B0B0B0;
+    --shadow-soft: 0 4px 12px rgba(0,0,0,0.3);
+    --primary-text: #F5F5F5;
+}
+body.dark-mode.theme-lavanda {
+    --primary-color: #7E57C2;
+}
+body.dark-mode.theme-atardecer {
+    --primary-color: #E65100;
+}
+body.dark-mode.theme-menta {
+    --primary-color: #00796B;
+}
+
+/* Text Size Prefs */
+body.text-large {
+    --font-base: 20px;
+}
+
+/* Motion Reduce Pref */
+body.motion-reduced,
+@media (prefers-reduced-motion: reduce) {
+    * {
+        transition-duration: 0.01ms !important;
+        animation-duration: 0.01ms !important;
+        animation-iteration-count: 1 !important;
+    }
+}
+
+/* Background Prefs */
+body.bg-formas {
+    background-image: radial-gradient(var(--bg-secondary) 20%, transparent 20%), radial-gradient(var(--bg-secondary) 20%, transparent 20%);
+    background-position: 0 0, 25px 25px;
+    background-size: 50px 50px;
+}
+body.bg-ilustrado {
+    background-image: linear-gradient(0deg, var(--bg-secondary) 0%, var(--bg-primary) 100%);
+}
+
+/* Card Styles Prefs */
+body.card-compacto {
+    --radius-card: 8px;
+}
+body.card-ilustrado .card {
+    border: 2px solid var(--primary-color);
+}

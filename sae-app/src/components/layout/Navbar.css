@@ -1,0 +1,90 @@
+.navbar {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 15px 20px;
+    background-color: var(--surface);
+    box-shadow: var(--shadow-soft);
+    border-radius: var(--radius-card);
+    margin-bottom: 20px;
+    position: sticky;
+    top: 10px;
+    z-index: 100;
+}
+.nav-brand {
+    font-family: 'Montserrat', sans-serif;
+    font-weight: 700;
+    font-size: 1.2rem;
+    color: var(--primary-color);
+}
+.nav-actions {
+    display: flex;
+    gap: 8px;
+    align-items: center;
+}
+.nav-actions button {
+    background: none;
+    border: none;
+    font-size: 1.5rem;
+    cursor: pointer;
+    padding: 8px 12px;
+    border-radius: var(--radius-btn);
+    transition: background var(--transition);
+    color: var(--text-main);
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+}
+.nav-actions button span {
+    font-size: 0.7rem;
+    margin-top: 4px;
+    font-family: 'Poppins', sans-serif;
+    display: none;
+}
+.nav-actions button:hover, .nav-actions button:focus, .nav-actions button.active {
+    background-color: var(--bg-secondary);
+    outline: 2px solid var(--primary-color);
+}
+.nav-actions .btn-sos {
+    background-color: var(--alert-color);
+    color: white;
+    font-size: 1rem;
+    font-weight: 600;
+    padding: 10px 16px;
+}
+.nav-actions .btn-sos:hover, .nav-actions .btn-sos:focus {
+    background-color: #d32f2f;
+    outline: 2px solid #d32f2f;
+}
+
+@media (max-width: 600px) {
+    .navbar {
+        position: fixed;
+        top: auto;
+        bottom: 0;
+        left: 0;
+        right: 0;
+        margin-bottom: 0;
+        border-radius: 24px 24px 0 0;
+        padding: 10px 15px;
+        padding-bottom: env(safe-area-inset-bottom, 15px);
+        box-shadow: 0 -4px 12px rgba(0,0,0,0.08);
+        justify-content: space-between;
+    }
+    .nav-brand {
+        display: none;
+    }
+    .nav-actions {
+        width: 100%;
+        justify-content: space-around;
+        gap: 0;
+    }
+    .nav-actions button {
+        margin: 0;
+        padding: 8px 16px;
+    }
+    .nav-actions button span {
+        display: block;
+    }
+}
