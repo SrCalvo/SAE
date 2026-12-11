@@ -15,6 +15,7 @@ interface AppState {
   bg: BgStyle;
   text: TextStyle;
   motion: MotionStyle;
+  sakuraEnabled: boolean;
   ageGroup: AgeGroup;
   alias: string;
 }
@@ -32,6 +33,7 @@ const defaultState: AppState = {
   bg: 'bg-limpio',
   text: 'text-normal',
   motion: 'motion-normal',
+  sakuraEnabled: true,
   ageGroup: 'none',
   alias: ''
 };

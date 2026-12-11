@@ -21,6 +21,14 @@ const SettingsPage: React.FC = () => {
       </div>
 
       <div style={{ marginBottom: '30px' }}>
+        <h3 style={{ borderBottom: '2px solid var(--bg-secondary)', paddingBottom: '10px', marginBottom: '15px' }}>🌸 Efectos de Fondo</h3>
+        <div className="grid-2">
+          <SelectBtn text="Lluvia de Sakura 🌸" sel={state.sakuraEnabled} onClick={() => updateState({ sakuraEnabled: true })} />
+          <SelectBtn text="Sin Pétalos 🚫" sel={!state.sakuraEnabled} onClick={() => updateState({ sakuraEnabled: false })} />
+        </div>
+      </div>
+
+      <div style={{ marginBottom: '30px' }}>
         <h3 style={{ borderBottom: '2px solid var(--bg-secondary)', paddingBottom: '10px', marginBottom: '15px' }}>🌓 Modo de Pantalla</h3>
         <div className="grid-2">
           <SelectBtn text="Modo Claro ☀️" sel={state.mode === 'light'} onClick={() => updateState({ mode: 'light' })} />
