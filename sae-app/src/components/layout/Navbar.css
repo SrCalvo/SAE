@@ -25,9 +25,9 @@
 .nav-actions button {
     background: none;
     border: none;
-    font-size: 1.5rem;
+    font-size: 1rem;
     cursor: pointer;
-    padding: 8px 12px;
+    padding: 8px 14px;
     border-radius: var(--radius-btn);
     transition: background var(--transition);
     color: var(--text-main);
@@ -37,8 +37,8 @@
     justify-content: center;
 }
 .nav-actions button span {
-    font-size: 0.7rem;
-    margin-top: 4px;
+    font-size: 0.72rem;
+    margin-top: 3px;
     font-family: 'Poppins', sans-serif;
     display: none;
 }
@@ -49,9 +49,17 @@
 .nav-actions .btn-sos {
     background-color: var(--alert-color);
     color: white;
-    font-size: 1rem;
-    font-weight: 600;
-    padding: 10px 16px;
+    font-size: 0.95rem;
+    font-weight: 700;
+    padding: 8px 16px;
+    flex-direction: row;
+    gap: 6px;
+}
+.nav-actions .btn-sos span {
+    display: inline-block !important;
+    margin: 0 !important;
+    font-size: 0.95rem !important;
+    color: white;
 }
 .nav-actions .btn-sos:hover, .nav-actions .btn-sos:focus {
     background-color: #d32f2f;
@@ -82,7 +90,7 @@
     }
     .nav-actions button {
         margin: 0;
-        padding: 8px 16px;
+        padding: 8px 12px;
     }
     .nav-actions button span {
         display: block;

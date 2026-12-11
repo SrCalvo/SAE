@@ -1,5 +1,6 @@
 import React from 'react';
 import { useNavigate, useLocation } from 'react-router-dom';
+import { HomeIcon, HeadphonesIcon, SettingsIcon, ShieldIcon } from '../ui/Icons';
 import './Navbar.css';
 
 interface NavbarProps {
@@ -20,7 +21,8 @@ const Navbar: React.FC<NavbarProps> = ({ onSosClick }) => {
           title="Inicio"
           className={location.pathname === '/dashboard' ? 'active' : ''}
         >
-          🏠<span>Inicio</span>
+          <HomeIcon size={22} />
+          <span>Inicio</span>
         </button>
         <button
           onClick={() => navigate('/activities')}
@@ -28,7 +30,8 @@ const Navbar: React.FC<NavbarProps> = ({ onSosClick }) => {
           title="Actividades"
           className={location.pathname === '/activities' ? 'active' : ''}
         >
-          🎧<span>Relajar</span>
+          <HeadphonesIcon size={22} />
+          <span>Relajar</span>
         </button>
         <button
           onClick={() => navigate('/settings')}
@@ -36,14 +39,16 @@ const Navbar: React.FC<NavbarProps> = ({ onSosClick }) => {
           title="Mi espacio"
           className={location.pathname === '/settings' ? 'active' : ''}
         >
-          ⚙️<span>Espacio</span>
+          <SettingsIcon size={22} />
+          <span>Espacio</span>
         </button>
         <button
           onClick={onSosClick}
           className="btn-sos"
-          aria-label="Ayuda rápida"
+          aria-label="Ayuda rápida SOS"
         >
-          SOS
+          <ShieldIcon size={18} color="white" />
+          <span>SOS</span>
         </button>
       </div>
     </nav>
