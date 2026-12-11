@@ -5,39 +5,60 @@ import { Card } from '../components/ui/Card';
 import { Lumi } from '../components/ui/Lumi';
 import { useAppContext } from '../contexts/AppContext';
 
+const NUANCED_WORDS: Record<string, string[]> = {
+  feliz: ['Entusiasmado', 'Tranquilo', 'Con energía', 'Agradecido', 'Orgulloso'],
+  normal: ['Calmado', 'Neutral', 'Pensativo', 'Con ganas de descansar'],
+  triste: ['Solo', 'Nostálgico', 'Cansado', 'Con ganas de llorar', 'Apesadumbrado'],
+  enojado: ['Frustrado', 'Molesto', 'Impaciente', 'Incomprendido'],
+  miedo: ['Abrumado', 'Inseguro', 'Nervioso', 'Asustado'],
+  nose: ['Confundido', 'Cansado', 'Buscando respuestas']
+};
+
 const EmotionsPage: React.FC = () => {
   const navigate = useNavigate();
   const { state } = useAppContext();
+
+  const [step, setStep] = useState<1 | 2 | 3>(1);
   const [emotion, setEmotion] = useState<string>('');
-  const [details, setDetails] = useState('');
-  const [submitted, setSubmitted] = useState(false);
+  const [nuance, setNuance] = useState<string>('');
+  const [notes, setNotes] = useState<string>('');
+  const [completed, setCompleted] = useState(false);
 
   const isKid = state.ageGroup === '3-6';
 
-  const handleSubmit = (e?: React.FormEvent) => {
-    if (e) e.preventDefault();
-    setSubmitted(true);
+  const handleSelectEmotion = (val: string) => {
+    setEmotion(val);
+    if (isKid) {
+      setStep(3); // Kids jump straight to self-regulation card
+    } else {
+      setStep(2);
+    }
   };
 
-  if (submitted) {
+  const handleFinish = () => {
+    setCompleted(true);
+  };
+
+  if (completed) {
     return (
-      <Card style={{ textAlign: 'center', marginTop: '20px' }}>
+      <Card style={{ textAlign: 'center', marginTop: '20px', padding: '30px' }}>
         <div className="lumi-container">
           <Lumi state="empathy" />
         </div>
-        <h2>Gracias por compartirlo conmigo.</h2>
-        <p>Hablar de lo que sentimos es de valientes. Como esta es una versión de prueba, lo que escribiste se ha esfumado de forma segura y no se guardó en ningún lugar.</p>
+        <h2>¡Gracias por registrar cómo te sientes!</h2>
+        <p style={{ fontSize: '1rem', color: 'var(--text-main)', marginTop: '10px' }}>
+          Identificar tus emociones es un superpoder. Tus respuestas se han procesado únicamente en tu pantalla y no se guardaron en ningún servidor.
+        </p>
 
-        {!isKid && (
-          <div style={{ marginTop: '20px', borderTop: '1px solid var(--bg-secondary)', paddingTop: '20px', textAlign: 'left' }}>
-            <h3 style={{ fontSize: '1rem', color: 'var(--text-muted)' }}>Simulación de IA (Offline):</h3>
-            <div style={{ backgroundColor: 'var(--bg-secondary)', padding: '15px', borderRadius: 'var(--radius-card)', marginTop: '10px' }}>
-              Te entiendo. Aquí estoy para acompañarte. Si quieres podemos intentar relajarnos o buscar a alguien que te abrace.
-            </div>
-          </div>
-        )}
+        <div style={{ backgroundColor: 'var(--bg-secondary)', padding: '20px', borderRadius: 'var(--radius-card)', marginTop: '20px', textAlign: 'left' }}>
+          <h4 style={{ margin: '0 0 10px', color: 'var(--primary-color)' }}>🌱 Autorregulación Sugerida:</h4>
+          <p style={{ margin: 0, fontSize: '0.95rem' }}>
+            Tómate 1 minuto para inhalar suavemente por la nariz y exhalar por la boca. ¿Te gustaría realizar un ejercicio de respiración o escuchar música?
+          </p>
+        </div>
 
-        <div style={{ marginTop: '30px' }}>
+        <div style={{ display: 'flex', flexDirection: 'column', gap: '10px', marginTop: '25px' }}>
+          <Button onClick={() => navigate('/activities')}>Ir a Ejercicios de Respiración</Button>
           <Button variant="outline" onClick={() => navigate('/dashboard')}>Volver al Tablero</Button>
         </div>
       </Card>
@@ -46,83 +67,133 @@ const EmotionsPage: React.FC = () => {
 
   return (
     <Card style={{ marginTop: '20px' }}>
-      <Button variant="back" onClick={() => navigate('/dashboard')}>⬅ Volver</Button>
 
-      <h2 style={{ marginTop: '10px' }}>¿Cómo te sientes en este momento?</h2>
-
-      <div className="grid-3">
-        <EmotionBtn emoji="😊" text="Feliz" val="feliz" sel={emotion} set={setEmotion} />
-        <EmotionBtn emoji="😐" text="Normal" val="normal" sel={emotion} set={setEmotion} />
-        <EmotionBtn emoji="😢" text="Triste" val="triste" sel={emotion} set={setEmotion} />
-        <EmotionBtn emoji="😠" text="Enojado" val="enojado" sel={emotion} set={setEmotion} />
-        <EmotionBtn emoji="😨" text="Preocupado" val="miedo" sel={emotion} set={setEmotion} />
-        <EmotionBtn emoji="🤔" text="No lo sé" val="nose" sel={emotion} set={setEmotion} />
+      {/* Top Step Bar */}
+      <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center', marginBottom: '20px' }}>
+        <Button variant="back" onClick={() => step > 1 ? setStep((step - 1) as any) : navigate('/dashboard')}>
+          ⬅ {step > 1 ? 'Atrás' : 'Volver al inicio'}
+        </Button>
+        <span style={{ fontSize: '0.85rem', fontWeight: 600, color: 'var(--text-muted)' }}>
+          Paso {step} de {isKid ? 2 : 3}
+        </span>
       </div>
 
-      {isKid ? (
-        <div style={{ marginTop: '30px', textAlign: 'center' }}>
-          <Button onClick={() => handleSubmit()} disabled={!emotion} fullWidth>
-            Ya terminé
-          </Button>
-        </div>
-      ) : (
-        <form onSubmit={handleSubmit} style={{ marginTop: '30px' }}>
-          <p style={{ marginBottom: '15px' }}><em>(Opcional) Si quieres, puedes contarme un poco más:</em></p>
+      {/* STEP 1: Main Emotion */}
+      {step === 1 && (
+        <>
+          <h2>¿Cómo te sientes en este momento?</h2>
+          <p>Tómate un segundo para sentir tu cuerpo y tu mente.</p>
 
-          <div style={{ marginBottom: '20px' }}>
-            <label style={{ display: 'block', marginBottom: '8px', fontWeight: 600 }}>
-              Si quieres, escríbeme lo que estás pensando (nadie más leerá esto):
-            </label>
-            <textarea
-              rows={4}
-              value={details}
-              onChange={(e) => setDetails(e.target.value)}
-              placeholder="Escribe aquí tus pensamientos..."
-              style={{
-                width: '100%',
-                padding: '14px',
-                border: '2px solid var(--bg-secondary)',
-                borderRadius: '12px',
-                fontFamily: 'inherit',
-                fontSize: '1rem',
-                backgroundColor: 'var(--surface)',
-                color: 'var(--text-main)',
-                resize: 'vertical'
-              }}
-            />
+          <div className="grid-3" style={{ marginTop: '20px' }}>
+            <EmotionCard emoji="😊" text="Feliz" val="feliz" selected={emotion === 'feliz'} onClick={() => handleSelectEmotion('feliz')} />
+            <EmotionCard emoji="😐" text="Normal / Bien" val="normal" selected={emotion === 'normal'} onClick={() => handleSelectEmotion('normal')} />
+            <EmotionCard emoji="😢" text="Triste" val="triste" selected={emotion === 'triste'} onClick={() => handleSelectEmotion('triste')} />
+            <EmotionCard emoji="😠" text="Enojado" val="enojado" selected={emotion === 'enojado'} onClick={() => handleSelectEmotion('enojado')} />
+            <EmotionCard emoji="😨" text="Preocupado" val="miedo" selected={emotion === 'miedo'} onClick={() => handleSelectEmotion('miedo')} />
+            <EmotionCard emoji="🤔" text="No lo sé" val="nose" selected={emotion === 'nose'} onClick={() => handleSelectEmotion('nose')} />
+          </div>
+        </>
+      )}
+
+      {/* STEP 2: Nuance selection */}
+      {step === 2 && (
+        <>
+          <h2>¿Qué palabra describe mejor lo que sientes?</h2>
+          <p>Elegir la palabra adecuada nos ayuda a entender nuestra mente.</p>
+
+          <div style={{ display: 'flex', flexDirection: 'column', gap: '12px', marginTop: '20px' }}>
+            {(NUANCED_WORDS[emotion] || NUANCED_WORDS['normal']).map((word) => (
+              <button
+                key={word}
+                onClick={() => setNuance(word)}
+                style={{
+                  backgroundColor: nuance === word ? 'var(--primary-color)' : 'var(--bg-secondary)',
+                  color: nuance === word ? 'var(--primary-text)' : 'var(--text-main)',
+                  border: `2px solid ${nuance === word ? 'var(--primary-text)' : 'transparent'}`,
+                  borderRadius: 'var(--radius-card)',
+                  padding: '16px 20px',
+                  fontSize: '1.05rem',
+                  fontWeight: 600,
+                  cursor: 'pointer',
+                  textAlign: 'left',
+                  transition: 'all var(--transition)'
+                }}
+              >
+                {word}
+              </button>
+            ))}
           </div>
 
-          <Button type="submit" disabled={!emotion && !details.trim()} fullWidth>
-            Terminar y dejar ir
+          <Button onClick={() => setStep(3)} style={{ marginTop: '25px' }} fullWidth>
+            Siguiente
           </Button>
-        </form>
+        </>
       )}
+
+      {/* STEP 3: Reflection & Self-regulation */}
+      {step === 3 && (
+        <>
+          <div style={{ textAlign: 'center', backgroundColor: 'var(--bg-secondary)', padding: '20px', borderRadius: 'var(--radius-card)', marginBottom: '20px' }}>
+            <span style={{ fontSize: '3rem', display: 'block', marginBottom: '10px' }}>🧘‍♂️</span>
+            <h3 style={{ margin: 0 }}>Tarjeta de Autorregulación</h3>
+            <p style={{ margin: '8px 0 0', fontSize: '0.95rem' }}>
+              "Está bien sentir lo que sientes. Puedo tomar aire profundo y encontrar mi calma interna."
+            </p>
+          </div>
+
+          {!isKid && (
+            <div style={{ marginBottom: '20px' }}>
+              <label style={{ display: 'block', marginBottom: '8px', fontWeight: 600 }}>
+                (Opcional) ¿Quieres escribir unas palabras sobre lo que pasó?
+              </label>
+              <textarea
+                rows={4}
+                value={notes}
+                onChange={(e) => setNotes(e.target.value)}
+                placeholder="Escribe lo que sientes aquí..."
+                style={{
+                  width: '100%',
+                  padding: '14px',
+                  border: '2px solid var(--bg-secondary)',
+                  borderRadius: '12px',
+                  fontFamily: 'inherit',
+                  fontSize: '1rem',
+                  backgroundColor: 'var(--surface)',
+                  color: 'var(--text-main)'
+                }}
+              />
+            </div>
+          )}
+
+          <Button onClick={handleFinish} fullWidth>
+            Guardar y Finalizar Check-in
+          </Button>
+        </>
+      )}
+
     </Card>
   );
 };
 
-const EmotionBtn = ({ emoji, text, val, sel, set }: any) => {
-  const isSelected = sel === val;
-  return (
-    <button
-      type="button"
-      onClick={() => set(val)}
-      style={{
-        backgroundColor: isSelected ? 'var(--primary-color)' : 'var(--bg-secondary)',
-        color: isSelected ? 'var(--primary-text)' : 'var(--text-main)',
-        border: `2px solid ${isSelected ? 'var(--primary-text)' : 'transparent'}`,
-        borderRadius: 'var(--radius-card)',
-        padding: '20px',
-        textAlign: 'center',
-        cursor: 'pointer',
-        transition: 'all var(--transition)',
-        fontWeight: 600
-      }}
-    >
-      <span style={{ fontSize: '3rem', display: 'block', marginBottom: '10px' }}>{emoji}</span>
-      {text}
-    </button>
-  );
-};
+const EmotionCard = ({ emoji, text, selected, onClick }: any) => (
+  <button
+    type="button"
+    onClick={onClick}
+    style={{
+      backgroundColor: selected ? 'var(--primary-color)' : 'var(--bg-secondary)',
+      color: selected ? 'var(--primary-text)' : 'var(--text-main)',
+      border: `2px solid ${selected ? 'var(--primary-text)' : 'transparent'}`,
+      borderRadius: 'var(--radius-card)',
+      padding: '20px 10px',
+      textAlign: 'center',
+      cursor: 'pointer',
+      transition: 'all var(--transition)',
+      fontWeight: 600
+    }}
+  >
+    <span style={{ fontSize: '2.8rem', display: 'block', marginBottom: '8px' }}>{emoji}</span>
+    {text}
+  </button>
+);
 
 export default EmotionsPage;

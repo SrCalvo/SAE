@@ -10,22 +10,32 @@ const WelcomePage: React.FC = () => {
   return (
     <>
       <SakuraPetals />
-      <div className="container" style={{ textAlign: 'center', paddingTop: '10vh', position: 'relative', zIndex: 2 }}>
-        <div className="lumi-container">
+      <div className="container" style={{ textAlign: 'center', paddingTop: '5vh', maxWidth: '600px', position: 'relative', zIndex: 2 }}>
+
+        <div className="lumi-hero-card">
           <Lumi />
-        </div>
-        <h1 className="welcome-title" style={{ fontSize: '2.5rem', marginBottom: '20px' }}>
-          Bienvenido a SAE
-        </h1>
-        <div style={{ maxWidth: '600px', margin: '0 auto' }}>
-          <p className="welcome-text">
-            Soy tu acompañante virtual. No soy un doctor ni una persona real, pero estoy aquí para escucharte, ayudarte a respirar y acompañarte.
+          <h1 className="welcome-title" style={{ fontSize: '2.2rem', marginBottom: '10px' }}>
+            Bienvenido a SAE
+          </h1>
+          <p style={{ fontSize: '1.05rem', color: 'var(--text-main)', marginBottom: '10px' }}>
+            Tu espacio seguro de acompañamiento emocional.
           </p>
-          <p className="welcome-text" style={{ marginTop: '15px', marginBottom: '30px' }}>
-            <strong>Recuerda:</strong> Si necesitas ayuda humana urgente, siempre podrás pedir auxilio.
-          </p>
-          <Button onClick={() => navigate('/age-select')}>Comenzar</Button>
         </div>
+
+        <div className="card" style={{ padding: '25px', textAlign: 'left' }}>
+          <p className="welcome-text" style={{ fontSize: '1rem', color: 'var(--text-main)', lineHeight: '1.6' }}>
+            Soy <strong>Lumi</strong>, tu acompañante virtual. No soy un doctor ni una persona real, pero estoy aquí para escucharte, ayudarte a respirar y sugerirte actividades tranquilas.
+          </p>
+          <div style={{ backgroundColor: 'var(--bg-secondary)', padding: '15px', borderRadius: '12px', marginTop: '15px', borderLeft: '4px solid var(--primary-color)' }}>
+            <p style={{ margin: 0, fontSize: '0.92rem', color: 'var(--text-main)' }}>
+              🛡️ <strong>Recuerda:</strong> Si necesitas ayuda humana urgente o te sientes en peligro, siempre puedes presionar el botón <strong>SOS</strong>.
+            </p>
+          </div>
+        </div>
+
+        <Button onClick={() => navigate('/age-select')} fullWidth style={{ marginTop: '15px' }}>
+          Comenzar Experiencia
+        </Button>
       </div>
     </>
   );

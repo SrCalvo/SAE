@@ -8,67 +8,109 @@ const DashboardPage: React.FC = () => {
   const navigate = useNavigate();
   const { state } = useAppContext();
 
-  const showChat = state.ageGroup === '12-15';
+  const isTeen = state.ageGroup === '12-15';
 
   return (
-    <Card className="text-center" style={{ marginTop: '20px' }}>
-      <div className="lumi-container">
+    <div style={{ marginTop: '10px' }}>
+
+      {/* Hero Welcome Card */}
+      <div className="lumi-hero-card">
         <Lumi />
+        <h1 id="greeting-title" style={{ fontSize: '1.8rem', marginBottom: '8px' }}>
+          ¡Hola, {state.alias || 'amigo'}!
+        </h1>
+        <p style={{ margin: 0, fontSize: '1rem', color: 'var(--text-main)' }}>
+          ¿Cómo te gustaría cuidar de ti hoy?
+        </p>
       </div>
 
-      <h1>¡Hola, {state.alias || 'amigo'}! Qué bueno verte.</h1>
-      <p>¿Qué te gustaría hacer hoy?</p>
+      {/* Main Action Cards */}
+      <div style={{ display: 'grid', gap: '15px' }}>
 
-      <div style={{ display: 'grid', gap: '15px', marginTop: '30px' }}>
-        <ActionCard
-          emoji="💬"
-          title="Quiero contarte cómo me siento"
+        <button
           onClick={() => navigate('/emotions')}
-        />
+          style={{
+            display: 'flex',
+            alignItems: 'center',
+            gap: '18px',
+            backgroundColor: 'var(--surface)',
+            padding: '20px',
+            borderRadius: 'var(--radius-card)',
+            border: '2px solid var(--primary-color)',
+            boxShadow: 'var(--shadow-soft)',
+            cursor: 'pointer',
+            textAlign: 'left',
+            transition: 'all var(--transition)'
+          }}
+        >
+          <span style={{ fontSize: '2.8rem' }}>💬</span>
+          <div>
+            <h3 style={{ margin: 0, fontSize: '1.2rem', color: 'var(--text-main)' }}>Check-in Emocional</h3>
+            <p style={{ margin: '4px 0 0', fontSize: '0.9rem', color: 'var(--text-muted)' }}>Expresa cómo te sientes en este momento</p>
+          </div>
+        </button>
 
-        {showChat && (
-          <ActionCard
-            emoji="📝"
-            title="Quiero platicar un rato"
+        {isTeen && (
+          <button
             onClick={() => navigate('/chat')}
-          />
+            style={{
+              display: 'flex',
+              alignItems: 'center',
+              gap: '18px',
+              backgroundColor: 'var(--surface)',
+              padding: '20px',
+              borderRadius: 'var(--radius-card)',
+              border: '2px solid var(--secondary-color)',
+              boxShadow: 'var(--shadow-soft)',
+              cursor: 'pointer',
+              textAlign: 'left',
+              transition: 'all var(--transition)'
+            }}
+          >
+            <span style={{ fontSize: '2.8rem' }}>📝</span>
+            <div>
+              <h3 style={{ margin: 0, fontSize: '1.2rem', color: 'var(--text-main)' }}>Conversar con Lumi</h3>
+              <p style={{ margin: '4px 0 0', fontSize: '0.9rem', color: 'var(--text-muted)' }}>Platica libremente en un entorno de prueba</p>
+            </div>
+          </button>
         )}
 
-        <ActionCard
-          emoji="🎨"
-          title="Quiero hacer una actividad"
-          outline
+        <button
           onClick={() => navigate('/activities')}
-        />
-      </div>
-    </Card>
-  );
-};
+          style={{
+            display: 'flex',
+            alignItems: 'center',
+            gap: '18px',
+            backgroundColor: 'var(--bg-secondary)',
+            padding: '20px',
+            borderRadius: 'var(--radius-card)',
+            border: 'none',
+            boxShadow: 'var(--shadow-soft)',
+            cursor: 'pointer',
+            textAlign: 'left',
+            transition: 'all var(--transition)'
+          }}
+        >
+          <span style={{ fontSize: '2.8rem' }}>🧘‍♂️</span>
+          <div>
+            <h3 style={{ margin: 0, fontSize: '1.2rem', color: 'var(--text-main)' }}>Actividades & Respiración</h3>
+            <p style={{ margin: '4px 0 0', fontSize: '0.9rem', color: 'var(--text-muted)' }}>Pausas guiadas, música y lecturas de apoyo</p>
+          </div>
+        </button>
 
-const ActionCard = ({ emoji, title, outline, onClick }: any) => {
-  return (
-    <button
-      onClick={onClick}
-      style={{
-        display: 'flex',
-        flexDirection: 'column',
-        alignItems: 'center',
-        justifyContent: 'center',
-        backgroundColor: outline ? 'transparent' : 'var(--primary-color)',
-        color: outline ? 'var(--text-main)' : 'var(--primary-text)',
-        padding: '20px',
-        borderRadius: 'var(--radius-card)',
-        border: outline ? '2px solid var(--primary-color)' : 'none',
-        cursor: 'pointer',
-        fontFamily: 'inherit',
-        fontSize: '1.1rem',
-        fontWeight: 600,
-        transition: 'all var(--transition)'
-      }}
-    >
-      <span style={{ fontSize: '2.5rem', marginBottom: '10px' }}>{emoji}</span>
-      <span>{title}</span>
-    </button>
+      </div>
+
+      {/* Quote / Reflection Card */}
+      <Card style={{ marginTop: '20px', backgroundColor: 'var(--surface)' }}>
+        <h4 style={{ fontSize: '0.9rem', color: 'var(--primary-color)', textTransform: 'uppercase', letterSpacing: '1px', marginBottom: '8px' }}>
+          💡 Reflexión del día
+        </h4>
+        <p style={{ fontStyle: 'italic', fontSize: '1rem', color: 'var(--text-main)', margin: 0 }}>
+          "Sentir cualquier emoción está bien. Darte permiso para sentirla es el primer paso para estar en paz."
+        </p>
+      </Card>
+
+    </div>
   );
 };
 
