@@ -2,6 +2,7 @@ import React, { useState } from 'react';
 import { useNavigate } from 'react-router-dom';
 import { Button } from '../components/ui/Button';
 import { VoiceInput } from '../components/ui/VoiceInput';
+import { ToyIcon, BackpackIcon, SmartphoneIcon } from '../components/ui/Icons';
 import { useAppContext } from '../contexts/AppContext';
 import SakuraPetals from '../components/ui/SakuraPetals';
 
@@ -55,24 +56,24 @@ const AgeSelectPage: React.FC = () => {
           </div>
         </div>
 
-        <h3 style={{ marginBottom: '15px' }}>Selecciona tu edad:</h3>
+        <h3 style={{ marginBottom: '15px' }}>Selecciona tu etapa o edad:</h3>
 
         <div className="flex-col" style={{ gap: '15px', marginBottom: '30px' }}>
           <AgeCard
-            emoji="🧸"
-            text="3 a 6 años"
+            icon={<ToyIcon size={32} color={ageGroup === '3-6' ? 'var(--primary-text)' : 'var(--primary-color)'} />}
+            text="3 a 6 años (Preescolar)"
             selected={ageGroup === '3-6'}
             onClick={() => setAgeGroup('3-6')}
           />
           <AgeCard
-            emoji="🎒"
-            text="7 a 11 años"
+            icon={<BackpackIcon size={32} color={ageGroup === '7-11' ? 'var(--primary-text)' : 'var(--primary-color)'} />}
+            text="7 a 11 años (Primaria)"
             selected={ageGroup === '7-11'}
             onClick={() => setAgeGroup('7-11')}
           />
           <AgeCard
-            emoji="📱"
-            text="12 a 15 años"
+            icon={<SmartphoneIcon size={32} color={ageGroup === '12-15' ? 'var(--primary-text)' : 'var(--primary-color)'} />}
+            text="12 a 15 años (Secundaria)"
             selected={ageGroup === '12-15'}
             onClick={() => setAgeGroup('12-15')}
           />
@@ -86,7 +87,7 @@ const AgeSelectPage: React.FC = () => {
   );
 };
 
-const AgeCard = ({ emoji, text, selected, onClick }: any) => {
+const AgeCard = ({ icon, text, selected, onClick }: any) => {
   return (
     <button
       onClick={onClick}
@@ -95,10 +96,10 @@ const AgeCard = ({ emoji, text, selected, onClick }: any) => {
         color: selected ? 'var(--primary-text)' : 'var(--text-main)',
         border: `2px solid ${selected ? 'var(--primary-text)' : 'transparent'}`,
         borderRadius: 'var(--radius-card)',
-        padding: '20px',
+        padding: '18px 20px',
         textAlign: 'center',
         cursor: 'pointer',
-        fontSize: '1.2rem',
+        fontSize: '1.1rem',
         fontWeight: 600,
         transition: 'all var(--transition)',
         width: '100%',
@@ -108,7 +109,7 @@ const AgeCard = ({ emoji, text, selected, onClick }: any) => {
         gap: '15px'
       }}
     >
-      <span style={{ fontSize: '2rem' }}>{emoji}</span>
+      {icon}
       {text}
     </button>
   );

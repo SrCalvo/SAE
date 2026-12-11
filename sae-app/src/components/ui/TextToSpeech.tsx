@@ -7,7 +7,7 @@ interface TextToSpeechProps {
   size?: number;
 }
 
-export const TextToSpeech: React.FC<TextToSpeechProps> = ({ text, className = '', size = 20 }) => {
+export const TextToSpeech: React.FC<TextToSpeechProps> = ({ text, className = '', size = 18 }) => {
   const [speaking, setSpeaking] = useState(false);
   const [supported, setSupported] = useState(true);
   const { state } = useAppContext();
@@ -30,21 +30,39 @@ export const TextToSpeech: React.FC<TextToSpeechProps> = ({ text, className = ''
       return;
     }
 
-    window.speechSynthesis.cancel(); // Stop any active speech
+    window.speechSynthesis.cancel(); // Stop active speech
 
     const utterance = new SpeechSynthesisUtterance(text);
     utterance.lang = 'es-MX'; // Mexican Spanish
 
-    // Adjust rate based on app state
+    // Look for a female Spanish voice
+    const voices = window.speechSynthesis.getVoices();
+    const femaleVoiceNames = ['paulina', 'monica', 'sabina', 'paloma', 'luciana', 'hilda', 'dalia', 'margarita', 'google español', 'femenino', 'female', 'soft'];
+
+    let selectedVoice = voices.find(v =>
+      v.lang.startsWith('es') && femaleVoiceNames.some(name => v.name.toLowerCase().includes(name))
+    );
+
+    // Fallback to any Spanish voice if specific female voice isn't explicitly named
+    if (!selectedVoice) {
+      selectedVoice = voices.find(v => v.lang.startsWith('es'));
+    }
+
+    if (selectedVoice) {
+      utterance.voice = selectedVoice;
+    }
+
+    // Pitch: 1.30 gives a warm, sweet, young female tone for Lumi
+    utterance.pitch = 1.30;
+
+    // Speed Rate
     if (state.voiceSpeed === 'slow') {
       utterance.rate = 0.75;
     } else if (state.voiceSpeed === 'fast') {
-      utterance.rate = 1.25;
+      utterance.rate = 1.20;
     } else {
-      utterance.rate = 0.95; // Gentle pace
+      utterance.rate = 0.95; // Relaxed friendly pace
     }
-
-    utterance.pitch = 1.05; // Slightly higher/friendly tone for Lumi
 
     utterance.onend = () => setSpeaking(false);
     utterance.onerror = () => setSpeaking(false);
@@ -60,8 +78,8 @@ export const TextToSpeech: React.FC<TextToSpeechProps> = ({ text, className = ''
       type="button"
       onClick={speak}
       className={className}
-      title={speaking ? 'Detener voz de Lumi' : 'Escuchar respuesta de Lumi en voz alta'}
-      aria-label={speaking ? 'Detener lectura' : 'Escuchar en voz alta'}
+      title={speaking ? 'Detener voz de Lumi' : 'Escuchar voz femenina de Lumi'}
+      aria-label={speaking ? 'Detener lectura' : 'Escuchar voz de Lumi'}
       style={{
         background: 'none',
         border: 'none',

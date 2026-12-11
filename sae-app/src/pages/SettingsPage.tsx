@@ -1,10 +1,21 @@
-import React from 'react';
+import React, { useState } from 'react';
 import { Card } from '../components/ui/Card';
 import { Button } from '../components/ui/Button';
+import { TrashIcon, SunIcon, MoonIcon, SparklesIcon } from '../components/ui/Icons';
 import { useAppContext } from '../contexts/AppContext';
 
 const SettingsPage: React.FC = () => {
-  const { state, updateState, resetSettings } = useAppContext();
+  const { state, updateState, resetSettings, clearCheckIn } = useAppContext();
+  const [clearedNotice, setClearedNotice] = useState(false);
+
+  const handleClearMemory = () => {
+    localStorage.removeItem('sae-prefs');
+    localStorage.removeItem('sae-cookie-notice');
+    clearCheckIn();
+    resetSettings();
+    setClearedNotice(true);
+    setTimeout(() => setClearedNotice(false), 4000);
+  };
 
   return (
     <Card style={{ marginTop: '20px' }}>
@@ -25,9 +36,9 @@ const SettingsPage: React.FC = () => {
 
       {/* Voice Speed & Reading */}
       <div style={{ marginBottom: '30px' }}>
-        <h3 style={{ borderBottom: '2px solid var(--bg-secondary)', paddingBottom: '10px', marginBottom: '15px' }}>🔊 Lectura por Voz de Lumi</h3>
+        <h3 style={{ borderBottom: '2px solid var(--bg-secondary)', paddingBottom: '10px', marginBottom: '15px' }}>🔊 Voz Femenina de Lumi</h3>
         <span style={{ fontSize: '0.9rem', color: 'var(--text-muted)', display: 'block', marginBottom: '12px' }}>
-          Velocidad de reproducción de la voz sintética:
+          Velocidad de reproducción de la voz sintética de Lumi:
         </span>
         <div className="grid-3">
           <SelectBtn text="Lento 🐢" sel={state.voiceSpeed === 'slow'} onClick={() => updateState({ voiceSpeed: 'slow' })} />
@@ -49,8 +60,30 @@ const SettingsPage: React.FC = () => {
       <div style={{ marginBottom: '30px' }}>
         <h3 style={{ borderBottom: '2px solid var(--bg-secondary)', paddingBottom: '10px', marginBottom: '15px' }}>🌓 Modo de Pantalla</h3>
         <div className="grid-2">
-          <SelectBtn text="Modo Claro ☀️" sel={state.mode === 'light'} onClick={() => updateState({ mode: 'light' })} />
-          <SelectBtn text="Modo Oscuro 🌙" sel={state.mode === 'dark-mode'} onClick={() => updateState({ mode: 'dark-mode' })} />
+          <button
+            onClick={() => updateState({ mode: 'light' })}
+            style={{
+              backgroundColor: state.mode === 'light' ? 'var(--primary-color)' : 'var(--bg-secondary)',
+              color: state.mode === 'light' ? 'var(--primary-text)' : 'var(--text-main)',
+              border: `2px solid ${state.mode === 'light' ? 'var(--primary-text)' : 'transparent'}`,
+              padding: '15px', borderRadius: 'var(--radius-card)', cursor: 'pointer', fontWeight: 600,
+              display: 'flex', alignItems: 'center', justifyContent: 'center', gap: '8px'
+            }}
+          >
+            <SunIcon size={20} /> Modo Claro
+          </button>
+          <button
+            onClick={() => updateState({ mode: 'dark-mode' })}
+            style={{
+              backgroundColor: state.mode === 'dark-mode' ? 'var(--primary-color)' : 'var(--bg-secondary)',
+              color: state.mode === 'dark-mode' ? 'var(--primary-text)' : 'var(--text-main)',
+              border: `2px solid ${state.mode === 'dark-mode' ? 'var(--primary-text)' : 'transparent'}`,
+              padding: '15px', borderRadius: 'var(--radius-card)', cursor: 'pointer', fontWeight: 600,
+              display: 'flex', alignItems: 'center', justifyContent: 'center', gap: '8px'
+            }}
+          >
+            <MoonIcon size={20} /> Modo Oscuro
+          </button>
         </div>
       </div>
 
@@ -91,8 +124,33 @@ const SettingsPage: React.FC = () => {
         </div>
       </div>
 
+      {/* Advanced Data Clear & Privacy Section */}
+      <div style={{ marginBottom: '30px', backgroundColor: 'var(--bg-secondary)', padding: '20px', borderRadius: 'var(--radius-card)' }}>
+        <h3 style={{ marginBottom: '10px', display: 'flex', alignItems: 'center', gap: '8px' }}>
+          <TrashIcon size={22} color="var(--alert-color)" /> Gestión de Memoria Local & Datos
+        </h3>
+        <p style={{ fontSize: '0.88rem', color: 'var(--text-muted)', marginBottom: '15px' }}>
+          Para pruebas en navegador local, puedes purgar de forma inmediata todas las preferencias guardadas en tu memoria `localStorage`:
+        </p>
+
+        {clearedNotice && (
+          <div style={{ backgroundColor: '#81C784', color: 'white', padding: '10px', borderRadius: '8px', marginBottom: '12px', textAlign: 'center', fontWeight: 600 }}>
+            ✓ Se ha borrado toda la memoria local y reiniciado la sesión.
+          </div>
+        )}
+
+        <Button
+          onClick={handleClearMemory}
+          variant="outline"
+          fullWidth
+          style={{ borderColor: 'var(--alert-color)', color: 'var(--alert-color)' }}
+        >
+          Borrar Memoria Local y Reiniciar Sesión
+        </Button>
+      </div>
+
       <Button variant="outline" onClick={resetSettings} fullWidth>
-        Restaurar Valores por Defecto
+        Restaurar Ajustes por Defecto
       </Button>
     </Card>
   );
