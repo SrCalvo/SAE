@@ -1,4 +1,4 @@
-import React from 'react';
+import React, { useState } from 'react';
 import { Button } from '../ui/Button';
 import './SosModal.css';
 
@@ -8,6 +8,8 @@ interface SosModalProps {
 }
 
 const SosModal: React.FC<SosModalProps> = ({ isOpen, onClose }) => {
+  const [adultAlerted, setAdultAlerted] = useState(false);
+
   if (!isOpen) return null;
 
   return (
@@ -17,7 +19,7 @@ const SosModal: React.FC<SosModalProps> = ({ isOpen, onClose }) => {
           No estás solo. Pedir ayuda es de valientes.
         </h2>
         <p style={{ fontSize: '0.95rem', color: 'var(--text-main)', marginBottom: '15px' }}>
-          SAE es una herramienta digital de acompañamiento, no un servicio de emergencias médicas ni un reemplazo de profesionales o familiares.
+          SAE es una herramienta digital de acompañamiento en modo demostración. <strong>No envía alertas automáticas a ninguna persona ni autoridad.</strong>
         </p>
 
         <div className="sos-actions" style={{ marginTop: '20px' }}>
@@ -31,18 +33,24 @@ const SosModal: React.FC<SosModalProps> = ({ isOpen, onClose }) => {
             </Button>
           </a>
 
-          <Button
-            variant="outline"
-            fullWidth
-            style={{ backgroundColor: 'var(--bg-secondary)', color: 'var(--text-main)', border: 'none' }}
-            onClick={() => alert("Simulación Informativa: En una versión final integrada con tutores, aquí se enviará una notificación a la persona que elegiste.")}
-          >
-            👤 Avisar a mi Adulto de Confianza (Simulación)
-          </Button>
+          {!adultAlerted ? (
+            <Button
+              variant="outline"
+              fullWidth
+              style={{ backgroundColor: 'var(--bg-secondary)', color: 'var(--text-main)', border: 'none' }}
+              onClick={() => setAdultAlerted(true)}
+            >
+              👤 Avisar a mi Adulto de Confianza (Simulación)
+            </Button>
+          ) : (
+            <div style={{ backgroundColor: 'var(--bg-secondary)', padding: '12px', borderRadius: '12px', fontSize: '0.88rem', color: 'var(--text-main)' }}>
+              ℹ️ <strong>Aviso de Demostración:</strong> En la versión de producción conectada con tutores, se notificará al contacto registrado. En este modo demostración no se ha enviado ningún mensaje.
+            </div>
+          )}
         </div>
 
         <div style={{ marginTop: '20px' }}>
-          <Button variant="outline" fullWidth onClick={onClose} style={{ border: 'none', color: 'var(--text-muted)' }}>
+          <Button variant="outline" fullWidth onClick={() => { setAdultAlerted(false); onClose(); }} style={{ border: 'none', color: 'var(--text-muted)' }}>
             Volver a SAE
           </Button>
         </div>
