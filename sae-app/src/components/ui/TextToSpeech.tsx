@@ -32,7 +32,7 @@ export const TextToSpeech: React.FC<TextToSpeechProps> = ({ text, className = ''
     }
 
     setSpeaking(true);
-    speakFemaleText(text, state.voiceSpeed, () => setSpeaking(false));
+    speakFemaleText(text, state.voiceSpeed, state.selectedVoiceName, () => setSpeaking(false));
   };
 
   if (!supported) return null;

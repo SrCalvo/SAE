@@ -28,6 +28,7 @@ interface AppState {
   sakuraEnabled: boolean;
   voiceSpeed: VoiceSpeed;
   autoReadVoice: boolean;
+  selectedVoiceName: string;
   ageGroup: AgeGroup;
   alias: string;
   activeCheckIn: CheckInContextData | null;
@@ -51,6 +52,7 @@ const defaultState: AppState = {
   sakuraEnabled: true,
   voiceSpeed: 'normal',
   autoReadVoice: false,
+  selectedVoiceName: '',
   ageGroup: 'none',
   alias: '',
   activeCheckIn: null

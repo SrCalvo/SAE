@@ -1,12 +1,26 @@
-import React, { useState } from 'react';
+import React, { useState, useEffect } from 'react';
 import { Card } from '../components/ui/Card';
 import { Button } from '../components/ui/Button';
-import { TrashIcon, SunIcon, MoonIcon, SparklesIcon } from '../components/ui/Icons';
+import { TrashIcon, SunIcon, MoonIcon } from '../components/ui/Icons';
 import { useAppContext } from '../contexts/AppContext';
+import { getFemaleSpanishVoices, speakFemaleText } from '../utils/speech';
 
 const SettingsPage: React.FC = () => {
   const { state, updateState, resetSettings, clearCheckIn } = useAppContext();
   const [clearedNotice, setClearedNotice] = useState(false);
+  const [availableVoices, setAvailableVoices] = useState<SpeechSynthesisVoice[]>([]);
+
+  useEffect(() => {
+    const updateVoices = () => {
+      const voices = getFemaleSpanishVoices();
+      setAvailableVoices(voices);
+    };
+
+    updateVoices();
+    if ('speechSynthesis' in window && window.speechSynthesis.onvoiceschanged !== undefined) {
+      window.speechSynthesis.onvoiceschanged = updateVoices;
+    }
+  }, []);
 
   const handleClearMemory = () => {
     localStorage.removeItem('sae-prefs');
@@ -15,6 +29,14 @@ const SettingsPage: React.FC = () => {
     resetSettings();
     setClearedNotice(true);
     setTimeout(() => setClearedNotice(false), 4000);
+  };
+
+  const handleTestVoice = () => {
+    speakFemaleText(
+      "Hola, soy Lumi. Esta es mi voz femenina para acompañarte en tu día.",
+      state.voiceSpeed,
+      state.selectedVoiceName
+    );
   };
 
   return (
@@ -34,11 +56,46 @@ const SettingsPage: React.FC = () => {
         </div>
       </div>
 
-      {/* Voice Speed & Reading */}
+      {/* Voice Selection & Speed */}
       <div style={{ marginBottom: '30px' }}>
-        <h3 style={{ borderBottom: '2px solid var(--bg-secondary)', paddingBottom: '10px', marginBottom: '15px' }}>🔊 Voz Femenina de Lumi</h3>
+        <h3 style={{ borderBottom: '2px solid var(--bg-secondary)', paddingBottom: '10px', marginBottom: '15px' }}>🔊 Seleccionar Voz Femenina de Lumi</h3>
+
+        {availableVoices.length > 0 && (
+          <div style={{ marginBottom: '15px' }}>
+            <label style={{ display: 'block', fontSize: '0.9rem', fontWeight: 600, marginBottom: '6px' }}>
+              Elige la voz femenina instalada en tu dispositivo:
+            </label>
+            <div style={{ display: 'flex', gap: '10px', alignItems: 'center' }}>
+              <select
+                value={state.selectedVoiceName}
+                onChange={(e) => updateState({ selectedVoiceName: e.target.value })}
+                style={{
+                  flexGrow: 1,
+                  padding: '12px 14px',
+                  borderRadius: '12px',
+                  border: '2px solid var(--bg-secondary)',
+                  backgroundColor: 'var(--surface)',
+                  color: 'var(--text-main)',
+                  fontSize: '0.95rem',
+                  fontFamily: 'inherit'
+                }}
+              >
+                <option value="">✨ Detección Automática (Mejor Voz Femenina)</option>
+                {availableVoices.map((v) => (
+                  <option key={v.name} value={v.name}>
+                    {v.name} ({v.lang})
+                  </option>
+                ))}
+              </select>
+              <Button onClick={handleTestVoice} style={{ padding: '12px 16px', minWidth: 'auto', fontSize: '0.9rem' }}>
+                🔊 Probar
+              </Button>
+            </div>
+          </div>
+        )}
+
         <span style={{ fontSize: '0.9rem', color: 'var(--text-muted)', display: 'block', marginBottom: '12px' }}>
-          Velocidad de reproducción de la voz sintética de Lumi:
+          Velocidad de reproducción de la voz:
         </span>
         <div className="grid-3">
           <SelectBtn text="Lento 🐢" sel={state.voiceSpeed === 'slow'} onClick={() => updateState({ voiceSpeed: 'slow' })} />
