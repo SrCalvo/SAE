@@ -53,6 +53,18 @@ const ChatPage: React.FC = () => {
   const [lumiState, setLumiState] = useState<'default' | 'listening' | 'empathy'>('default');
   const scrollRef = useRef<HTMLDivElement>(null);
 
+  // Check if user came from Emotional Check-in with active context
+  useEffect(() => {
+    if (state.activeCheckIn) {
+      const { emotion, nuance, notes } = state.activeCheckIn;
+      const checkInGreeting = `¡Hola! Veo en tu Check-in que hoy te sientes ${emotion.toUpperCase()}${nuance ? ` (${nuance})` : ''}.${notes ? ` Mencionaste: "${notes}".` : ''} Gracias por compartirlo. Estoy aquí para platicar contigo de esto o de lo que necesites.`;
+
+      setMessages([
+        { id: Date.now(), text: checkInGreeting, sender: 'lumi', time: getCurrentTime() }
+      ]);
+    }
+  }, [state.activeCheckIn]);
+
   useEffect(() => {
     if (scrollRef.current) {
       scrollRef.current.scrollTop = scrollRef.current.scrollHeight;
@@ -147,6 +159,13 @@ const ChatPage: React.FC = () => {
           🔊 {state.autoReadVoice ? 'Voz On' : 'Voz Off'}
         </button>
       </div>
+
+      {/* Context Banner from Check-in */}
+      {state.activeCheckIn && (
+        <div style={{ backgroundColor: 'rgba(77, 182, 172, 0.15)', padding: '6px 12px', textAlign: 'center', fontSize: '0.82rem', color: 'var(--text-main)', fontWeight: 600 }}>
+          💡 Sesión conectada con tu Check-in Emocional ({state.activeCheckIn.emotion.toUpperCase()})
+        </div>
+      )}
 
       {/* Demo Banner */}
       <div style={{ backgroundColor: 'var(--bg-secondary)', padding: '5px 12px', textAlign: 'center', fontSize: '0.78rem', color: 'var(--text-muted)' }}>

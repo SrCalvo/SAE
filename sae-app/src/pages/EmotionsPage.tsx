@@ -17,7 +17,7 @@ const NUANCED_WORDS: Record<string, string[]> = {
 
 const EmotionsPage: React.FC = () => {
   const navigate = useNavigate();
-  const { state } = useAppContext();
+  const { state, updateState } = useAppContext();
 
   const [step, setStep] = useState<1 | 2 | 3>(1);
   const [emotion, setEmotion] = useState<string>('');
@@ -37,6 +37,14 @@ const EmotionsPage: React.FC = () => {
   };
 
   const handleFinish = () => {
+    updateState({
+      activeCheckIn: {
+        emotion,
+        nuance: nuance || undefined,
+        notes: notes.trim() || undefined,
+        timestamp: Date.now()
+      }
+    });
     setCompleted(true);
   };
 
@@ -52,19 +60,31 @@ const EmotionsPage: React.FC = () => {
         </div>
         <h2>¡Gracias por registrar cómo te sientes!</h2>
         <p style={{ fontSize: '1rem', color: 'var(--text-main)', marginTop: '10px' }}>
-          Identificar tus emociones es un superpoder. Tus respuestas se han procesado únicamente en tu pantalla y no se guardaron en ningún servidor.
+          Identificar tus emociones es un superpoder. Tus respuestas han preparado a Lumi para conversar contigo de forma personalizada.
         </p>
 
         <div style={{ backgroundColor: 'var(--bg-secondary)', padding: '20px', borderRadius: 'var(--radius-card)', marginTop: '20px', textAlign: 'left' }}>
-          <h4 style={{ margin: '0 0 10px', color: 'var(--primary-color)' }}>🌱 Autorregulación Sugerida:</h4>
-          <p style={{ margin: 0, fontSize: '0.95rem' }}>
-            Tómate 1 minuto para inhalar suavemente por la nariz y exhalar por la boca. ¿Te gustaría realizar un ejercicio de respiración o escuchar música?
+          <h4 style={{ margin: '0 0 10px', color: 'var(--primary-color)' }}>🌱 Resumen de tu Check-in:</h4>
+          <p style={{ margin: '0 0 6px', fontSize: '0.95rem' }}>
+            • <strong>Estado:</strong> {emotion.toUpperCase()} {nuance ? `(${nuance})` : ''}
           </p>
+          {notes && (
+            <p style={{ margin: 0, fontSize: '0.9rem', fontStyle: 'italic', color: 'var(--text-muted)' }}>
+              "{notes}"
+            </p>
+          )}
         </div>
 
-        <div style={{ display: 'flex', flexDirection: 'column', gap: '10px', marginTop: '25px' }}>
-          <Button onClick={() => navigate('/activities')}>Ir a Ejercicios de Respiración</Button>
-          <Button variant="outline" onClick={() => navigate('/dashboard')}>Volver al Tablero</Button>
+        <div style={{ display: 'flex', flexDirection: 'column', gap: '12px', marginTop: '25px' }}>
+          <Button onClick={() => navigate('/chat')} fullWidth style={{ backgroundColor: 'var(--primary-color)', color: 'var(--primary-text)' }}>
+            🤖 Platicar con Lumi sobre cómo me siento
+          </Button>
+          <Button variant="outline" onClick={() => navigate('/activities')}>
+            🧘 Ir a Ejercicios de Respiración
+          </Button>
+          <Button variant="outline" onClick={() => navigate('/dashboard')} style={{ border: 'none' }}>
+            Volver al Tablero
+          </Button>
         </div>
       </Card>
     );
@@ -174,7 +194,7 @@ const EmotionsPage: React.FC = () => {
           )}
 
           <Button onClick={handleFinish} fullWidth>
-            Guardar y Finalizar Check-in
+            Guardar y Conectar con Lumi
           </Button>
         </>
       )}

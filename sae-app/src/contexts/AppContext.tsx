@@ -10,6 +10,13 @@ type MotionStyle = 'motion-normal' | 'motion-reduced';
 type VoiceSpeed = 'normal' | 'slow' | 'fast';
 type AgeGroup = 'none' | '3-6' | '7-11' | '12-15';
 
+export interface CheckInContextData {
+  emotion: string;
+  nuance?: string;
+  notes?: string;
+  timestamp: number;
+}
+
 interface AppState {
   theme: Theme;
   mode: Mode;
@@ -23,12 +30,14 @@ interface AppState {
   autoReadVoice: boolean;
   ageGroup: AgeGroup;
   alias: string;
+  activeCheckIn: CheckInContextData | null;
 }
 
 interface AppContextType {
   state: AppState;
   updateState: (updates: Partial<AppState>) => void;
   resetSettings: () => void;
+  clearCheckIn: () => void;
 }
 
 const defaultState: AppState = {
@@ -43,7 +52,8 @@ const defaultState: AppState = {
   voiceSpeed: 'normal',
   autoReadVoice: false,
   ageGroup: 'none',
-  alias: ''
+  alias: '',
+  activeCheckIn: null
 };
 
 const AppContext = createContext<AppContextType | undefined>(undefined);
@@ -54,8 +64,8 @@ export const AppProvider: React.FC<{ children: React.ReactNode }> = ({ children 
       const saved = localStorage.getItem('sae-prefs');
       if (saved) {
         const parsed = JSON.parse(saved);
-        // Do not persist ageGroup and alias for safety
-        return { ...defaultState, ...parsed, ageGroup: 'none', alias: '' };
+        // Do not persist session/emotional data in localStorage for privacy
+        return { ...defaultState, ...parsed, ageGroup: 'none', alias: '', activeCheckIn: null };
       }
     } catch (e) {
       console.warn('LocalStorage error');
@@ -65,7 +75,7 @@ export const AppProvider: React.FC<{ children: React.ReactNode }> = ({ children 
 
   useEffect(() => {
     // Save visual preferences (exclude sensitive/session data)
-    const { ageGroup, alias, ...visualPrefs } = state;
+    const { ageGroup, alias, activeCheckIn, ...visualPrefs } = state;
     localStorage.setItem('sae-prefs', JSON.stringify(visualPrefs));
 
     // Apply classes to body
@@ -76,16 +86,21 @@ export const AppProvider: React.FC<{ children: React.ReactNode }> = ({ children 
     setState(prev => ({ ...prev, ...updates }));
   };
 
+  const clearCheckIn = () => {
+    setState(prev => ({ ...prev, activeCheckIn: null }));
+  };
+
   const resetSettings = () => {
     setState(prev => ({
       ...defaultState,
       ageGroup: prev.ageGroup,
-      alias: prev.alias
+      alias: prev.alias,
+      activeCheckIn: null
     }));
   };
 
   return (
-    <AppContext.Provider value={{ state, updateState, resetSettings }}>
+    <AppContext.Provider value={{ state, updateState, resetSettings, clearCheckIn }}>
       {children}
     </AppContext.Provider>
   );
