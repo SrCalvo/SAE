@@ -2,24 +2,30 @@ import React from 'react';
 import { useNavigate } from 'react-router-dom';
 import { Button } from '../components/ui/Button';
 import { Lumi } from '../components/ui/Lumi';
+import { TextToSpeech } from '../components/ui/TextToSpeech';
 import SakuraPetals from '../components/ui/SakuraPetals';
 
 const WelcomePage: React.FC = () => {
   const navigate = useNavigate();
 
+  const welcomeText = "Bienvenido a SAE. Soy Lumi, tu acompañante virtual. No soy un doctor ni una persona real, pero estoy aquí para escucharte, ayudarte a respirar y sugerirte actividades tranquilas. Si necesitas ayuda humana urgente, siempre puedes presionar el botón SOS.";
+
   return (
     <>
       <SakuraPetals />
-      <div className="container" style={{ textAlign: 'center', paddingTop: '5vh', maxWidth: '600px', position: 'relative', zIndex: 2 }}>
+      <div className="container" style={{ textAlign: 'center', paddingTop: '4vh', maxWidth: '600px', position: 'relative', zIndex: 2 }}>
 
         <div className="lumi-hero-card">
           <Lumi />
-          <h1 className="welcome-title" style={{ fontSize: '2.2rem', marginBottom: '10px' }}>
+          <h1 className="welcome-title" style={{ fontSize: '2.2rem', marginBottom: '8px' }}>
             Bienvenido a SAE
           </h1>
           <p style={{ fontSize: '1.05rem', color: 'var(--text-main)', marginBottom: '10px' }}>
             Tu espacio seguro de acompañamiento emocional.
           </p>
+          <div style={{ marginTop: '8px' }}>
+            <TextToSpeech text={welcomeText} size={18} />
+          </div>
         </div>
 
         <div className="card" style={{ padding: '25px', textAlign: 'left' }}>

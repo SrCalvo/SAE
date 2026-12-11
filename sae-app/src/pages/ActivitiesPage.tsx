@@ -2,7 +2,10 @@ import React, { useState, useEffect } from 'react';
 import { Card } from '../components/ui/Card';
 import { Button } from '../components/ui/Button';
 import { LofiPlayer } from '../components/ui/LofiPlayer';
-import { ScholarIcon, SearchIcon, ExternalLinkIcon, BookIcon, TeacherIcon } from '../components/ui/Icons';
+import { VoiceInput } from '../components/ui/VoiceInput';
+import { TextToSpeech } from '../components/ui/TextToSpeech';
+import { ScholarIcon, SearchIcon, ExternalLinkIcon, BookIcon } from '../components/ui/Icons';
+import { useAppContext } from '../contexts/AppContext';
 
 const ActivitiesPage: React.FC = () => {
   return (
@@ -14,7 +17,7 @@ const ActivitiesPage: React.FC = () => {
         <p style={{ margin: 0, color: 'var(--text-main)' }}>Herramientas para calmar la mente y fortalecer tus emociones.</p>
       </Card>
 
-      {/* Breathing Meditation Widget */}
+      {/* Breathing Meditation Widget with Voice Guidance */}
       <BreathingWidget />
 
       {/* Gratitude & Reflection Card */}
@@ -26,7 +29,7 @@ const ActivitiesPage: React.FC = () => {
       {/* Google Scholar / Investigación Académica & Docente Widget */}
       <GoogleScholarWidget />
 
-      {/* Wellness Reading / Advice Cards */}
+      {/* Wellness Reading / Advice Cards with TextToSpeech */}
       <Card style={{ marginTop: '20px' }}>
         <h3 style={{ marginBottom: '15px', display: 'flex', alignItems: 'center', gap: '8px' }}>
           <BookIcon size={22} color="var(--primary-color)" /> Consejos y Lecturas
@@ -34,14 +37,20 @@ const ActivitiesPage: React.FC = () => {
 
         <div style={{ display: 'flex', flexDirection: 'column', gap: '12px' }}>
           <div style={{ backgroundColor: 'var(--bg-secondary)', padding: '16px', borderRadius: 'var(--radius-card)', borderLeft: '4px solid var(--primary-color)' }}>
-            <h4 style={{ margin: '0 0 5px' }}>🤝 Pedir ayuda es de valientes</h4>
+            <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center' }}>
+              <h4 style={{ margin: '0 0 5px' }}>🤝 Pedir ayuda es de valientes</h4>
+              <TextToSpeech text="Pedir ayuda es de valientes. No tienes que resolver todo tú solo. Hablar con un amigo, maestro, orientadora o psicólogo aligera la carga." size={16} />
+            </div>
             <p style={{ margin: 0, fontSize: '0.9rem' }}>
               No tienes que resolver todo tú solo. Hablar con un amigo, maestro, orientadora o psicólogo aligera la carga.
             </p>
           </div>
 
           <div style={{ backgroundColor: 'var(--bg-secondary)', padding: '16px', borderRadius: 'var(--radius-card)', borderLeft: '4px solid var(--secondary-color)' }}>
-            <h4 style={{ margin: '0 0 5px' }}>🌊 Aceptar que hay días difíciles</h4>
+            <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center' }}>
+              <h4 style={{ margin: '0 0 5px' }}>🌊 Aceptar que hay días difíciles</h4>
+              <TextToSpeech text="Aceptar que hay días difíciles. Las emociones son como olas: llegan, alcanzan su punto alto y luego se retiran. Ninguna tormenta dura para siempre." size={16} />
+            </div>
             <p style={{ margin: 0, fontSize: '0.9rem' }}>
               Las emociones son como olas: llegan, alcanzan su punto alto y luego se retiran. Ninguna tormenta dura para siempre.
             </p>
@@ -53,14 +62,29 @@ const ActivitiesPage: React.FC = () => {
   );
 };
 
-/* Interactive Breathing Widget */
+/* Interactive Breathing Widget with Voice Pronunciation */
 const BreathingWidget: React.FC = () => {
+  const { state } = useAppContext();
   const [isActive, setIsActive] = useState(false);
   const [phase, setPhase] = useState<'Inhala...' | 'Mantén...' | 'Exhala...'>('Inhala...');
   const [timer, setTimer] = useState(4);
 
+  const speakPhase = (text: string) => {
+    if ('speechSynthesis' in window && state.motion !== 'motion-reduced') {
+      window.speechSynthesis.cancel();
+      const utterance = new SpeechSynthesisUtterance(text);
+      utterance.lang = 'es-MX';
+      utterance.rate = 0.85;
+      utterance.pitch = 1.0;
+      window.speechSynthesis.speak(utterance);
+    }
+  };
+
   useEffect(() => {
     if (!isActive) return;
+
+    // Pronounce initial phase
+    speakPhase(phase);
 
     const interval = setInterval(() => {
       setTimer((prev) => {
@@ -68,12 +92,15 @@ const BreathingWidget: React.FC = () => {
 
         if (phase === 'Inhala...') {
           setPhase('Mantén...');
+          speakPhase('Mantén el aire...');
           return 4;
         } else if (phase === 'Mantén...') {
           setPhase('Exhala...');
+          speakPhase('Exhala despacio...');
           return 4;
         } else {
           setPhase('Inhala...');
+          speakPhase('Inhala...');
           return 4;
         }
       });
@@ -87,6 +114,7 @@ const BreathingWidget: React.FC = () => {
       setIsActive(false);
       setPhase('Inhala...');
       setTimer(4);
+      if ('speechSynthesis' in window) window.speechSynthesis.cancel();
     } else {
       setIsActive(true);
       setPhase('Inhala...');
@@ -96,8 +124,8 @@ const BreathingWidget: React.FC = () => {
 
   return (
     <Card style={{ marginTop: '20px', textAlign: 'center' }}>
-      <h3 style={{ marginBottom: '10px' }}>🌬️ Respiración Guiada (4-4-4)</h3>
-      <p style={{ fontSize: '0.9rem', marginBottom: '20px' }}>Inhala paz, exhala tensión.</p>
+      <h3 style={{ marginBottom: '10px' }}>🌬️ Respiración Guiada con Voz de Lumi (4-4-4)</h3>
+      <p style={{ fontSize: '0.9rem', marginBottom: '20px' }}>Inhala paz, exhala tensión. Escucha las instrucciones en voz alta.</p>
 
       <div style={{ display: 'flex', justifyContent: 'center', margin: '20px 0' }}>
         <div
@@ -122,21 +150,28 @@ const BreathingWidget: React.FC = () => {
       </div>
 
       <Button onClick={toggleBreathing} variant={isActive ? 'outline' : 'primary'}>
-        {isActive ? 'Detener Ejercicio' : 'Comenzar Respiración'}
+        {isActive ? 'Detener Ejercicio' : 'Comenzar Respiración con Voz'}
       </Button>
     </Card>
   );
 };
 
-/* Reflection & Gratitude Widget */
+/* Reflection & Gratitude Widget with Voice Input */
 const ReflectionWidget: React.FC = () => {
   const [thought, setThought] = useState('');
   const [saved, setSaved] = useState(false);
 
+  const handleVoiceTranscript = (text: string) => {
+    setThought(prev => prev ? `${prev} ${text}` : text);
+  };
+
   return (
     <Card style={{ marginTop: '20px' }}>
-      <h3 style={{ marginBottom: '10px' }}>📝 Diario de Gratitud Corto</h3>
-      <p style={{ fontSize: '0.9rem' }}>Escribe algo bueno que te haya pasado hoy o algo por lo que estés agradecido:</p>
+      <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center', marginBottom: '10px' }}>
+        <h3 style={{ margin: 0 }}>📝 Diario de Gratitud Corto</h3>
+        <VoiceInput onTranscript={handleVoiceTranscript} />
+      </div>
+      <p style={{ fontSize: '0.9rem' }}>Escribe o habla por micrófono sobre algo bueno que te haya pasado hoy:</p>
 
       {saved ? (
         <div style={{ backgroundColor: 'var(--bg-secondary)', padding: '15px', borderRadius: '12px', textAlign: 'center' }}>
@@ -149,7 +184,7 @@ const ReflectionWidget: React.FC = () => {
             rows={3}
             value={thought}
             onChange={(e) => setThought(e.target.value)}
-            placeholder="Hoy me sentí feliz cuando..."
+            placeholder="Hoy me sentí feliz cuando... (Escribe o habla por micrófono)"
             style={{
               width: '100%',
               padding: '12px',
@@ -171,7 +206,7 @@ const ReflectionWidget: React.FC = () => {
   );
 };
 
-/* Google Scholar Research Widget for Students & Educators */
+/* Google Scholar Research Widget for Students & Educators with Voice Search */
 const GoogleScholarWidget: React.FC = () => {
   const [query, setQuery] = useState('');
 
@@ -187,6 +222,10 @@ const GoogleScholarWidget: React.FC = () => {
     window.open(url, '_blank', 'noopener,noreferrer');
   };
 
+  const handleVoiceTranscript = (text: string) => {
+    setQuery(text);
+  };
+
   return (
     <Card style={{ marginTop: '20px' }}>
       <div style={{ display: 'flex', alignItems: 'center', gap: '10px', marginBottom: '10px' }}>
@@ -197,12 +236,13 @@ const GoogleScholarWidget: React.FC = () => {
         Buscador académico especializado para alumnos, orientadoras, psicólogos y docentes. Encuentra investigaciones, tareas y evidencias sobre desarrollo infantil.
       </p>
 
-      <form onSubmit={handleSearch} style={{ display: 'flex', gap: '10px', marginBottom: '15px' }}>
+      <form onSubmit={handleSearch} style={{ display: 'flex', gap: '8px', marginBottom: '15px', alignItems: 'center' }}>
+        <VoiceInput onTranscript={handleVoiceTranscript} />
         <input
           type="text"
           value={query}
           onChange={(e) => setQuery(e.target.value)}
-          placeholder="Ej: terapia de juego, clima escolar, estrategias docente..."
+          placeholder="Escribe o habla para buscar..."
           style={{
             flexGrow: 1,
             padding: '12px 16px',

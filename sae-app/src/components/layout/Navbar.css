@@ -2,7 +2,7 @@
     display: flex;
     justify-content: space-between;
     align-items: center;
-    padding: 15px 20px;
+    padding: 12px 20px;
     background-color: var(--surface);
     box-shadow: var(--shadow-soft);
     border-radius: var(--radius-card);
@@ -14,7 +14,7 @@
 .nav-brand {
     font-family: 'Montserrat', sans-serif;
     font-weight: 700;
-    font-size: 1.2rem;
+    font-size: 1.25rem;
     color: var(--primary-color);
 }
 .nav-actions {
@@ -29,12 +29,15 @@
     cursor: pointer;
     padding: 8px 14px;
     border-radius: var(--radius-btn);
-    transition: background var(--transition);
+    transition: all var(--transition);
     color: var(--text-main);
     display: flex;
     flex-direction: column;
     align-items: center;
     justify-content: center;
+}
+.nav-actions button svg {
+    display: block;
 }
 .nav-actions button span {
     font-size: 0.72rem;
@@ -44,6 +47,7 @@
 }
 .nav-actions button:hover, .nav-actions button:focus, .nav-actions button.active {
     background-color: var(--bg-secondary);
+    color: var(--primary-color);
     outline: 2px solid var(--primary-color);
 }
 .nav-actions .btn-sos {
@@ -64,6 +68,7 @@
 .nav-actions .btn-sos:hover, .nav-actions .btn-sos:focus {
     background-color: #d32f2f;
     outline: 2px solid #d32f2f;
+    color: white;
 }
 
 @media (max-width: 600px) {
@@ -77,7 +82,7 @@
         border-radius: 24px 24px 0 0;
         padding: 10px 15px;
         padding-bottom: env(safe-area-inset-bottom, 15px);
-        box-shadow: 0 -4px 12px rgba(0,0,0,0.08);
+        box-shadow: 0 -4px 16px rgba(0,0,0,0.1);
         justify-content: space-between;
     }
     .nav-brand {
@@ -90,7 +95,7 @@
     }
     .nav-actions button {
         margin: 0;
-        padding: 8px 12px;
+        padding: 6px 12px;
     }
     .nav-actions button span {
         display: block;

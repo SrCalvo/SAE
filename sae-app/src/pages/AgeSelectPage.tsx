@@ -1,6 +1,7 @@
 import React, { useState } from 'react';
 import { useNavigate } from 'react-router-dom';
 import { Button } from '../components/ui/Button';
+import { VoiceInput } from '../components/ui/VoiceInput';
 import { useAppContext } from '../contexts/AppContext';
 import SakuraPetals from '../components/ui/SakuraPetals';
 
@@ -18,33 +19,40 @@ const AgeSelectPage: React.FC = () => {
     navigate('/dashboard');
   };
 
+  const handleVoiceAlias = (transcript: string) => {
+    setAlias(transcript);
+  };
+
   return (
     <>
       <SakuraPetals />
-      <div className="container" style={{ textAlign: 'center', paddingTop: '5vh', maxWidth: '600px', position: 'relative', zIndex: 2 }}>
+      <div className="container" style={{ textAlign: 'center', paddingTop: '4vh', maxWidth: '600px', position: 'relative', zIndex: 2 }}>
         <h2>Primero, vamos a configurar tu espacio</h2>
 
         <div style={{ textAlign: 'left', marginBottom: '30px', marginTop: '20px' }}>
           <label style={{ display: 'block', marginBottom: '8px', fontWeight: 600 }}>
-            ¿Cómo te gustaría llamarte aquí? (Opcional)
+            ¿Cómo te gustaría llamarte aquí? (Escribe o habla por micrófono)
           </label>
-          <input
-            type="text"
-            value={alias}
-            onChange={(e) => setAlias(e.target.value)}
-            placeholder="Tu alias, apodo o nombre inventado"
-            autoComplete="off"
-            style={{
-              width: '100%',
-              padding: '14px',
-              border: '2px solid var(--bg-secondary)',
-              borderRadius: '12px',
-              fontFamily: 'inherit',
-              fontSize: '1rem',
-              backgroundColor: 'var(--surface)',
-              color: 'var(--text-main)'
-            }}
-          />
+          <div style={{ display: 'flex', gap: '10px', alignItems: 'center' }}>
+            <input
+              type="text"
+              value={alias}
+              onChange={(e) => setAlias(e.target.value)}
+              placeholder="Tu alias o apodo..."
+              autoComplete="off"
+              style={{
+                flexGrow: 1,
+                padding: '14px',
+                border: '2px solid var(--bg-secondary)',
+                borderRadius: '12px',
+                fontFamily: 'inherit',
+                fontSize: '1rem',
+                backgroundColor: 'var(--surface)',
+                color: 'var(--text-main)'
+              }}
+            />
+            <VoiceInput onTranscript={handleVoiceAlias} />
+          </div>
         </div>
 
         <h3 style={{ marginBottom: '15px' }}>Selecciona tu edad:</h3>

@@ -2,11 +2,14 @@ import React from 'react';
 import { useNavigate } from 'react-router-dom';
 import { Card } from '../components/ui/Card';
 import { Lumi } from '../components/ui/Lumi';
+import { TextToSpeech } from '../components/ui/TextToSpeech';
 import { useAppContext } from '../contexts/AppContext';
 
 const DashboardPage: React.FC = () => {
   const navigate = useNavigate();
   const { state } = useAppContext();
+
+  const dailyQuote = "Sentir cualquier emoción está bien. Darte permiso para sentirla es el primer paso para estar en paz.";
 
   return (
     <div style={{ marginTop: '10px' }}>
@@ -101,11 +104,14 @@ const DashboardPage: React.FC = () => {
 
       {/* Quote / Reflection Card */}
       <Card style={{ marginTop: '20px', backgroundColor: 'var(--surface)' }}>
-        <h4 style={{ fontSize: '0.9rem', color: 'var(--primary-color)', textTransform: 'uppercase', letterSpacing: '1px', marginBottom: '8px' }}>
-          💡 Reflexión del día
-        </h4>
+        <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center', marginBottom: '8px' }}>
+          <h4 style={{ fontSize: '0.9rem', color: 'var(--primary-color)', textTransform: 'uppercase', letterSpacing: '1px', margin: 0 }}>
+            💡 Reflexión del día
+          </h4>
+          <TextToSpeech text={dailyQuote} size={16} />
+        </div>
         <p style={{ fontStyle: 'italic', fontSize: '1rem', color: 'var(--text-main)', margin: 0 }}>
-          "Sentir cualquier emoción está bien. Darte permiso para sentirla es el primer paso para estar en paz."
+          "{dailyQuote}"
         </p>
       </Card>
 
