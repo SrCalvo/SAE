@@ -11,6 +11,8 @@ interface Message {
   id: number;
   text: string;
   sender: 'user' | 'lumi';
+  time: string;
+  reaction?: string;
 }
 
 const CHIP_SUGGESTIONS = [
@@ -31,15 +33,20 @@ const RESPONSES_BY_KEYWORD: Record<string, string> = {
 const DEFAULT_RESPONSES = [
   "Te escucho con mucha atención. Expresar lo que sientes es un gran paso.",
   "Entiendo lo que me dices. Recuerda que no tienes que resolver todo al mismo tiempo.",
-  "Gracias por compartir esto conmigo. ¿Te gustaría realizar un ejercicio de respiración en la sección de actividades?",
+  "Gracias por compartir esto conmigo. ¿Te gustaría intentar un ejercicio de respiración en la sección de actividades?",
   "Es totalmente válido sentirse así. Estoy aquí para acompañarte mientras ordenas tus pensamientos."
 ];
+
+const getCurrentTime = () => {
+  const now = new Date();
+  return now.toLocaleTimeString([], { hour: '2-digit', minute: '2-digit' });
+};
 
 const ChatPage: React.FC = () => {
   const navigate = useNavigate();
   const { state, updateState } = useAppContext();
   const [messages, setMessages] = useState<Message[]>([
-    { id: 1, text: `¡Hola! Soy Lumi, tu asistente socioemocional. Puedes escribirme, usar el micrófono o elegir un tema de abajo.`, sender: 'lumi' }
+    { id: 1, text: '¡Hola! Soy Lumi, tu asistente socioemocional. Puedes escribirme, usar el micrófono o elegir un tema de abajo.', sender: 'lumi', time: getCurrentTime() }
   ]);
   const [input, setInput] = useState('');
   const [isTyping, setIsTyping] = useState(false);
@@ -55,13 +62,13 @@ const ChatPage: React.FC = () => {
   const sendPromptText = (userText: string) => {
     if (!userText.trim() || isTyping) return;
 
-    const newMsg: Message = { id: Date.now(), text: userText.trim(), sender: 'user' };
+    const newMsg: Message = { id: Date.now(), text: userText.trim(), sender: 'user', time: getCurrentTime() };
     setMessages(prev => [...prev, newMsg]);
     setInput('');
     setIsTyping(true);
     setLumiState('listening');
 
-    // Determine smart response
+    // Determine response
     let matchedReply = '';
     const lower = userText.toLowerCase();
     for (const key of Object.keys(RESPONSES_BY_KEYWORD)) {
@@ -76,7 +83,7 @@ const ChatPage: React.FC = () => {
 
     // Simulate AI response delay
     setTimeout(() => {
-      const replyMsg: Message = { id: Date.now(), text: matchedReply, sender: 'lumi' };
+      const replyMsg: Message = { id: Date.now(), text: matchedReply, sender: 'lumi', time: getCurrentTime() };
       setMessages(prev => [...prev, replyMsg]);
       setIsTyping(false);
       setLumiState('empathy');
@@ -98,10 +105,14 @@ const ChatPage: React.FC = () => {
     setLumiState('listening');
   };
 
-  return (
-    <Card style={{ padding: 0, height: '78dvh', display: 'flex', flexDirection: 'column', overflow: 'hidden', marginTop: '10px' }}>
+  const handleAddReaction = (messageId: number, emoji: string) => {
+    setMessages(prev => prev.map(m => m.id === messageId ? { ...m, reaction: m.reaction === emoji ? undefined : emoji } : m));
+  };
 
-      {/* Header with Lumi Hero Identity styling */}
+  return (
+    <Card style={{ padding: 0, height: '80dvh', display: 'flex', flexDirection: 'column', overflow: 'hidden', marginTop: '10px' }}>
+
+      {/* Stream Chat UI Kit Header */}
       <div style={{ padding: '12px 18px', borderBottom: '2px solid var(--bg-secondary)', backgroundColor: 'var(--surface)', display: 'flex', alignItems: 'center', justifyContent: 'space-between' }}>
         <Button variant="back" onClick={() => navigate('/dashboard')} style={{ margin: 0, padding: 0 }}>⬅ Volver</Button>
 
@@ -112,7 +123,7 @@ const ChatPage: React.FC = () => {
               <span style={{ fontWeight: 700, fontSize: '1.05rem', color: 'var(--text-main)' }}>Lumi</span>
               <span style={{ fontSize: '0.65rem', backgroundColor: '#81C784', color: 'white', padding: '2px 6px', borderRadius: '10px', fontWeight: 700 }}>🟢 En línea</span>
             </div>
-            <span style={{ fontSize: '0.75rem', color: 'var(--primary-color)', fontWeight: 600 }}>Asistente Socioemocional</span>
+            <span style={{ fontSize: '0.75rem', color: 'var(--primary-color)', fontWeight: 600 }}>Acompañante Socioemocional</span>
           </div>
         </div>
 
@@ -137,39 +148,56 @@ const ChatPage: React.FC = () => {
         </button>
       </div>
 
-      {/* Notice Banner */}
-      <div style={{ backgroundColor: 'var(--bg-secondary)', padding: '6px 12px', textAlign: 'center', fontSize: '0.8rem', color: 'var(--text-muted)' }}>
-        ℹ️ Asistente Virtual en Modo Demostración Ilustrativa.
+      {/* Demo Banner */}
+      <div style={{ backgroundColor: 'var(--bg-secondary)', padding: '5px 12px', textAlign: 'center', fontSize: '0.78rem', color: 'var(--text-muted)' }}>
+        ℹ️ Stream Chat UI Kit • Modo Demostración Ilustrativa
       </div>
 
-      {/* Messages Feed */}
-      <div ref={scrollRef} style={{ flexGrow: 1, padding: '18px', overflowY: 'auto', display: 'flex', flexDirection: 'column', gap: '12px', backgroundColor: 'var(--bg-primary)' }}>
+      {/* Stream Chat Message List */}
+      <div ref={scrollRef} style={{ flexGrow: 1, padding: '18px', overflowY: 'auto', display: 'flex', flexDirection: 'column', gap: '14px', backgroundColor: 'var(--bg-primary)' }}>
         {messages.map(m => (
           <div
             key={m.id}
+            className="stream-chat-message"
             style={{
-              maxWidth: '82%',
-              padding: '12px 16px',
-              fontSize: '0.98rem',
-              lineHeight: 1.45,
               alignSelf: m.sender === 'user' ? 'flex-end' : 'flex-start',
               backgroundColor: m.sender === 'user' ? 'var(--primary-color)' : 'var(--surface)',
               color: m.sender === 'user' ? 'var(--primary-text)' : 'var(--text-main)',
               borderRadius: m.sender === 'user'
                 ? '18px 18px 4px 18px'
                 : '18px 18px 18px 4px',
-              boxShadow: '0 2px 6px rgba(0,0,0,0.04)',
-              border: m.sender === 'lumi' ? '1px solid var(--bg-secondary)' : 'none',
-              animation: 'fadeIn 0.3s ease-in-out',
-              display: 'flex',
-              flexDirection: 'column',
-              gap: '6px'
+              boxShadow: '0 2px 8px rgba(0,0,0,0.05)',
+              border: m.sender === 'lumi' ? '1px solid var(--bg-secondary)' : 'none'
             }}
           >
             <div>{m.text}</div>
+
+            {/* Footer with Timestamp and Checkmarks */}
+            <div className="stream-message-footer">
+              <span style={{ fontSize: '0.72rem', opacity: 0.75 }}>{m.time}</span>
+              {m.sender === 'user' ? (
+                <span style={{ color: 'var(--primary-text)', fontWeight: 700 }}>✓✓</span>
+              ) : (
+                <TextToSpeech text={m.text} size={15} />
+              )}
+            </div>
+
+            {/* Reaction Badge or Bar */}
             {m.sender === 'lumi' && (
-              <div style={{ alignSelf: 'flex-start', marginTop: '2px' }}>
-                <TextToSpeech text={m.text} size={16} />
+              <div className="stream-reaction-bar">
+                {['❤️', '⭐', '💡'].map((emoji) => (
+                  <button
+                    key={emoji}
+                    onClick={() => handleAddReaction(m.id, emoji)}
+                    className="stream-reaction-btn"
+                    style={{
+                      backgroundColor: m.reaction === emoji ? 'var(--primary-color)' : 'var(--bg-secondary)',
+                      color: m.reaction === emoji ? 'var(--primary-text)' : 'var(--text-main)'
+                    }}
+                  >
+                    {emoji}
+                  </button>
+                ))}
               </div>
             )}
           </div>
@@ -203,8 +231,7 @@ const ChatPage: React.FC = () => {
                 fontWeight: 600,
                 color: 'var(--text-main)',
                 cursor: 'pointer',
-                whiteSpace: 'nowrap',
-                transition: 'transform 0.2s'
+                whiteSpace: 'nowrap'
               }}
             >
               {chip.label}
@@ -213,8 +240,24 @@ const ChatPage: React.FC = () => {
         </div>
       )}
 
-      {/* Input Area */}
-      <div style={{ display: 'flex', padding: '12px 15px', gap: '8px', backgroundColor: 'var(--surface)', borderTop: '2px solid var(--bg-secondary)', alignItems: 'center' }}>
+      {/* Stream Chat Action Bar */}
+      <div style={{ display: 'flex', padding: '10px 14px', gap: '8px', backgroundColor: 'var(--surface)', borderTop: '2px solid var(--bg-secondary)', alignItems: 'center' }}>
+
+        <button
+          onClick={() => alert("📎 Adjuntar Recurso: En la versión final se podrán adjuntar dibujos o imágenes para trabajar en consulta.")}
+          title="Adjuntar recurso o dibujo"
+          style={{
+            backgroundColor: 'var(--bg-secondary)',
+            border: 'none',
+            borderRadius: '50%',
+            width: '40px',
+            height: '40px',
+            fontSize: '1.2rem',
+            cursor: 'pointer'
+          }}
+        >
+          📎
+        </button>
 
         <VoiceInput onTranscript={handleVoiceTranscript} />
 
@@ -230,20 +273,21 @@ const ChatPage: React.FC = () => {
               sendPromptText(input);
             }
           }}
-          placeholder="Escribe o habla por micrófono..."
-          aria-label="Escribe o habla tu mensaje"
+          placeholder="Escribe un mensaje o habla..."
+          aria-label="Escribe tu mensaje"
           style={{
             flexGrow: 1,
             border: '2px solid var(--bg-secondary)',
             borderRadius: 'var(--radius-btn)',
-            padding: '12px 18px',
+            padding: '10px 16px',
             resize: 'none',
             fontFamily: 'inherit',
-            fontSize: '1rem',
+            fontSize: '0.98rem',
             backgroundColor: 'var(--bg-primary)',
             color: 'var(--text-main)'
           }}
         />
+
         <button
           onClick={() => sendPromptText(input)}
           disabled={!input.trim() || isTyping}
@@ -252,8 +296,8 @@ const ChatPage: React.FC = () => {
             color: input.trim() && !isTyping ? 'var(--primary-text)' : 'var(--text-muted)',
             border: 'none',
             borderRadius: '50%',
-            width: '46px',
-            height: '46px',
+            width: '44px',
+            height: '44px',
             fontSize: '1.2rem',
             display: 'flex',
             alignItems: 'center',

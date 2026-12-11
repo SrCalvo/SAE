@@ -14,10 +14,10 @@ const DashboardPage: React.FC = () => {
   return (
     <div style={{ marginTop: '10px' }}>
 
-      {/* Hero Welcome Card */}
+      {/* Hero Bento Card (Span 12) */}
       <div className="lumi-hero-card">
         <Lumi />
-        <h1 id="greeting-title" style={{ fontSize: '1.8rem', marginBottom: '8px' }}>
+        <h1 id="greeting-title" style={{ fontSize: '1.85rem', marginBottom: '6px' }}>
           ¡Hola, {state.alias || 'amigo'}!
         </h1>
         <p style={{ margin: 0, fontSize: '1rem', color: 'var(--text-main)' }}>
@@ -25,95 +25,106 @@ const DashboardPage: React.FC = () => {
         </p>
       </div>
 
-      {/* Main Action Cards */}
-      <div style={{ display: 'grid', gap: '15px' }}>
+      {/* Bento Grid Layout (Inspiración Bentolio) */}
+      <div className="bento-grid">
 
-        <button
-          onClick={() => navigate('/chat')}
-          style={{
-            display: 'flex',
-            alignItems: 'center',
-            gap: '18px',
-            backgroundColor: 'var(--surface)',
-            padding: '20px',
-            borderRadius: 'var(--radius-card)',
-            border: '2px solid var(--primary-color)',
-            boxShadow: '0 6px 16px rgba(77, 182, 172, 0.25)',
-            cursor: 'pointer',
-            textAlign: 'left',
-            transition: 'all var(--transition)'
-          }}
-        >
-          <span style={{ fontSize: '2.8rem' }}>🤖</span>
-          <div>
-            <div style={{ display: 'flex', alignItems: 'center', gap: '8px' }}>
-              <h3 style={{ margin: 0, fontSize: '1.25rem', color: 'var(--text-main)' }}>Asistente Personal Lumi</h3>
-              <span style={{ fontSize: '0.65rem', backgroundColor: '#81C784', color: 'white', padding: '2px 6px', borderRadius: '10px', fontWeight: 700 }}>🟢 En Línea</span>
+        {/* Bento Item 1: Chat Assistant (Span 6) */}
+        <div className="bento-col-6">
+          <button
+            onClick={() => navigate('/chat')}
+            className="bento-card"
+            style={{
+              width: '100%',
+              height: '100%',
+              display: 'flex',
+              flexDirection: 'column',
+              justifyContent: 'space-between',
+              alignItems: 'flex-start',
+              border: '2px solid var(--primary-color)',
+              boxShadow: '0 6px 16px rgba(77, 182, 172, 0.2)',
+              cursor: 'pointer',
+              textAlign: 'left'
+            }}
+          >
+            <div>
+              <div style={{ display: 'flex', alignItems: 'center', justifyContent: 'space-between', width: '100%', marginBottom: '12px' }}>
+                <span style={{ fontSize: '2.5rem' }}>🤖</span>
+                <span style={{ fontSize: '0.65rem', backgroundColor: '#81C784', color: 'white', padding: '3px 8px', borderRadius: '10px', fontWeight: 700 }}>🟢 En Línea</span>
+              </div>
+              <h3 style={{ margin: '0 0 6px', fontSize: '1.25rem', color: 'var(--text-main)' }}>Asistente Lumi</h3>
+              <p style={{ margin: 0, fontSize: '0.88rem', color: 'var(--text-muted)' }}>Plática guiada por escrito o dictado de voz</p>
             </div>
-            <p style={{ margin: '4px 0 0', fontSize: '0.9rem', color: 'var(--text-muted)' }}>Conversa por escrito o dictado de voz con Lumi</p>
-          </div>
-        </button>
+          </button>
+        </div>
 
-        <button
-          onClick={() => navigate('/emotions')}
-          style={{
-            display: 'flex',
-            alignItems: 'center',
-            gap: '18px',
-            backgroundColor: 'var(--surface)',
-            padding: '20px',
-            borderRadius: 'var(--radius-card)',
-            border: '2px solid var(--secondary-color)',
-            boxShadow: 'var(--shadow-soft)',
-            cursor: 'pointer',
-            textAlign: 'left',
-            transition: 'all var(--transition)'
-          }}
-        >
-          <span style={{ fontSize: '2.8rem' }}>💬</span>
-          <div>
-            <h3 style={{ margin: 0, fontSize: '1.2rem', color: 'var(--text-main)' }}>Check-in Emocional</h3>
-            <p style={{ margin: '4px 0 0', fontSize: '0.9rem', color: 'var(--text-muted)' }}>Identifica tus emociones paso a paso</p>
-          </div>
-        </button>
+        {/* Bento Item 2: Emotion Check-in (Span 6) */}
+        <div className="bento-col-6">
+          <button
+            onClick={() => navigate('/emotions')}
+            className="bento-card"
+            style={{
+              width: '100%',
+              height: '100%',
+              display: 'flex',
+              flexDirection: 'column',
+              justifyContent: 'space-between',
+              alignItems: 'flex-start',
+              border: '2px solid var(--secondary-color)',
+              cursor: 'pointer',
+              textAlign: 'left'
+            }}
+          >
+            <div>
+              <div style={{ fontSize: '2.5rem', marginBottom: '12px' }}>💬</div>
+              <h3 style={{ margin: '0 0 6px', fontSize: '1.25rem', color: 'var(--text-main)' }}>Check-in Emocional</h3>
+              <p style={{ margin: 0, fontSize: '0.88rem', color: 'var(--text-muted)' }}>Explora tus emociones paso a paso</p>
+            </div>
+          </button>
+        </div>
 
-        <button
-          onClick={() => navigate('/activities')}
-          style={{
-            display: 'flex',
-            alignItems: 'center',
-            gap: '18px',
-            backgroundColor: 'var(--bg-secondary)',
-            padding: '20px',
-            borderRadius: 'var(--radius-card)',
-            border: 'none',
-            boxShadow: 'var(--shadow-soft)',
-            cursor: 'pointer',
-            textAlign: 'left',
-            transition: 'all var(--transition)'
-          }}
-        >
-          <span style={{ fontSize: '2.8rem' }}>🧘‍♂️</span>
-          <div>
-            <h3 style={{ margin: 0, fontSize: '1.2rem', color: 'var(--text-main)' }}>Actividades & Respiración</h3>
-            <p style={{ margin: '4px 0 0', fontSize: '0.9rem', color: 'var(--text-muted)' }}>Pausas guiadas, Lo-Fi y Google Académico</p>
-          </div>
-        </button>
+        {/* Bento Item 3: Activities & Meditation (Span 8) */}
+        <div className="bento-col-8">
+          <button
+            onClick={() => navigate('/activities')}
+            className="bento-card"
+            style={{
+              width: '100%',
+              height: '100%',
+              display: 'flex',
+              alignItems: 'center',
+              gap: '16px',
+              backgroundColor: 'var(--bg-secondary)',
+              border: 'none',
+              cursor: 'pointer',
+              textAlign: 'left'
+            }}
+          >
+            <span style={{ fontSize: '2.8rem' }}>🧘‍♂️</span>
+            <div>
+              <h3 style={{ margin: '0 0 4px', fontSize: '1.2rem', color: 'var(--text-main)' }}>Actividades & Respiración</h3>
+              <p style={{ margin: 0, fontSize: '0.88rem', color: 'var(--text-muted)' }}>Pausas con voz, Lo-Fi y Google Académico</p>
+            </div>
+          </button>
+        </div>
+
+        {/* Bento Item 4: Daily Reflection (Span 4) */}
+        <div className="bento-col-4">
+          <Card style={{ margin: 0, height: '100%', display: 'flex', flexDirection: 'column', justifyContent: 'space-between' }}>
+            <div>
+              <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center', marginBottom: '8px' }}>
+                <h4 style={{ fontSize: '0.8rem', color: 'var(--primary-color)', textTransform: 'uppercase', letterSpacing: '1px', margin: 0 }}>
+                  💡 Reflexión
+                </h4>
+                <TextToSpeech text={dailyQuote} size={15} />
+              </div>
+              <p style={{ fontStyle: 'italic', fontSize: '0.92rem', color: 'var(--text-main)', margin: 0 }}>
+                "{dailyQuote}"
+              </p>
+            </div>
+          </Card>
+        </div>
 
       </div>
-
-      {/* Quote / Reflection Card */}
-      <Card style={{ marginTop: '20px', backgroundColor: 'var(--surface)' }}>
-        <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center', marginBottom: '8px' }}>
-          <h4 style={{ fontSize: '0.9rem', color: 'var(--primary-color)', textTransform: 'uppercase', letterSpacing: '1px', margin: 0 }}>
-            💡 Reflexión del día
-          </h4>
-          <TextToSpeech text={dailyQuote} size={16} />
-        </div>
-        <p style={{ fontStyle: 'italic', fontSize: '1rem', color: 'var(--text-main)', margin: 0 }}>
-          "{dailyQuote}"
-        </p>
-      </Card>
 
     </div>
   );
