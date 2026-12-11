@@ -2,7 +2,12 @@
 .lumi-container {
     display: flex;
     justify-content: center;
-    margin: 20px 0;
+    margin: 15px 0;
+}
+.lumi-glow-wrapper {
+    position: relative;
+    display: inline-block;
+    z-index: 2;
 }
 .lumi {
     width: 120px;
@@ -13,9 +18,10 @@
     display: flex;
     align-items: center;
     justify-content: center;
-    box-shadow: 0 10px 20px rgba(0,0,0,0.05);
+    box-shadow: 0 10px 25px rgba(0,0,0,0.08);
     position: relative;
-    transition: background-color var(--transition);
+    z-index: 2;
+    transition: background-color var(--transition), transform var(--transition);
 }
 .lumi::before, .lumi::after {
     content: '';
@@ -30,14 +36,27 @@
 .lumi::before { left: 35px; }
 .lumi::after { right: 35px; }
 
+/* Lumi Cheeks */
+.lumi-cheeks {
+    position: absolute;
+    top: 54px;
+    width: 12px;
+    height: 6px;
+    background-color: rgba(233, 114, 149, 0.5);
+    border-radius: 50%;
+    z-index: 3;
+}
+.lumi-cheeks.left { left: 24px; }
+.lumi-cheeks.right { right: 24px; }
+
 /* Lumi Expressions */
 .lumi.listening {
-    transform: scale(1.05) translateY(5px);
+    transform: scale(1.06) translateY(4px);
 }
 .lumi.listening::before, .lumi.listening::after {
     width: 14px;
     height: 14px;
-    top: 50px;
+    top: 48px;
 }
 .lumi.empathy {
     background-color: var(--secondary-color);
@@ -55,11 +74,12 @@
 }
 
 .lumi-mini {
-    width: 32px;
-    height: 32px;
+    width: 36px;
+    height: 36px;
     background-color: var(--primary-color);
     border-radius: 40% 60% 70% 30% / 40% 50% 60% 50%;
     position: relative;
+    box-shadow: 0 4px 8px rgba(0,0,0,0.08);
 }
 .lumi-mini::before, .lumi-mini::after {
     content: '';
@@ -68,7 +88,44 @@
     height: 4px;
     background-color: var(--primary-text);
     border-radius: 50%;
-    top: 12px;
+    top: 13px;
 }
-.lumi-mini::before { left: 8px; }
-.lumi-mini::after { right: 8px; }
+.lumi-mini::before { left: 10px; }
+.lumi-mini::after { right: 10px; }
+
+/* Lumi Hero Card (Estilo Nube / Refugio) */
+.lumi-hero-card {
+    background: linear-gradient(135deg, rgba(217, 204, 245, 0.4) 0%, rgba(255, 198, 165, 0.35) 50%, rgba(178, 223, 219, 0.4) 100%);
+    border-radius: var(--radius-card);
+    padding: 25px 20px;
+    text-align: center;
+    position: relative;
+    overflow: hidden;
+    box-shadow: var(--shadow-soft);
+    border: 1px solid rgba(255,255,255,0.7);
+    margin-bottom: 20px;
+}
+
+/* Typing Indicator Animation */
+.typing-indicator {
+    display: inline-flex;
+    align-items: center;
+    gap: 5px;
+    padding: 10px 14px;
+    background-color: var(--bg-secondary);
+    border-radius: 16px;
+    margin-top: 5px;
+}
+.typing-dot {
+    width: 7px;
+    height: 7px;
+    background-color: var(--text-muted);
+    border-radius: 50%;
+    animation: typingBounce 1.4s infinite ease-in-out both;
+}
+.typing-dot:nth-child(1) { animation-delay: -0.32s; }
+.typing-dot:nth-child(2) { animation-delay: -0.16s; }
+@keyframes typingBounce {
+    0%, 80%, 100% { transform: scale(0.3); opacity: 0.4; }
+    40% { transform: scale(1); opacity: 1; }
+}
