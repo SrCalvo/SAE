@@ -62,33 +62,56 @@ export const VoiceInput: React.FC<VoiceInputProps> = ({ onTranscript, className 
   };
 
   return (
-    <button
-      type="button"
-      onClick={toggleListen}
-      className={className}
-      title={isListening ? 'Escuchando... Toca para detener' : 'Hablar por micrófono (Dictado por voz)'}
-      aria-label={isListening ? 'Detener micrófono' : 'Activar micrófono'}
-      style={{
-        backgroundColor: isListening ? 'rgba(229, 115, 115, 0.15)' : 'var(--bg-secondary)',
-        border: isListening ? '2px solid var(--alert-color)' : '1px solid var(--primary-color)',
-        borderRadius: '50%',
-        width: '46px',
-        height: '46px',
-        display: 'flex',
-        alignItems: 'center',
-        justifyContent: 'center',
-        cursor: 'pointer',
-        transition: 'all 0.2s ease',
-        transform: isListening ? 'scale(1.08)' : 'scale(1)',
-        boxShadow: isListening ? '0 0 12px rgba(229, 115, 115, 0.5)' : 'none'
-      }}
-    >
-      {isListening ? (
-        <MicActiveIcon size={22} color="var(--alert-color)" />
-      ) : (
-        <MicIcon size={22} color="var(--text-main)" />
+    <div style={{ position: 'relative', display: 'inline-block' }}>
+      {isListening && (
+        <span
+          style={{
+            position: 'absolute',
+            top: '-4px',
+            left: '-4px',
+            right: '-4px',
+            bottom: '-4px',
+            borderRadius: '50%',
+            border: '2px solid var(--alert-color)',
+            animation: 'micPulse 1.5s infinite ease-out',
+            pointerEvents: 'none'
+          }}
+        />
       )}
-    </button>
+      <button
+        type="button"
+        onClick={toggleListen}
+        className={className}
+        title={isListening ? 'Escuchando... Toca para detener' : 'Dictar por voz con micrófono'}
+        aria-label={isListening ? 'Detener micrófono' : 'Activar micrófono'}
+        style={{
+          backgroundColor: isListening ? 'rgba(229, 115, 115, 0.2)' : 'var(--bg-secondary)',
+          border: isListening ? '2px solid var(--alert-color)' : '2px solid var(--primary-color)',
+          borderRadius: '50%',
+          width: '46px',
+          height: '46px',
+          display: 'flex',
+          alignItems: 'center',
+          justifyContent: 'center',
+          cursor: 'pointer',
+          transition: 'all 0.25s cubic-bezier(0.34, 1.56, 0.64, 1)',
+          transform: isListening ? 'scale(1.12)' : 'scale(1)',
+          boxShadow: isListening ? '0 0 16px rgba(229, 115, 115, 0.6)' : 'var(--shadow-soft)'
+        }}
+      >
+        {isListening ? (
+          <MicActiveIcon size={22} color="var(--alert-color)" />
+        ) : (
+          <MicIcon size={22} color="var(--primary-text)" />
+        )}
+      </button>
+      <style>{`
+        @keyframes micPulse {
+          0% { transform: scale(1); opacity: 1; }
+          100% { transform: scale(1.45); opacity: 0; }
+        }
+      `}</style>
+    </div>
   );
 };
 
