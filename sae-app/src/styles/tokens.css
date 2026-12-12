@@ -61,7 +61,37 @@ body.theme-noche {
     --shadow-soft: 0 8px 24px rgba(159, 168, 218, 0.18);
 }
 
-/* Modo Oscuro */
+/* Tema Sakura Rosa 🌸 */
+body.theme-sakura {
+    --bg-primary: #FFF5F7;
+    --bg-secondary: #FDE8ED;
+    --primary-color: #F48FB1;
+    --primary-text: #880E4F;
+    --secondary-color: #F8BBD0;
+    --shadow-soft: 0 8px 24px rgba(244, 143, 177, 0.2);
+}
+
+/* Tema Océano Turquesa 🌊 */
+body.theme-oceano {
+    --bg-primary: #F4FBFD;
+    --bg-secondary: #E0F7FA;
+    --primary-color: #4DD0E1;
+    --primary-text: #006064;
+    --secondary-color: #B2EBF2;
+    --shadow-soft: 0 8px 24px rgba(77, 208, 225, 0.2);
+}
+
+/* Tema Sol Dorado ☀️ */
+body.theme-sol {
+    --bg-primary: #FFFDF4;
+    --bg-secondary: #FFF9C4;
+    --primary-color: #FBC02D;
+    --primary-text: #F57F17;
+    --secondary-color: #FFF59D;
+    --shadow-soft: 0 8px 24px rgba(251, 192, 45, 0.2);
+}
+
+/* Modo Oscuro Estándar */
 body.dark-mode {
     --bg-primary: #12161A;
     --bg-secondary: #1E262E;
@@ -72,56 +102,50 @@ body.dark-mode {
     --shadow-soft: 0 8px 24px rgba(0,0,0,0.45);
     --primary-text: #FFFFFF;
 }
-body.dark-mode.theme-lavanda {
-    --primary-color: #9575CD;
-}
-body.dark-mode.theme-atardecer {
-    --primary-color: #FF8A65;
-}
-body.dark-mode.theme-bosque {
-    --primary-color: #66BB6A;
-}
-body.dark-mode.theme-noche {
-    --primary-color: #7986CB;
+
+/* Modo Negro OLED 🖤 */
+body.oled-mode {
+    --bg-primary: #000000;
+    --bg-secondary: #111111;
+    --surface: #181818;
+    --primary-color: #4DB6AC;
+    --text-main: #FFFFFF;
+    --text-muted: #A0A0A0;
+    --shadow-soft: 0 8px 24px rgba(255,255,255,0.05);
+    --primary-text: #FFFFFF;
 }
 
-body.dark-mode textarea,
-body.dark-mode input,
-body.dark-mode select {
+/* Modo Lectura Sepia 📜 */
+body.sepia-mode {
+    --bg-primary: #F4ECD8;
+    --bg-secondary: #E8DCC4;
+    --surface: #FDFAF2;
+    --primary-color: #8D6E63;
+    --primary-text: #3E2723;
+    --text-main: #4E342E;
+    --text-muted: #795548;
+    --shadow-soft: 0 8px 24px rgba(141, 110, 99, 0.15);
+}
+
+/* Modo Alto Contraste 🔲 */
+body.contrast-mode,
+body.high-contrast {
+    --bg-primary: #000000 !important;
+    --bg-secondary: #1A1A1A !important;
+    --surface: #222222 !important;
+    --text-main: #FFFFFF !important;
+    --text-muted: #FFD700 !important;
+    --primary-color: #00FFFF !important;
+    --primary-text: #000000 !important;
+    --shadow-soft: none !important;
+}
+
+body.dark-mode textarea, body.oled-mode textarea,
+body.dark-mode input, body.oled-mode input,
+body.dark-mode select, body.oled-mode select {
     background-color: #1A222B !important;
     color: #F1F5F9 !important;
-    border-color: rgba(255, 255, 255, 0.15) !important;
-}
-
-/* Text Size Prefs */
-body.text-large {
-    --font-base: 20px;
-}
-
-/* Font Family Prefs (Dyslexic / Accessible typography) */
-body.font-dyslexic,
-body.font-dyslexic h1,
-body.font-dyslexic h2,
-body.font-dyslexic h3,
-body.font-dyslexic h4,
-body.font-dyslexic p,
-body.font-dyslexic button,
-body.font-dyslexic input,
-body.font-dyslexic textarea {
-    font-family: 'Atkinson Hyperlegible', 'Verdana', sans-serif !important;
-    letter-spacing: 0.05em !important;
-    word-spacing: 0.1em !important;
-    line-height: 1.8 !important;
-}
-
-/* Motion Reduce Pref */
-body.motion-reduced,
-@media (prefers-reduced-motion: reduce) {
-    * {
-        transition-duration: 0.01ms !important;
-        animation-duration: 0.01ms !important;
-        animation-iteration-count: 1 !important;
-    }
+    border-color: rgba(255, 255, 255, 0.2) !important;
 }
 
 /* Background Prefs */
@@ -133,11 +157,38 @@ body.bg-formas {
 body.bg-ilustrado {
     background-image: linear-gradient(135deg, var(--bg-secondary) 0%, var(--bg-primary) 100%);
 }
+body.bg-aurora {
+    background: radial-gradient(circle at 10% 20%, rgba(77, 182, 172, 0.2) 0%, transparent 40%),
+                radial-gradient(circle at 90% 80%, rgba(179, 157, 219, 0.2) 0%, transparent 40%),
+                var(--bg-primary);
+}
+body.bg-ondas {
+    background: repeating-linear-gradient(45deg, var(--bg-secondary) 0px, var(--bg-secondary) 10px, var(--bg-primary) 10px, var(--bg-primary) 20px);
+}
 
 /* Card Styles Prefs */
 body.card-compacto {
     --radius-card: 10px;
 }
-body.card-ilustrado .card {
-    border: 2px solid var(--primary-color);
+body.card-ilustrado .card,
+body.card-ilustrado .bento-card {
+    border: 3px solid var(--primary-color) !important;
+}
+body.card-glass .card,
+body.card-glass .bento-card {
+    background: rgba(255, 255, 255, 0.65) !important;
+    backdrop-filter: blur(12px) !important;
+    -webkit-backdrop-filter: blur(12px) !important;
+    border: 1px solid rgba(255, 255, 255, 0.8) !important;
+}
+body.dark-mode.card-glass .card,
+body.dark-mode.card-glass .bento-card {
+    background: rgba(34, 44, 56, 0.65) !important;
+    backdrop-filter: blur(12px) !important;
+    border: 1px solid rgba(255, 255, 255, 0.15) !important;
+}
+body.card-neon .card,
+body.card-neon .bento-card {
+    box-shadow: 0 0 15px var(--primary-color) !important;
+    border: 2px solid var(--primary-color) !important;
 }

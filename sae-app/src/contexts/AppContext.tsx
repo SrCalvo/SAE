@@ -1,17 +1,17 @@
 import React, { createContext, useContext, useState, useEffect } from 'react';
 
-type Theme = 'theme-menta' | 'theme-lavanda' | 'theme-atardecer' | 'theme-bosque' | 'theme-noche';
-type Mode = 'light' | 'dark-mode';
-type CardStyle = 'card-suave' | 'card-compacto' | 'card-ilustrado';
-type BgStyle = 'bg-limpio' | 'bg-formas' | 'bg-ilustrado';
-type TextStyle = 'text-normal' | 'text-large';
-type FontFamily = 'font-poppins' | 'font-dyslexic';
-type MotionStyle = 'motion-normal' | 'motion-reduced';
-type VoiceSpeed = 'normal' | 'slow' | 'fast';
-type AgeGroup = 'none' | '3-6' | '7-11' | '12-15';
-type Gender = 'girl' | 'boy' | 'neutral';
-type ButtonStyle = 'btn-pill' | 'btn-rounded' | 'btn-square';
-type SakuraDensity = 'high' | 'normal' | 'none';
+export type Theme = 'theme-menta' | 'theme-lavanda' | 'theme-atardecer' | 'theme-bosque' | 'theme-noche' | 'theme-sakura' | 'theme-oceano' | 'theme-sol';
+export type Mode = 'light' | 'dark-mode' | 'sepia-mode' | 'oled-mode' | 'contrast-mode';
+export type CardStyle = 'card-suave' | 'card-compacto' | 'card-ilustrado' | 'card-glass' | 'card-neon';
+export type BgStyle = 'bg-limpio' | 'bg-formas' | 'bg-ilustrado' | 'bg-aurora' | 'bg-ondas';
+export type TextStyle = 'text-normal' | 'text-large';
+export type FontFamily = 'font-poppins' | 'font-dyslexic';
+export type MotionStyle = 'motion-normal' | 'motion-reduced';
+export type VoiceSpeed = 'normal' | 'slow' | 'fast';
+export type AgeGroup = 'none' | '3-6' | '7-11' | '12-15';
+export type Gender = 'girl' | 'boy' | 'neutral';
+export type ButtonStyle = 'btn-pill' | 'btn-rounded' | 'btn-square';
+export type SakuraDensity = 'high' | 'normal' | 'none';
 
 export interface CheckInContextData {
   emotion: string;
@@ -93,7 +93,7 @@ export const AppProvider: React.FC<{ children: React.ReactNode }> = ({ children 
     localStorage.setItem('sae-prefs', JSON.stringify(visualPrefs));
 
     // Apply classes to body
-    const contrastClass = state.highContrast ? 'high-contrast' : '';
+    const contrastClass = state.highContrast || state.mode === 'contrast-mode' ? 'high-contrast' : '';
     document.body.className = `${state.theme} ${state.mode} ${state.card} ${state.bg} ${state.text} ${state.font} ${state.buttonStyle} ${state.motion} ${contrastClass}`;
   }, [state]);
 

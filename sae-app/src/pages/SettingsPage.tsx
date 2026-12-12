@@ -2,7 +2,7 @@ import React, { useState, useEffect } from 'react';
 import { useNavigate } from 'react-router-dom';
 import { Card } from '../components/ui/Card';
 import { Button } from '../components/ui/Button';
-import { TrashIcon, SunIcon, MoonIcon, RotateCcwIcon } from '../components/ui/Icons';
+import { TrashIcon, SunIcon, MoonIcon, RotateCcwIcon, SparklesIcon } from '../components/ui/Icons';
 import { useAppContext } from '../contexts/AppContext';
 import { getFemaleSpanishVoices, speakFemaleText } from '../utils/speech';
 
@@ -49,14 +49,11 @@ const SettingsPage: React.FC = () => {
   return (
     <Card style={{ marginTop: '20px' }}>
       <h2>Mi Espacio (Ajustes de diseño y accesibilidad)</h2>
-      <p>Personaliza SAE para que sea tu refugio perfecto. Estos cambios solo se guardan en tu dispositivo.</p>
+      <p>Personaliza SAE a tu gusto. Todos estos cambios se aplican al instante y se guardan únicamente en tu dispositivo.</p>
 
-      {/* Gender Selection */}
+      {/* 1. Gender Selection */}
       <div style={{ marginBottom: '30px', marginTop: '20px' }}>
-        <h3 style={{ borderBottom: '2px solid var(--bg-secondary)', paddingBottom: '10px', marginBottom: '15px' }}>👤 Identidad y Tratamiento de Lenguaje</h3>
-        <span style={{ fontSize: '0.9rem', color: 'var(--text-muted)', display: 'block', marginBottom: '12px' }}>
-          Adaptación del lenguaje de Lumi:
-        </span>
+        <h3 style={{ borderBottom: '2px solid var(--bg-secondary)', paddingBottom: '10px', marginBottom: '15px' }}>👤 Identidad y Lenguaje</h3>
         <div className="grid-3">
           <button
             type="button"
@@ -97,26 +94,85 @@ const SettingsPage: React.FC = () => {
         </div>
       </div>
 
-      {/* Themes */}
+      {/* 2. Color Palettes (8 Themes) */}
       <div style={{ marginBottom: '30px' }}>
-        <h3 style={{ borderBottom: '2px solid var(--bg-secondary)', paddingBottom: '10px', marginBottom: '15px' }}>🎨 Temas de Color</h3>
-        <div style={{ display: 'flex', gap: '15px', flexWrap: 'wrap' }}>
-          <ColorBtn bg="#4DB6AC" label="Menta" sel={state.theme === 'theme-menta'} onClick={() => updateState({ theme: 'theme-menta' })} />
-          <ColorBtn bg="#D9CCF5" label="Lavanda" sel={state.theme === 'theme-lavanda'} onClick={() => updateState({ theme: 'theme-lavanda' })} />
-          <ColorBtn bg="#FFC6A5" label="Atardecer" sel={state.theme === 'theme-atardecer'} onClick={() => updateState({ theme: 'theme-atardecer' })} />
-          <ColorBtn bg="#81C784" label="Bosque" sel={state.theme === 'theme-bosque'} onClick={() => updateState({ theme: 'theme-bosque' })} />
-          <ColorBtn bg="#9FA8DA" label="Cielo Noche" sel={state.theme === 'theme-noche'} onClick={() => updateState({ theme: 'theme-noche' })} />
+        <h3 style={{ borderBottom: '2px solid var(--bg-secondary)', paddingBottom: '10px', marginBottom: '15px' }}>🎨 Temas de Color (8 Paletas)</h3>
+        <div style={{ display: 'grid', gridTemplateColumns: 'repeat(4, 1fr)', gap: '12px' }}>
+          <ColorPreviewBtn bg="#4DB6AC" label="Menta 🌿" sel={state.theme === 'theme-menta'} onClick={() => updateState({ theme: 'theme-menta' })} />
+          <ColorPreviewBtn bg="#B39DDB" label="Lavanda 🪻" sel={state.theme === 'theme-lavanda'} onClick={() => updateState({ theme: 'theme-lavanda' })} />
+          <ColorPreviewBtn bg="#FFAB91" label="Atardecer 🌅" sel={state.theme === 'theme-atardecer'} onClick={() => updateState({ theme: 'theme-atardecer' })} />
+          <ColorPreviewBtn bg="#81C784" label="Bosque 🌲" sel={state.theme === 'theme-bosque'} onClick={() => updateState({ theme: 'theme-bosque' })} />
+          <ColorPreviewBtn bg="#9FA8DA" label="Noche 🌌" sel={state.theme === 'theme-noche'} onClick={() => updateState({ theme: 'theme-noche' })} />
+          <ColorPreviewBtn bg="#F48FB1" label="Sakura 🌸" sel={state.theme === 'theme-sakura'} onClick={() => updateState({ theme: 'theme-sakura' })} />
+          <ColorPreviewBtn bg="#4DD0E1" label="Océano 🌊" sel={state.theme === 'theme-oceano'} onClick={() => updateState({ theme: 'theme-oceano' })} />
+          <ColorPreviewBtn bg="#FBC02D" label="Sol Dorado ☀️" sel={state.theme === 'theme-sol'} onClick={() => updateState({ theme: 'theme-sol' })} />
         </div>
       </div>
 
-      {/* Voice Selection & Speed */}
+      {/* 3. Screen Modes (5 Modes) */}
+      <div style={{ marginBottom: '30px' }}>
+        <h3 style={{ borderBottom: '2px solid var(--bg-secondary)', paddingBottom: '10px', marginBottom: '15px' }}>🌓 Modos de Pantalla (5 Modos)</h3>
+        <div style={{ display: 'grid', gridTemplateColumns: 'repeat(auto-fit, minmax(130px, 1fr))', gap: '10px' }}>
+          <SelectBtn text="Claro ☀️" sel={state.mode === 'light' && !state.highContrast} onClick={() => updateState({ mode: 'light', highContrast: false })} />
+          <SelectBtn text="Oscuro 🌙" sel={state.mode === 'dark-mode' && !state.highContrast} onClick={() => updateState({ mode: 'dark-mode', highContrast: false })} />
+          <SelectBtn text="Sepia 📜" sel={state.mode === 'sepia-mode'} onClick={() => updateState({ mode: 'sepia-mode', highContrast: false })} />
+          <SelectBtn text="OLED 🖤" sel={state.mode === 'oled-mode'} onClick={() => updateState({ mode: 'oled-mode', highContrast: false })} />
+          <SelectBtn text="Contraste 🔲" sel={state.mode === 'contrast-mode' || state.highContrast} onClick={() => updateState({ mode: 'contrast-mode', highContrast: true })} />
+        </div>
+      </div>
+
+      {/* 4. Card Styles (5 Styles) */}
+      <div style={{ marginBottom: '30px' }}>
+        <h3 style={{ borderBottom: '2px solid var(--bg-secondary)', paddingBottom: '10px', marginBottom: '15px' }}>🖼️ Estilos de Tarjetas (5 Estilos)</h3>
+        <div style={{ display: 'grid', gridTemplateColumns: 'repeat(auto-fit, minmax(120px, 1fr))', gap: '10px' }}>
+          <SelectBtn text="Suave ☁️" sel={state.card === 'card-suave'} onClick={() => updateState({ card: 'card-suave' })} />
+          <SelectBtn text="Compacto 📦" sel={state.card === 'card-compacto'} onClick={() => updateState({ card: 'card-compacto' })} />
+          <SelectBtn text="Ilustrado 🎨" sel={state.card === 'card-ilustrado'} onClick={() => updateState({ card: 'card-ilustrado' })} />
+          <SelectBtn text="Cristal 🧊" sel={state.card === 'card-glass'} onClick={() => updateState({ card: 'card-glass' })} />
+          <SelectBtn text="Neón 💡" sel={state.card === 'card-neon'} onClick={() => updateState({ card: 'card-neon' })} />
+        </div>
+      </div>
+
+      {/* 5. Background Styles (5 Styles) */}
+      <div style={{ marginBottom: '30px' }}>
+        <h3 style={{ borderBottom: '2px solid var(--bg-secondary)', paddingBottom: '10px', marginBottom: '15px' }}>✨ Estilos de Fondo</h3>
+        <div style={{ display: 'grid', gridTemplateColumns: 'repeat(auto-fit, minmax(120px, 1fr))', gap: '10px' }}>
+          <SelectBtn text="Limpio ⚪" sel={state.bg === 'bg-limpio'} onClick={() => updateState({ bg: 'bg-limpio' })} />
+          <SelectBtn text="Formas 🎨" sel={state.bg === 'bg-formas'} onClick={() => updateState({ bg: 'bg-formas' })} />
+          <SelectBtn text="Degradado 🌄" sel={state.bg === 'bg-ilustrado'} onClick={() => updateState({ bg: 'bg-ilustrado' })} />
+          <SelectBtn text="Aurora 🌌" sel={state.bg === 'bg-aurora'} onClick={() => updateState({ bg: 'bg-aurora' })} />
+          <SelectBtn text="Ondas 🌊" sel={state.bg === 'bg-ondas'} onClick={() => updateState({ bg: 'bg-ondas' })} />
+        </div>
+      </div>
+
+      {/* 6. Sakura Petals Density */}
+      <div style={{ marginBottom: '30px' }}>
+        <h3 style={{ borderBottom: '2px solid var(--bg-secondary)', paddingBottom: '10px', marginBottom: '15px' }}>🌸 Caída de Pétalos de Sakura</h3>
+        <div className="grid-3">
+          <SelectBtn text="Abundante 🌸🌸" sel={state.sakuraDensity === 'high' && state.sakuraEnabled} onClick={() => updateState({ sakuraEnabled: true, sakuraDensity: 'high' })} />
+          <SelectBtn text="Normal 🌸" sel={state.sakuraDensity === 'normal' && state.sakuraEnabled} onClick={() => updateState({ sakuraEnabled: true, sakuraDensity: 'normal' })} />
+          <SelectBtn text="Desactivado 🚫" sel={state.sakuraDensity === 'none' || !state.sakuraEnabled} onClick={() => updateState({ sakuraEnabled: false, sakuraDensity: 'none' })} />
+        </div>
+      </div>
+
+      {/* 7. Button Styles */}
+      <div style={{ marginBottom: '30px' }}>
+        <h3 style={{ borderBottom: '2px solid var(--bg-secondary)', paddingBottom: '10px', marginBottom: '15px' }}>🔘 Estilo de Botoneras</h3>
+        <div className="grid-3">
+          <SelectBtn text="Cápsula 💊" sel={state.buttonStyle === 'btn-pill'} onClick={() => updateState({ buttonStyle: 'btn-pill' })} />
+          <SelectBtn text="Redondeado 🟢" sel={state.buttonStyle === 'btn-rounded'} onClick={() => updateState({ buttonStyle: 'btn-rounded' })} />
+          <SelectBtn text="Cuadrado ⬛" sel={state.buttonStyle === 'btn-square'} onClick={() => updateState({ buttonStyle: 'btn-square' })} />
+        </div>
+      </div>
+
+      {/* 8. Voice Selection & Speed */}
       <div style={{ marginBottom: '30px' }}>
         <h3 style={{ borderBottom: '2px solid var(--bg-secondary)', paddingBottom: '10px', marginBottom: '15px' }}>🔊 Seleccionar Voz Femenina de Lumi</h3>
 
         {availableVoices.length > 0 && (
           <div style={{ marginBottom: '15px' }}>
             <label style={{ display: 'block', fontSize: '0.9rem', fontWeight: 600, marginBottom: '6px' }}>
-              Elige la voz femenina instalada en tu dispositivo:
+              Voz femenina instalada en tu dispositivo:
             </label>
             <div style={{ display: 'flex', gap: '10px', alignItems: 'center' }}>
               <select
@@ -157,60 +213,7 @@ const SettingsPage: React.FC = () => {
         </div>
       </div>
 
-      {/* Sakura Petals Density */}
-      <div style={{ marginBottom: '30px' }}>
-        <h3 style={{ borderBottom: '2px solid var(--bg-secondary)', paddingBottom: '10px', marginBottom: '15px' }}>🌸 Caída de Pétalos de Sakura</h3>
-        <div className="grid-3">
-          <SelectBtn text="Abundante 🌸🌸" sel={state.sakuraDensity === 'high' && state.sakuraEnabled} onClick={() => updateState({ sakuraEnabled: true, sakuraDensity: 'high' })} />
-          <SelectBtn text="Normal 🌸" sel={state.sakuraDensity === 'normal' && state.sakuraEnabled} onClick={() => updateState({ sakuraEnabled: true, sakuraDensity: 'normal' })} />
-          <SelectBtn text="Desactivado 🚫" sel={state.sakuraDensity === 'none' || !state.sakuraEnabled} onClick={() => updateState({ sakuraEnabled: false, sakuraDensity: 'none' })} />
-        </div>
-      </div>
-
-      {/* Button Styles */}
-      <div style={{ marginBottom: '30px' }}>
-        <h3 style={{ borderBottom: '2px solid var(--bg-secondary)', paddingBottom: '10px', marginBottom: '15px' }}>🔘 Estilo de Botones</h3>
-        <div className="grid-3">
-          <SelectBtn text="Cápsula 💊" sel={state.buttonStyle === 'btn-pill'} onClick={() => updateState({ buttonStyle: 'btn-pill' })} />
-          <SelectBtn text="Redondeado 🟢" sel={state.buttonStyle === 'btn-rounded'} onClick={() => updateState({ buttonStyle: 'btn-rounded' })} />
-          <SelectBtn text="Cuadrado ⬛" sel={state.buttonStyle === 'btn-square'} onClick={() => updateState({ buttonStyle: 'btn-square' })} />
-        </div>
-      </div>
-
-      {/* Mode */}
-      <div style={{ marginBottom: '30px' }}>
-        <h3 style={{ borderBottom: '2px solid var(--bg-secondary)', paddingBottom: '10px', marginBottom: '15px' }}>🌓 Modo de Pantalla & Contraste</h3>
-        <div className="grid-2">
-          <button
-            type="button"
-            onClick={() => updateState({ mode: 'light', highContrast: false })}
-            style={{
-              backgroundColor: state.mode === 'light' && !state.highContrast ? 'var(--primary-color)' : 'var(--bg-secondary)',
-              color: state.mode === 'light' && !state.highContrast ? 'var(--primary-text)' : 'var(--text-main)',
-              border: `2px solid ${state.mode === 'light' && !state.highContrast ? 'var(--primary-text)' : 'transparent'}`,
-              padding: '15px', borderRadius: 'var(--radius-card)', cursor: 'pointer', fontWeight: 600,
-              display: 'flex', alignItems: 'center', justifyContent: 'center', gap: '8px'
-            }}
-          >
-            <SunIcon size={20} /> Modo Claro
-          </button>
-          <button
-            type="button"
-            onClick={() => updateState({ mode: 'dark-mode', highContrast: false })}
-            style={{
-              backgroundColor: state.mode === 'dark-mode' && !state.highContrast ? 'var(--primary-color)' : 'var(--bg-secondary)',
-              color: state.mode === 'dark-mode' && !state.highContrast ? 'var(--primary-text)' : 'var(--text-main)',
-              border: `2px solid ${state.mode === 'dark-mode' && !state.highContrast ? 'var(--primary-text)' : 'transparent'}`,
-              padding: '15px', borderRadius: 'var(--radius-card)', cursor: 'pointer', fontWeight: 600,
-              display: 'flex', alignItems: 'center', justifyContent: 'center', gap: '8px'
-            }}
-          >
-            <MoonIcon size={20} /> Modo Oscuro
-          </button>
-        </div>
-      </div>
-
-      {/* Typography & Accessibility */}
+      {/* 9. Typography & Accessibility */}
       <div style={{ marginBottom: '30px' }}>
         <h3 style={{ borderBottom: '2px solid var(--bg-secondary)', paddingBottom: '10px', marginBottom: '15px' }}>🔤 Accesibilidad y Tipografía</h3>
         <div className="grid-2">
@@ -227,7 +230,7 @@ const SettingsPage: React.FC = () => {
         </div>
       </div>
 
-      {/* Advanced Data Clear & Privacy Section */}
+      {/* 10. Advanced Data Clear & Reset */}
       <div style={{ marginBottom: '30px', backgroundColor: 'var(--bg-secondary)', padding: '20px', borderRadius: 'var(--radius-card)' }}>
         <h3 style={{ marginBottom: '10px', display: 'flex', alignItems: 'center', gap: '8px' }}>
           <TrashIcon size={22} color="var(--alert-color)" /> Configuración Avanzada & Empezar de 0
@@ -268,21 +271,28 @@ const SettingsPage: React.FC = () => {
   );
 };
 
-const ColorBtn = ({ bg, label, sel, onClick }: any) => (
+const ColorPreviewBtn = ({ bg, label, sel, onClick }: any) => (
   <button
     type="button"
     onClick={onClick}
-    title={label}
     style={{
-      width: '48px', height: '48px', borderRadius: '50%',
-      backgroundColor: bg,
-      border: `3px solid ${sel ? 'var(--text-main)' : 'transparent'}`,
-      transform: sel ? 'scale(1.12)' : 'scale(1)',
+      backgroundColor: 'var(--surface)',
+      border: `2px solid ${sel ? bg : 'var(--bg-secondary)'}`,
+      borderRadius: 'var(--radius-card)',
+      padding: '12px 8px',
       cursor: 'pointer',
+      display: 'flex',
+      flexDirection: 'column',
+      alignItems: 'center',
+      gap: '8px',
       transition: 'all 0.2s',
-      boxShadow: '0 4px 8px rgba(0,0,0,0.1)'
+      boxShadow: sel ? `0 4px 12px ${bg}44` : 'none',
+      transform: sel ? 'scale(1.04)' : 'scale(1)'
     }}
-  />
+  >
+    <div style={{ width: '36px', height: '36px', borderRadius: '50%', backgroundColor: bg, border: '2px solid rgba(255,255,255,0.8)' }} />
+    <span style={{ fontSize: '0.8rem', fontWeight: 600, color: 'var(--text-main)' }}>{label}</span>
+  </button>
 );
 
 const SelectBtn = ({ text, sel, onClick }: any) => (
@@ -293,12 +303,12 @@ const SelectBtn = ({ text, sel, onClick }: any) => (
       backgroundColor: sel ? 'var(--primary-color)' : 'var(--bg-secondary)',
       color: sel ? 'var(--primary-text)' : 'var(--text-main)',
       border: `2px solid ${sel ? 'var(--primary-text)' : 'transparent'}`,
-      padding: '15px',
+      padding: '14px',
       borderRadius: 'var(--radius-card)',
       cursor: 'pointer',
       fontWeight: 600,
       fontFamily: 'inherit',
-      fontSize: '1rem',
+      fontSize: '0.92rem',
       transition: 'all 0.2s'
     }}
   >
