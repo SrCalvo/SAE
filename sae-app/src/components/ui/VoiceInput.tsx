@@ -78,6 +78,25 @@ export const VoiceInput: React.FC<VoiceInputProps> = ({ onTranscript, className 
           }}
         />
       )}
+      {isListening && (
+        <div style={{
+          position: 'absolute',
+          top: '-20px',
+          left: '50%',
+          transform: 'translateX(-50%)',
+          display: 'flex',
+          gap: '2px',
+          alignItems: 'flex-end',
+          height: '14px',
+          pointerEvents: 'none'
+        }}>
+          <span className="audio-bar" style={{ height: '40%', animationDelay: '0.1s' }} />
+          <span className="audio-bar" style={{ height: '80%', animationDelay: '0.2s' }} />
+          <span className="audio-bar" style={{ height: '100%', animationDelay: '0.3s' }} />
+          <span className="audio-bar" style={{ height: '60%', animationDelay: '0.4s' }} />
+          <span className="audio-bar" style={{ height: '40%', animationDelay: '0.5s' }} />
+        </div>
+      )}
       <button
         type="button"
         onClick={toggleListen}
@@ -109,6 +128,16 @@ export const VoiceInput: React.FC<VoiceInputProps> = ({ onTranscript, className 
         @keyframes micPulse {
           0% { transform: scale(1); opacity: 1; }
           100% { transform: scale(1.45); opacity: 0; }
+        }
+        .audio-bar {
+          width: 3px;
+          background-color: var(--alert-color);
+          border-radius: 2px;
+          animation: eqPulse 0.5s infinite alternate ease-in-out;
+        }
+        @keyframes eqPulse {
+          from { transform: scaleY(0.5); opacity: 0.7; }
+          to { transform: scaleY(1.2); opacity: 1; }
         }
       `}</style>
     </div>

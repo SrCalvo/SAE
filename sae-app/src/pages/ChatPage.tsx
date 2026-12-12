@@ -6,6 +6,7 @@ import { Button } from '../components/ui/Button';
 import { VoiceInput } from '../components/ui/VoiceInput';
 import { TextToSpeech } from '../components/ui/TextToSpeech';
 import { speakFemaleText } from '../utils/speech';
+import { chatWithLumi, ChatContext } from '../services/aiService';
 import { useAppContext } from '../contexts/AppContext';
 
 interface Message {
@@ -51,7 +52,7 @@ const ChatPage: React.FC = () => {
   ]);
   const [input, setInput] = useState('');
   const [isTyping, setIsTyping] = useState(false);
-  const [lumiState, setLumiState] = useState<'default' | 'listening' | 'empathy'>('default');
+  const [lumiState, setLumiState] = useState<'default' | 'listening' | 'empathy' | 'thinking'>('default');
   const scrollRef = useRef<HTMLDivElement>(null);
 
   // Check if user came from Emotional Check-in with active context
@@ -72,42 +73,42 @@ const ChatPage: React.FC = () => {
     }
   }, [messages, isTyping]);
 
-  const sendPromptText = (userText: string) => {
+  const sendPromptText = async (userText: string) => {
     if (!userText.trim() || isTyping) return;
 
     const newMsg: Message = { id: Date.now(), text: userText.trim(), sender: 'user', time: getCurrentTime() };
     setMessages(prev => [...prev, newMsg]);
     setInput('');
     setIsTyping(true);
-    setLumiState('listening');
+    setLumiState('thinking');
 
-    // Determine response
-    let matchedReply = '';
-    const lower = userText.toLowerCase();
-    for (const key of Object.keys(RESPONSES_BY_KEYWORD)) {
-      if (lower.includes(key)) {
-        matchedReply = RESPONSES_BY_KEYWORD[key];
-        break;
-      }
+    // Build context for AI
+    const chatContext: ChatContext = {
+      alias: state.alias,
+      gender: state.gender,
+      ageGroup: state.ageGroup,
+    };
+
+    if (state.activeCheckIn) {
+      chatContext.emotion = state.activeCheckIn.emotion;
+      chatContext.nuance = state.activeCheckIn.nuance;
+      chatContext.notes = state.activeCheckIn.notes;
     }
-    if (!matchedReply) {
-      matchedReply = DEFAULT_RESPONSES[Math.floor(Math.random() * DEFAULT_RESPONSES.length)];
+
+    // Call AI Service
+    const matchedReply = await chatWithLumi(userText, chatContext);
+
+    const replyMsg: Message = { id: Date.now(), text: matchedReply, sender: 'lumi', time: getCurrentTime() };
+    setMessages(prev => [...prev, replyMsg]);
+    setIsTyping(false);
+    setLumiState('empathy');
+
+    // Auto-read voice using centralized female voice synthesis
+    if (state.autoReadVoice) {
+       speakFemaleText(matchedReply, state.voiceSpeed, state.selectedVoiceName);
     }
 
-    // Simulate AI response delay
-    setTimeout(() => {
-      const replyMsg: Message = { id: Date.now(), text: matchedReply, sender: 'lumi', time: getCurrentTime() };
-      setMessages(prev => [...prev, replyMsg]);
-      setIsTyping(false);
-      setLumiState('empathy');
-
-      // Auto-read voice using centralized female voice synthesis
-      if (state.autoReadVoice) {
-        speakFemaleText(matchedReply, state.voiceSpeed);
-      }
-
-      setTimeout(() => setLumiState('default'), 3000);
-    }, 1200);
+    setTimeout(() => setLumiState('default'), 3000);
   };
 
   const handleVoiceTranscript = (transcriptText: string) => {
@@ -222,12 +223,12 @@ const ChatPage: React.FC = () => {
 
         {isTyping && (
           <div style={{ alignSelf: 'flex-start', display: 'flex', alignItems: 'center', gap: '8px' }}>
-            <div className="typing-indicator">
-              <span className="typing-dot" />
-              <span className="typing-dot" />
-              <span className="typing-dot" />
+            <div className="skeleton-typing">
+              <span className="skeleton-dot" />
+              <span className="skeleton-dot" />
+              <span className="skeleton-dot" />
             </div>
-            <span style={{ fontSize: '0.8rem', color: 'var(--text-muted)' }}>Lumi está escribiendo...</span>
+            <span style={{ fontSize: '0.8rem', color: 'var(--text-muted)' }}>Lumi está procesando...</span>
           </div>
         )}
       </div>

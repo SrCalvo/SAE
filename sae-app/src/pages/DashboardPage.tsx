@@ -4,6 +4,7 @@ import { Card } from '../components/ui/Card';
 import { Lumi } from '../components/ui/Lumi';
 import { TextToSpeech } from '../components/ui/TextToSpeech';
 import { BotIcon, ChatIcon, WindIcon, SparklesIcon } from '../components/ui/Icons';
+import { Tooltip } from '../components/ui/Tooltip';
 import { useAppContext } from '../contexts/AppContext';
 
 const DashboardPage: React.FC = () => {
@@ -35,32 +36,34 @@ const DashboardPage: React.FC = () => {
 
         {/* Bento Item 1: Chat Assistant (Span 6) */}
         <div className="bento-col-6">
-          <button
-            onClick={() => navigate('/chat')}
-            className="bento-card bento-card-chat"
-            style={{
-              width: '100%',
-              height: '100%',
-              display: 'flex',
-              flexDirection: 'column',
-              justifyContent: 'space-between',
-              alignItems: 'flex-start',
-              boxShadow: '0 8px 20px rgba(77, 182, 172, 0.18)',
-              cursor: 'pointer',
-              textAlign: 'left'
-            }}
-          >
-            <div>
-              <div style={{ display: 'flex', alignItems: 'center', justifyContent: 'space-between', width: '100%', marginBottom: '14px' }}>
-                <div style={{ backgroundColor: '#4DB6AC', padding: '12px', borderRadius: '16px', display: 'inline-flex' }}>
-                  <BotIcon size={32} color="white" />
+          <Tooltip content="¡Platica conmigo aquí! 🤖" position="top" showOnLoad={true} delay={1000}>
+            <button
+              onClick={() => navigate('/chat')}
+              className="bento-card bento-card-chat"
+              style={{
+                width: '100%',
+                height: '100%',
+                display: 'flex',
+                flexDirection: 'column',
+                justifyContent: 'space-between',
+                alignItems: 'flex-start',
+                boxShadow: '0 8px 20px rgba(77, 182, 172, 0.18)',
+                cursor: 'pointer',
+                textAlign: 'left'
+              }}
+            >
+              <div>
+                <div style={{ display: 'flex', alignItems: 'center', justifyContent: 'space-between', width: '100%', marginBottom: '14px' }}>
+                  <div style={{ backgroundColor: '#4DB6AC', padding: '12px', borderRadius: '16px', display: 'inline-flex' }}>
+                    <BotIcon size={32} color="white" />
+                  </div>
+                  <span style={{ fontSize: '0.7rem', backgroundColor: '#66BB6A', color: 'white', padding: '4px 10px', borderRadius: '12px', fontWeight: 700 }}>🟢 En Línea</span>
                 </div>
-                <span style={{ fontSize: '0.7rem', backgroundColor: '#66BB6A', color: 'white', padding: '4px 10px', borderRadius: '12px', fontWeight: 700 }}>🟢 En Línea</span>
+                <h3 style={{ margin: '0 0 6px', fontSize: '1.25rem' }}>Asistente Lumi</h3>
+                <p style={{ margin: 0, fontSize: '0.88rem' }}>Plática guiada por escrito o dictado de voz</p>
               </div>
-              <h3 style={{ margin: '0 0 6px', fontSize: '1.25rem' }}>Asistente Lumi</h3>
-              <p style={{ margin: 0, fontSize: '0.88rem' }}>Plática guiada por escrito o dictado de voz</p>
-            </div>
-          </button>
+            </button>
+          </Tooltip>
         </div>
 
         {/* Bento Item 2: Emotion Check-in (Span 6) */}

@@ -7,37 +7,42 @@ interface PlaylistOption {
   name: string;
   emoji: string;
   desc: string;
-  spotifyUri: string;
+  source: 'spotify' | 'youtube';
+  uri: string;
 }
 
 const LOFI_PLAYLISTS: PlaylistOption[] = [
   {
     id: 'chill',
-    name: 'Lo-Fi Chill & Calma',
-    emoji: '☕',
-    desc: 'Beats suaves y tranquilos para reducir la ansiedad.',
-    spotifyUri: 'playlist/37i9dQZF1DX8Ueb1SEZ331'
+    name: 'Lo-Fi Girl (En Vivo)',
+    emoji: '📻',
+    desc: 'Radio 24/7 de Youtube: Beats suaves para relajarse o estudiar.',
+    source: 'youtube',
+    uri: 'jfKfPfyJRdk'
+  },
+  {
+    id: 'synth',
+    name: 'Synthwave / Retrowave (En Vivo)',
+    emoji: '🌌',
+    desc: 'Radio 24/7 de Youtube: Beats electrónicos para concentrarse.',
+    source: 'youtube',
+    uri: '4xDzrUhVKcg'
   },
   {
     id: 'study',
-    name: 'Lo-Fi Estudio & Concentración',
+    name: 'Lo-Fi Estudio & Enfoque',
     emoji: '📚',
-    desc: 'Música ideal para hacer tareas, leer o trabajar en el aula.',
-    spotifyUri: 'playlist/37i9dQZF1DX8NTLI2TtZa6'
+    desc: 'Playlist de Spotify para hacer tareas o leer.',
+    source: 'spotify',
+    uri: 'playlist/37i9dQZF1DX8NTLI2TtZa6'
   },
   {
     id: 'rain',
-    name: 'Lo-Fi Lluvia & Naturaleza',
+    name: 'Lo-Fi Lluvia & Piano',
     emoji: '🌧️',
-    desc: 'Sonidos de lluvia suave y piano relajante.',
-    spotifyUri: 'playlist/37i9dQZF1DX4PP3382R8m0'
-  },
-  {
-    id: 'sleep',
-    name: 'Lo-Fi Suave para Dormir',
-    emoji: '🌙',
-    desc: 'Melodías lentas para descansar y conciliar el sueño.',
-    spotifyUri: 'playlist/37i9dQZF1DWWQR0aw33xSX'
+    desc: 'Sonidos de lluvia suave y piano en Spotify.',
+    source: 'spotify',
+    uri: 'playlist/37i9dQZF1DX4PP3382R8m0'
   }
 ];
 
@@ -92,18 +97,30 @@ export const LofiPlayer: React.FC = () => {
         ℹ️ Reproduciendo: <strong>{selectedPlaylist.name}</strong> — {selectedPlaylist.desc}
       </div>
 
-      {/* Embedded Player */}
+      {/* Embedded Player (Hybrid Spotify / YouTube) */}
       <div style={{ borderRadius: '16px', overflow: 'hidden', boxShadow: '0 8px 24px rgba(0,0,0,0.1)' }}>
-        <iframe
-          src={`https://open.spotify.com/embed/${selectedPlaylist.spotifyUri}?utm_source=generator&theme=0`}
-          width="100%"
-          height="152"
-          frameBorder="0"
-          allow="autoplay; clipboard-write; encrypted-media; fullscreen; picture-in-picture"
-          loading="lazy"
-          title={`Reproductor Spotify - ${selectedPlaylist.name}`}
-          style={{ borderRadius: '16px', border: 'none' }}
-        />
+        {selectedPlaylist.source === 'spotify' ? (
+          <iframe
+            src={`https://open.spotify.com/embed/${selectedPlaylist.uri}?utm_source=generator&theme=0`}
+            width="100%"
+            height="152"
+            frameBorder="0"
+            allow="autoplay; clipboard-write; encrypted-media; fullscreen; picture-in-picture"
+            loading="lazy"
+            title={`Reproductor Spotify - ${selectedPlaylist.name}`}
+            style={{ borderRadius: '16px', border: 'none' }}
+          />
+        ) : (
+          <div style={{ position: 'relative', paddingBottom: '56.25%', height: 0, overflow: 'hidden', borderRadius: '16px' }}>
+            <iframe
+              style={{ position: 'absolute', top: 0, left: 0, width: '100%', height: '100%', border: 'none' }}
+              src={`https://www.youtube.com/embed/${selectedPlaylist.uri}?autoplay=1&mute=0&controls=1&loop=1&playlist=${selectedPlaylist.uri}&origin=${window.location.origin}`}
+              allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture"
+              allowFullScreen
+              title={`Canal de YouTube - ${selectedPlaylist.name}`}
+            />
+          </div>
+        )}
       </div>
     </Card>
   );

@@ -259,48 +259,84 @@ const GoogleScholarWidget: React.FC = () => {
         <span style={{ fontSize: '0.85rem', fontWeight: 600, color: 'var(--text-muted)', display: 'block', marginBottom: '8px' }}>
           Consultas rápidas para Educadores y Psicólogos:
         </span>
-        <div style={{ display: 'flex', flexWrap: 'wrap', gap: '8px' }}>
+        <div style={{
+          display: 'flex',
+          gap: '8px',
+          overflowX: 'auto',
+          paddingBottom: '8px',
+          WebkitOverflowScrolling: 'touch',
+          scrollbarWidth: 'none', // Firefox
+          msOverflowStyle: 'none'  // IE and Edge
+        }} className="scholar-carousel">
+          <style>{`.scholar-carousel::-webkit-scrollbar { display: none; }`}</style>
+
           <button
             onClick={() => handleQuickSearch('terapia de juego en psicologia infantil')}
             style={{
               backgroundColor: 'var(--bg-secondary)',
-              border: 'none',
-              padding: '6px 12px',
-              borderRadius: '16px',
+              border: '1px solid var(--primary-color)',
+              padding: '8px 14px',
+              borderRadius: '20px',
               fontSize: '0.85rem',
               cursor: 'pointer',
-              color: 'var(--text-main)'
+              color: 'var(--text-main)',
+              whiteSpace: 'nowrap',
+              fontWeight: 600,
+              transition: 'transform 0.2s'
             }}
           >
-            Terapia de Juego 🧸
+            🧸 Terapia de Juego
           </button>
           <button
             onClick={() => handleQuickSearch('intervencion orientadora escolar acoso acoso escolar')}
             style={{
               backgroundColor: 'var(--bg-secondary)',
-              border: 'none',
-              padding: '6px 12px',
-              borderRadius: '16px',
+              border: '1px solid var(--primary-color)',
+              padding: '8px 14px',
+              borderRadius: '20px',
               fontSize: '0.85rem',
               cursor: 'pointer',
-              color: 'var(--text-main)'
+              color: 'var(--text-main)',
+              whiteSpace: 'nowrap',
+              fontWeight: 600,
+              transition: 'transform 0.2s'
             }}
           >
-            Orientación Escolar 🏫
+            🏫 Orientación Escolar
           </button>
           <button
             onClick={() => handleQuickSearch('desarrollo socioemocional prescolar y primaria')}
             style={{
               backgroundColor: 'var(--bg-secondary)',
-              border: 'none',
-              padding: '6px 12px',
-              borderRadius: '16px',
+              border: '1px solid var(--primary-color)',
+              padding: '8px 14px',
+              borderRadius: '20px',
               fontSize: '0.85rem',
               cursor: 'pointer',
-              color: 'var(--text-main)'
+              color: 'var(--text-main)',
+              whiteSpace: 'nowrap',
+              fontWeight: 600,
+              transition: 'transform 0.2s'
             }}
           >
-            Desarrollo Socioemocional 🧠
+            🧠 Desarrollo Infantil
+          </button>
+          <button
+            onClick={() => handleQuickSearch('tecnicas de respiracion para ansiedad infantil escolar')}
+            style={{
+              backgroundColor: 'var(--bg-secondary)',
+              border: '1px solid var(--primary-color)',
+              padding: '8px 14px',
+              borderRadius: '20px',
+              fontSize: '0.85rem',
+              cursor: 'pointer',
+              color: 'var(--text-main)',
+              whiteSpace: 'nowrap',
+              fontWeight: 600,
+              transition: 'transform 0.2s'
+            }}
+          >
+            🌬️ Ansiedad Infantil
           </button>
         </div>
       </div>
