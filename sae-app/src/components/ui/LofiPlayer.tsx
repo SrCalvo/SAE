@@ -16,14 +16,14 @@ const LOFI_PLAYLISTS: PlaylistOption[] = [
     name: 'Lo-Fi Chill & Calma',
     emoji: '☕',
     desc: 'Beats suaves y tranquilos para reducir la ansiedad.',
-    spotifyUri: 'playlist/0vvXs1P192A9M29147oM22'
+    spotifyUri: 'playlist/37i9dQZF1DX8Ueb1SEZ331'
   },
   {
     id: 'study',
     name: 'Lo-Fi Estudio & Concentración',
     emoji: '📚',
     desc: 'Música ideal para hacer tareas, leer o trabajar en el aula.',
-    spotifyUri: 'playlist/37i9dQZF1DX8Ueb1SEZ331'
+    spotifyUri: 'playlist/37i9dQZF1DX8NTLI2TtZa6'
   },
   {
     id: 'rain',
@@ -51,11 +51,11 @@ export const LofiPlayer: React.FC = () => {
         <h3 style={{ margin: 0 }}>Música Lo-Fi Relajante</h3>
       </div>
       <p style={{ fontSize: '0.9rem', marginBottom: '15px' }}>
-        Elige el tipo de música Lo-Fi que mejor se adapte a lo que necesitas hacer hoy:
+        Elige la música ambiente que mejor se adapte a tu actividad:
       </p>
 
       {/* Playlist Selector Buttons */}
-      <div style={{ display: 'grid', gridTemplateColumns: '1fr 1fr', gap: '10px', marginBottom: '20px' }}>
+      <div style={{ display: 'grid', gridTemplateColumns: '1fr 1fr', gap: '10px', marginBottom: '18px' }}>
         {LOFI_PLAYLISTS.map((pl) => {
           const isSelected = selectedPlaylist.id === pl.id;
           return (
@@ -71,14 +71,15 @@ export const LofiPlayer: React.FC = () => {
                 textAlign: 'left',
                 cursor: 'pointer',
                 fontWeight: 600,
-                fontSize: '0.9rem',
-                transition: 'all 0.2s ease',
+                fontSize: '0.88rem',
+                transition: 'all 0.25s cubic-bezier(0.34, 1.56, 0.64, 1)',
+                transform: isSelected ? 'scale(1.02)' : 'scale(1)',
                 display: 'flex',
                 alignItems: 'center',
                 gap: '8px'
               }}
             >
-              <span style={{ fontSize: '1.4rem' }}>{pl.emoji}</span>
+              <span style={{ fontSize: '1.3rem' }}>{pl.emoji}</span>
               <div>
                 <div style={{ lineHeight: 1.2 }}>{pl.name}</div>
               </div>
@@ -92,16 +93,16 @@ export const LofiPlayer: React.FC = () => {
       </div>
 
       {/* Embedded Player */}
-      <div style={{ borderRadius: '12px', overflow: 'hidden' }}>
+      <div style={{ borderRadius: '16px', overflow: 'hidden', boxShadow: '0 8px 24px rgba(0,0,0,0.1)' }}>
         <iframe
-          src={`https://open.spotify.com/embed/${selectedPlaylist.spotifyUri}?utm_source=generator`}
+          src={`https://open.spotify.com/embed/${selectedPlaylist.spotifyUri}?utm_source=generator&theme=0`}
           width="100%"
           height="152"
           frameBorder="0"
           allow="autoplay; clipboard-write; encrypted-media; fullscreen; picture-in-picture"
           loading="lazy"
           title={`Reproductor Spotify - ${selectedPlaylist.name}`}
-          style={{ borderRadius: '12px', border: 'none' }}
+          style={{ borderRadius: '16px', border: 'none' }}
         />
       </div>
     </Card>
