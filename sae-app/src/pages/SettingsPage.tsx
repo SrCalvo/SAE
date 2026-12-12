@@ -65,7 +65,7 @@ const SettingsPage: React.FC = () => {
               padding: '12px', borderRadius: 'var(--radius-card)', cursor: 'pointer', fontWeight: 700
             }}
           >
-            👧 Niña (Bienvenida)
+            Niña (Bienvenida)
           </button>
           <button
             type="button"
@@ -77,7 +77,7 @@ const SettingsPage: React.FC = () => {
               padding: '12px', borderRadius: 'var(--radius-card)', cursor: 'pointer', fontWeight: 700
             }}
           >
-            👦 Niño (Bienvenido)
+            Niño (Bienvenido)
           </button>
           <button
             type="button"
@@ -89,7 +89,7 @@ const SettingsPage: React.FC = () => {
               padding: '12px', borderRadius: 'var(--radius-card)', cursor: 'pointer', fontWeight: 700
             }}
           >
-            🌟 Amigo / Neutro
+            Amigo / Neutro
           </button>
         </div>
       </div>
@@ -98,14 +98,14 @@ const SettingsPage: React.FC = () => {
       <div style={{ marginBottom: '30px' }}>
         <h3 style={{ borderBottom: '2px solid var(--bg-secondary)', paddingBottom: '10px', marginBottom: '15px' }}>🎨 Temas de Color (8 Paletas)</h3>
         <div style={{ display: 'grid', gridTemplateColumns: 'repeat(4, 1fr)', gap: '12px' }}>
-          <ColorPreviewBtn bg="#4DB6AC" label="Menta 🌿" sel={state.theme === 'theme-menta'} onClick={() => updateState({ theme: 'theme-menta' })} />
-          <ColorPreviewBtn bg="#B39DDB" label="Lavanda 🪻" sel={state.theme === 'theme-lavanda'} onClick={() => updateState({ theme: 'theme-lavanda' })} />
-          <ColorPreviewBtn bg="#FFAB91" label="Atardecer 🌅" sel={state.theme === 'theme-atardecer'} onClick={() => updateState({ theme: 'theme-atardecer' })} />
-          <ColorPreviewBtn bg="#81C784" label="Bosque 🌲" sel={state.theme === 'theme-bosque'} onClick={() => updateState({ theme: 'theme-bosque' })} />
-          <ColorPreviewBtn bg="#9FA8DA" label="Noche 🌌" sel={state.theme === 'theme-noche'} onClick={() => updateState({ theme: 'theme-noche' })} />
-          <ColorPreviewBtn bg="#F48FB1" label="Sakura 🌸" sel={state.theme === 'theme-sakura'} onClick={() => updateState({ theme: 'theme-sakura' })} />
-          <ColorPreviewBtn bg="#4DD0E1" label="Océano 🌊" sel={state.theme === 'theme-oceano'} onClick={() => updateState({ theme: 'theme-oceano' })} />
-          <ColorPreviewBtn bg="#FBC02D" label="Sol Dorado ☀️" sel={state.theme === 'theme-sol'} onClick={() => updateState({ theme: 'theme-sol' })} />
+          <ColorPreviewBtn bg="#4DB6AC" label="Menta" sel={state.theme === 'theme-menta'} onClick={() => updateState({ theme: 'theme-menta' })} />
+          <ColorPreviewBtn bg="#B39DDB" label="Lavanda" sel={state.theme === 'theme-lavanda'} onClick={() => updateState({ theme: 'theme-lavanda' })} />
+          <ColorPreviewBtn bg="#FFAB91" label="Atardecer" sel={state.theme === 'theme-atardecer'} onClick={() => updateState({ theme: 'theme-atardecer' })} />
+          <ColorPreviewBtn bg="#81C784" label="Bosque" sel={state.theme === 'theme-bosque'} onClick={() => updateState({ theme: 'theme-bosque' })} />
+          <ColorPreviewBtn bg="#9FA8DA" label="Noche" sel={state.theme === 'theme-noche'} onClick={() => updateState({ theme: 'theme-noche' })} />
+          <ColorPreviewBtn bg="#F48FB1" label="Sakura" sel={state.theme === 'theme-sakura'} onClick={() => updateState({ theme: 'theme-sakura' })} />
+          <ColorPreviewBtn bg="#4DD0E1" label="Océano" sel={state.theme === 'theme-oceano'} onClick={() => updateState({ theme: 'theme-oceano' })} />
+          <ColorPreviewBtn bg="#FBC02D" label="Sol" sel={state.theme === 'theme-sol'} onClick={() => updateState({ theme: 'theme-sol' })} />
         </div>
       </div>
 
@@ -113,11 +113,11 @@ const SettingsPage: React.FC = () => {
       <div style={{ marginBottom: '30px' }}>
         <h3 style={{ borderBottom: '2px solid var(--bg-secondary)', paddingBottom: '10px', marginBottom: '15px' }}>🌓 Modos de Pantalla (5 Modos)</h3>
         <div style={{ display: 'grid', gridTemplateColumns: 'repeat(auto-fit, minmax(130px, 1fr))', gap: '10px' }}>
-          <SelectBtn text="Claro ☀️" sel={state.mode === 'light' && !state.highContrast} onClick={() => updateState({ mode: 'light', highContrast: false })} />
-          <SelectBtn text="Oscuro 🌙" sel={state.mode === 'dark-mode' && !state.highContrast} onClick={() => updateState({ mode: 'dark-mode', highContrast: false })} />
-          <SelectBtn text="Sepia 📜" sel={state.mode === 'sepia-mode'} onClick={() => updateState({ mode: 'sepia-mode', highContrast: false })} />
-          <SelectBtn text="OLED 🖤" sel={state.mode === 'oled-mode'} onClick={() => updateState({ mode: 'oled-mode', highContrast: false })} />
-          <SelectBtn text="Contraste 🔲" sel={state.mode === 'contrast-mode' || state.highContrast} onClick={() => updateState({ mode: 'contrast-mode', highContrast: true })} />
+          <SelectBtn text="Claro" sel={state.mode === 'light' && !state.highContrast} onClick={() => updateState({ mode: 'light', highContrast: false })} />
+          <SelectBtn text="Oscuro" sel={state.mode === 'dark-mode' && !state.highContrast} onClick={() => updateState({ mode: 'dark-mode', highContrast: false })} />
+          <SelectBtn text="Sepia" sel={state.mode === 'sepia-mode'} onClick={() => updateState({ mode: 'sepia-mode', highContrast: false })} />
+          <SelectBtn text="OLED" sel={state.mode === 'oled-mode'} onClick={() => updateState({ mode: 'oled-mode', highContrast: false })} />
+          <SelectBtn text="Contraste" sel={state.mode === 'contrast-mode' || state.highContrast} onClick={() => updateState({ mode: 'contrast-mode', highContrast: true })} />
         </div>
       </div>
 
@@ -125,11 +125,11 @@ const SettingsPage: React.FC = () => {
       <div style={{ marginBottom: '30px' }}>
         <h3 style={{ borderBottom: '2px solid var(--bg-secondary)', paddingBottom: '10px', marginBottom: '15px' }}>🖼️ Estilos de Tarjetas (5 Estilos)</h3>
         <div style={{ display: 'grid', gridTemplateColumns: 'repeat(auto-fit, minmax(120px, 1fr))', gap: '10px' }}>
-          <SelectBtn text="Suave ☁️" sel={state.card === 'card-suave'} onClick={() => updateState({ card: 'card-suave' })} />
-          <SelectBtn text="Compacto 📦" sel={state.card === 'card-compacto'} onClick={() => updateState({ card: 'card-compacto' })} />
-          <SelectBtn text="Ilustrado 🎨" sel={state.card === 'card-ilustrado'} onClick={() => updateState({ card: 'card-ilustrado' })} />
-          <SelectBtn text="Cristal 🧊" sel={state.card === 'card-glass'} onClick={() => updateState({ card: 'card-glass' })} />
-          <SelectBtn text="Neón 💡" sel={state.card === 'card-neon'} onClick={() => updateState({ card: 'card-neon' })} />
+          <SelectBtn text="Suave" sel={state.card === 'card-suave'} onClick={() => updateState({ card: 'card-suave' })} />
+          <SelectBtn text="Compacto" sel={state.card === 'card-compacto'} onClick={() => updateState({ card: 'card-compacto' })} />
+          <SelectBtn text="Ilustrado" sel={state.card === 'card-ilustrado'} onClick={() => updateState({ card: 'card-ilustrado' })} />
+          <SelectBtn text="Cristal" sel={state.card === 'card-glass'} onClick={() => updateState({ card: 'card-glass' })} />
+          <SelectBtn text="Neón" sel={state.card === 'card-neon'} onClick={() => updateState({ card: 'card-neon' })} />
         </div>
       </div>
 
@@ -137,11 +137,11 @@ const SettingsPage: React.FC = () => {
       <div style={{ marginBottom: '30px' }}>
         <h3 style={{ borderBottom: '2px solid var(--bg-secondary)', paddingBottom: '10px', marginBottom: '15px' }}>✨ Estilos de Fondo</h3>
         <div style={{ display: 'grid', gridTemplateColumns: 'repeat(auto-fit, minmax(120px, 1fr))', gap: '10px' }}>
-          <SelectBtn text="Limpio ⚪" sel={state.bg === 'bg-limpio'} onClick={() => updateState({ bg: 'bg-limpio' })} />
-          <SelectBtn text="Formas 🎨" sel={state.bg === 'bg-formas'} onClick={() => updateState({ bg: 'bg-formas' })} />
-          <SelectBtn text="Degradado 🌄" sel={state.bg === 'bg-ilustrado'} onClick={() => updateState({ bg: 'bg-ilustrado' })} />
-          <SelectBtn text="Aurora 🌌" sel={state.bg === 'bg-aurora'} onClick={() => updateState({ bg: 'bg-aurora' })} />
-          <SelectBtn text="Ondas 🌊" sel={state.bg === 'bg-ondas'} onClick={() => updateState({ bg: 'bg-ondas' })} />
+          <SelectBtn text="Limpio" sel={state.bg === 'bg-limpio'} onClick={() => updateState({ bg: 'bg-limpio' })} />
+          <SelectBtn text="Formas" sel={state.bg === 'bg-formas'} onClick={() => updateState({ bg: 'bg-formas' })} />
+          <SelectBtn text="Degradado" sel={state.bg === 'bg-ilustrado'} onClick={() => updateState({ bg: 'bg-ilustrado' })} />
+          <SelectBtn text="Aurora" sel={state.bg === 'bg-aurora'} onClick={() => updateState({ bg: 'bg-aurora' })} />
+          <SelectBtn text="Ondas" sel={state.bg === 'bg-ondas'} onClick={() => updateState({ bg: 'bg-ondas' })} />
         </div>
       </div>
 
@@ -149,9 +149,9 @@ const SettingsPage: React.FC = () => {
       <div style={{ marginBottom: '30px' }}>
         <h3 style={{ borderBottom: '2px solid var(--bg-secondary)', paddingBottom: '10px', marginBottom: '15px' }}>🌸 Caída de Pétalos de Sakura</h3>
         <div className="grid-3">
-          <SelectBtn text="Abundante 🌸🌸" sel={state.sakuraDensity === 'high' && state.sakuraEnabled} onClick={() => updateState({ sakuraEnabled: true, sakuraDensity: 'high' })} />
-          <SelectBtn text="Normal 🌸" sel={state.sakuraDensity === 'normal' && state.sakuraEnabled} onClick={() => updateState({ sakuraEnabled: true, sakuraDensity: 'normal' })} />
-          <SelectBtn text="Desactivado 🚫" sel={state.sakuraDensity === 'none' || !state.sakuraEnabled} onClick={() => updateState({ sakuraEnabled: false, sakuraDensity: 'none' })} />
+          <SelectBtn text="Abundante" sel={state.sakuraDensity === 'high' && state.sakuraEnabled} onClick={() => updateState({ sakuraEnabled: true, sakuraDensity: 'high' })} />
+          <SelectBtn text="Normal" sel={state.sakuraDensity === 'normal' && state.sakuraEnabled} onClick={() => updateState({ sakuraEnabled: true, sakuraDensity: 'normal' })} />
+          <SelectBtn text="Desactivado" sel={state.sakuraDensity === 'none' || !state.sakuraEnabled} onClick={() => updateState({ sakuraEnabled: false, sakuraDensity: 'none' })} />
         </div>
       </div>
 
@@ -159,9 +159,9 @@ const SettingsPage: React.FC = () => {
       <div style={{ marginBottom: '30px' }}>
         <h3 style={{ borderBottom: '2px solid var(--bg-secondary)', paddingBottom: '10px', marginBottom: '15px' }}>🔘 Estilo de Botoneras</h3>
         <div className="grid-3">
-          <SelectBtn text="Cápsula 💊" sel={state.buttonStyle === 'btn-pill'} onClick={() => updateState({ buttonStyle: 'btn-pill' })} />
-          <SelectBtn text="Redondeado 🟢" sel={state.buttonStyle === 'btn-rounded'} onClick={() => updateState({ buttonStyle: 'btn-rounded' })} />
-          <SelectBtn text="Cuadrado ⬛" sel={state.buttonStyle === 'btn-square'} onClick={() => updateState({ buttonStyle: 'btn-square' })} />
+          <SelectBtn text="Cápsula" sel={state.buttonStyle === 'btn-pill'} onClick={() => updateState({ buttonStyle: 'btn-pill' })} />
+          <SelectBtn text="Redondeado" sel={state.buttonStyle === 'btn-rounded'} onClick={() => updateState({ buttonStyle: 'btn-rounded' })} />
+          <SelectBtn text="Cuadrado" sel={state.buttonStyle === 'btn-square'} onClick={() => updateState({ buttonStyle: 'btn-square' })} />
         </div>
       </div>
 
@@ -189,7 +189,7 @@ const SettingsPage: React.FC = () => {
                   fontFamily: 'inherit'
                 }}
               >
-                <option value="">✨ Detección Automática (Mejor Voz Femenina)</option>
+                <option value="">Detección Automática (Mejor Voz)</option>
                 {availableVoices.map((v) => (
                   <option key={v.name} value={v.name}>
                     {v.name} ({v.lang})
@@ -207,9 +207,9 @@ const SettingsPage: React.FC = () => {
           Velocidad de reproducción de la voz:
         </span>
         <div className="grid-3">
-          <SelectBtn text="Lento 🐢" sel={state.voiceSpeed === 'slow'} onClick={() => updateState({ voiceSpeed: 'slow' })} />
-          <SelectBtn text="Normal 💬" sel={state.voiceSpeed === 'normal'} onClick={() => updateState({ voiceSpeed: 'normal' })} />
-          <SelectBtn text="Rápido ⚡" sel={state.voiceSpeed === 'fast'} onClick={() => updateState({ voiceSpeed: 'fast' })} />
+          <SelectBtn text="Lento" sel={state.voiceSpeed === 'slow'} onClick={() => updateState({ voiceSpeed: 'slow' })} />
+          <SelectBtn text="Normal" sel={state.voiceSpeed === 'normal'} onClick={() => updateState({ voiceSpeed: 'normal' })} />
+          <SelectBtn text="Rápido" sel={state.voiceSpeed === 'fast'} onClick={() => updateState({ voiceSpeed: 'fast' })} />
         </div>
       </div>
 

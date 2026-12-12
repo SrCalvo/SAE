@@ -35,7 +35,7 @@ const AgeSelectPage: React.FC = () => {
         {/* Alias Input */}
         <div style={{ textAlign: 'left', marginBottom: '24px', marginTop: '15px' }}>
           <label style={{ display: 'block', marginBottom: '8px', fontWeight: 600 }}>
-            1. ¿Cómo te gustaría llamarte aquí? (Escribe o dicta por voz)
+            1. ¿Cómo te gustaría llamarte aquí?
           </label>
           <div style={{ display: 'flex', gap: '10px', alignItems: 'center' }}>
             <input
@@ -62,7 +62,7 @@ const AgeSelectPage: React.FC = () => {
         {/* Gender Selection */}
         <div style={{ textAlign: 'left', marginBottom: '24px' }}>
           <label style={{ display: 'block', marginBottom: '10px', fontWeight: 600 }}>
-            2. ¿Eres Niña o Niño? (Para adaptar el lenguaje de Lumi)
+            2. ¿Eres Niña o Niño?
           </label>
           <div className="grid-3" style={{ gap: '10px', margin: 0 }}>
             <button
@@ -84,7 +84,7 @@ const AgeSelectPage: React.FC = () => {
                 transition: 'all var(--transition)'
               }}
             >
-              👧 Niña
+              Niña
             </button>
             <button
               type="button"
@@ -105,7 +105,7 @@ const AgeSelectPage: React.FC = () => {
                 transition: 'all var(--transition)'
               }}
             >
-              👦 Niño
+              Niño
             </button>
             <button
               type="button"
@@ -126,7 +126,7 @@ const AgeSelectPage: React.FC = () => {
                 transition: 'all var(--transition)'
               }}
             >
-              🌟 Amigo / Neutro
+              Neutro
             </button>
           </div>
         </div>

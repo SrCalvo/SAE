@@ -90,16 +90,16 @@ export const speakFemaleText = (
     utterance.voice = voice;
   }
 
-  // Pitch: 1.35 gives a warm, sweet, young female tone for Lumi
-  utterance.pitch = 1.35;
+  // Pitch: 1.05 natural, clear female tone (avoid artificial/robotic chipmunk effect)
+  utterance.pitch = 1.05;
 
   // Rate: Speed control
   if (speed === 'slow') {
-    utterance.rate = 0.78;
+    utterance.rate = 0.85;
   } else if (speed === 'fast') {
-    utterance.rate = 1.20;
+    utterance.rate = 1.15;
   } else {
-    utterance.rate = 0.95; // Relaxed friendly pace
+    utterance.rate = 1.0; // Natural pace
   }
 
   if (onEnd) {

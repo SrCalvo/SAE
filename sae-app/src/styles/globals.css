@@ -55,6 +55,17 @@ body.high-contrast {
     --primary-text: #000000 !important;
 }
 
+body.font-dyslexic * {
+    font-family: 'Atkinson Hyperlegible', sans-serif !important;
+    letter-spacing: 0.05em !important;
+    word-spacing: 0.1em !important;
+    line-height: 1.8 !important;
+}
+
+body.text-large {
+    --font-base: 18px; /* 112.5% scale for accessibility */
+}
+
 /* Utils */
 .text-center { text-align: center; }
 .mt-4 { margin-top: 1rem; }
