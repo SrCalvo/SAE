@@ -65,11 +65,11 @@ body.theme-noche {
 body.dark-mode {
     --bg-primary: #12161A;
     --bg-secondary: #1E262E;
-    --surface: #25303B;
+    --surface: #222C38;
     --primary-color: #4DB6AC;
-    --text-main: #F0F4F8;
+    --text-main: #F1F5F9;
     --text-muted: #94A3B8;
-    --shadow-soft: 0 8px 24px rgba(0,0,0,0.35);
+    --shadow-soft: 0 8px 24px rgba(0,0,0,0.45);
     --primary-text: #FFFFFF;
 }
 body.dark-mode.theme-lavanda {
@@ -85,17 +85,33 @@ body.dark-mode.theme-noche {
     --primary-color: #7986CB;
 }
 
+body.dark-mode textarea,
+body.dark-mode input,
+body.dark-mode select {
+    background-color: #1A222B !important;
+    color: #F1F5F9 !important;
+    border-color: rgba(255, 255, 255, 0.15) !important;
+}
+
 /* Text Size Prefs */
 body.text-large {
     --font-base: 20px;
 }
 
 /* Font Family Prefs (Dyslexic / Accessible typography) */
-body.font-dyslexic {
+body.font-dyslexic,
+body.font-dyslexic h1,
+body.font-dyslexic h2,
+body.font-dyslexic h3,
+body.font-dyslexic h4,
+body.font-dyslexic p,
+body.font-dyslexic button,
+body.font-dyslexic input,
+body.font-dyslexic textarea {
     font-family: 'Atkinson Hyperlegible', 'Verdana', sans-serif !important;
-    letter-spacing: 0.04em;
-    word-spacing: 0.08em;
-    line-height: 1.75;
+    letter-spacing: 0.05em !important;
+    word-spacing: 0.1em !important;
+    line-height: 1.8 !important;
 }
 
 /* Motion Reduce Pref */
