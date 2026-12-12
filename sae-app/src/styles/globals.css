@@ -20,7 +20,7 @@ body {
     padding-bottom: 80px;
 }
 
-h1, h2, h3 {
+h1, h2, h3, h4 {
     font-family: 'Montserrat', sans-serif;
     color: var(--text-main);
     margin-bottom: 15px;
@@ -29,6 +29,30 @@ h1, h2, h3 {
 p {
     margin-bottom: 15px;
     color: var(--text-muted);
+}
+
+/* Button Styles */
+body.btn-pill button,
+body.btn-pill .btn {
+    border-radius: 28px !important;
+}
+body.btn-rounded button,
+body.btn-rounded .btn {
+    border-radius: 16px !important;
+}
+body.btn-square button,
+body.btn-square .btn {
+    border-radius: 8px !important;
+}
+
+/* High Contrast Mode */
+body.high-contrast {
+    --bg-primary: #000000 !important;
+    --surface: #111111 !important;
+    --text-main: #FFFFFF !important;
+    --text-muted: #FFD700 !important;
+    --primary-color: #00FFFF !important;
+    --primary-text: #000000 !important;
 }
 
 /* Utils */
@@ -79,6 +103,48 @@ p {
 .bento-card:hover {
     transform: translateY(-2px);
     box-shadow: 0 8px 24px rgba(0,0,0,0.08);
+}
+
+/* Specific Bento Card Styling for Light & Dark Mode */
+.bento-card-chat {
+    background: linear-gradient(135deg, rgba(232, 245, 243, 0.9) 0%, rgba(255, 255, 255, 0.95) 100%);
+    border: 2px solid #4DB6AC;
+}
+.bento-card-emotions {
+    background: linear-gradient(135deg, rgba(244, 240, 252, 0.9) 0%, rgba(255, 255, 255, 0.95) 100%);
+    border: 2px solid #B39DDB;
+}
+.bento-card-activities {
+    background: linear-gradient(135deg, rgba(255, 240, 230, 0.95) 0%, rgba(255, 255, 255, 0.95) 100%);
+    border: 2px solid #FFAB91;
+}
+.bento-card-reflection {
+    background: linear-gradient(135deg, rgba(255, 248, 225, 0.95) 0%, rgba(255, 255, 255, 0.95) 100%);
+    border: 2px solid #FFE082;
+}
+
+/* Dark Mode Card Background & Text Overrides */
+body.dark-mode .bento-card-chat {
+    background: linear-gradient(135deg, rgba(77, 182, 172, 0.22) 0%, #1E293B 100%) !important;
+    border: 2px solid #4DB6AC !important;
+}
+body.dark-mode .bento-card-emotions {
+    background: linear-gradient(135deg, rgba(179, 157, 219, 0.22) 0%, #1E293B 100%) !important;
+    border: 2px solid #B39DDB !important;
+}
+body.dark-mode .bento-card-activities {
+    background: linear-gradient(135deg, rgba(255, 171, 145, 0.22) 0%, #1E293B 100%) !important;
+    border: 2px solid #FFAB91 !important;
+}
+body.dark-mode .bento-card-reflection {
+    background: linear-gradient(135deg, rgba(255, 224, 130, 0.22) 0%, #1E293B 100%) !important;
+    border: 2px solid #FFE082 !important;
+}
+
+body.dark-mode .bento-card h3,
+body.dark-mode .bento-card h4,
+body.dark-mode .bento-card p {
+    color: #F8FAFC !important;
 }
 
 /* Stream Chat UI Kit Enhancements */

@@ -10,6 +10,8 @@ type MotionStyle = 'motion-normal' | 'motion-reduced';
 type VoiceSpeed = 'normal' | 'slow' | 'fast';
 type AgeGroup = 'none' | '3-6' | '7-11' | '12-15';
 type Gender = 'girl' | 'boy' | 'neutral';
+type ButtonStyle = 'btn-pill' | 'btn-rounded' | 'btn-square';
+type SakuraDensity = 'high' | 'normal' | 'none';
 
 export interface CheckInContextData {
   emotion: string;
@@ -27,6 +29,9 @@ interface AppState {
   font: FontFamily;
   motion: MotionStyle;
   sakuraEnabled: boolean;
+  sakuraDensity: SakuraDensity;
+  buttonStyle: ButtonStyle;
+  highContrast: boolean;
   voiceSpeed: VoiceSpeed;
   autoReadVoice: boolean;
   selectedVoiceName: string;
@@ -53,6 +58,9 @@ const defaultState: AppState = {
   font: 'font-poppins',
   motion: 'motion-normal',
   sakuraEnabled: true,
+  sakuraDensity: 'normal',
+  buttonStyle: 'btn-pill',
+  highContrast: false,
   voiceSpeed: 'normal',
   autoReadVoice: false,
   selectedVoiceName: '',
@@ -85,7 +93,8 @@ export const AppProvider: React.FC<{ children: React.ReactNode }> = ({ children 
     localStorage.setItem('sae-prefs', JSON.stringify(visualPrefs));
 
     // Apply classes to body
-    document.body.className = `${state.theme} ${state.mode} ${state.card} ${state.bg} ${state.text} ${state.font} ${state.motion}`;
+    const contrastClass = state.highContrast ? 'high-contrast' : '';
+    document.body.className = `${state.theme} ${state.mode} ${state.card} ${state.bg} ${state.text} ${state.font} ${state.buttonStyle} ${state.motion} ${contrastClass}`;
   }, [state]);
 
   const updateState = (updates: Partial<AppState>) => {

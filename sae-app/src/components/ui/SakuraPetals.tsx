@@ -28,12 +28,12 @@ export const SakuraPetals: React.FC<SakuraPetalsProps> = ({ enabled = true, paus
   const { state } = useAppContext();
 
   const isMotionReduced = state.motion === 'motion-reduced';
-  const shouldRender = enabled && state.sakuraEnabled && !paused && !isMotionReduced;
+  const isDensityNone = state.sakuraDensity === 'none';
+  const shouldRender = enabled && state.sakuraEnabled && !paused && !isMotionReduced && !isDensityNone;
 
   useEffect(() => {
     if (!shouldRender) return;
 
-    // Check system prefers-reduced-motion
     if (window.matchMedia('(prefers-reduced-motion: reduce)').matches) {
       return;
     }
@@ -48,23 +48,24 @@ export const SakuraPetals: React.FC<SakuraPetalsProps> = ({ enabled = true, paus
     let width = (canvas.width = window.innerWidth);
     let height = (canvas.height = window.innerHeight);
 
-    // Particle count: 15 for mobile, 30 for desktop
-    const particleCount = width < 600 ? 15 : 30;
+    // Density calculation
+    let baseCount = state.sakuraDensity === 'high' ? 45 : 25;
+    const particleCount = width < 600 ? Math.floor(baseCount * 0.6) : baseCount;
 
     const createPetal = (isInitial = false): Petal => {
-      const size = Math.random() * 6 + 6; // 6px to 12px
+      const size = Math.random() * 6 + 6;
       return {
         x: Math.random() * width,
         y: isInitial ? Math.random() * height : -20,
         size,
-        speedY: Math.random() * 0.8 + 0.5, // 0.5 to 1.3 px/frame
+        speedY: Math.random() * 0.8 + 0.5,
         speedX: Math.random() * 0.4 - 0.2,
         angle: Math.random() * Math.PI * 2,
         angularSpeed: (Math.random() - 0.5) * 0.02,
         swayAmplitude: Math.random() * 1.5 + 0.5,
         swaySpeed: Math.random() * 0.02 + 0.01,
         swayPhase: Math.random() * Math.PI * 2,
-        opacity: Math.random() * 0.4 + 0.4, // 0.4 to 0.8
+        opacity: Math.random() * 0.4 + 0.4,
         color: PETAL_COLORS[Math.floor(Math.random() * PETAL_COLORS.length)],
       };
     };
@@ -79,7 +80,6 @@ export const SakuraPetals: React.FC<SakuraPetalsProps> = ({ enabled = true, paus
       ctx.fillStyle = p.color;
 
       ctx.beginPath();
-      // Draw organic petal path
       ctx.moveTo(0, 0);
       ctx.bezierCurveTo(-p.size / 2, -p.size, -p.size, -p.size * 1.5, 0, -p.size * 2);
       ctx.bezierCurveTo(p.size, -p.size * 1.5, p.size / 2, -p.size, 0, 0);
@@ -101,14 +101,11 @@ export const SakuraPetals: React.FC<SakuraPetalsProps> = ({ enabled = true, paus
 
       for (let i = 0; i < petals.length; i++) {
         const p = petals[i];
-
-        // Update physics
         p.swayPhase += p.swaySpeed;
         p.x += Math.sin(p.swayPhase) * p.swayAmplitude + p.speedX;
         p.y += p.speedY;
         p.angle += p.angularSpeed;
 
-        // Reset if off screen
         if (p.y > height + 20 || p.x < -20 || p.x > width + 20) {
           petals[i] = createPetal(false);
         }
@@ -139,7 +136,7 @@ export const SakuraPetals: React.FC<SakuraPetalsProps> = ({ enabled = true, paus
       window.removeEventListener('resize', handleResize);
       document.removeEventListener('visibilitychange', handleVisibilityChange);
     };
-  }, [shouldRender]);
+  }, [shouldRender, state.sakuraDensity]);
 
   if (!shouldRender) return null;
 
@@ -153,7 +150,7 @@ export const SakuraPetals: React.FC<SakuraPetalsProps> = ({ enabled = true, paus
         width: '100vw',
         height: '100vh',
         pointerEvents: 'none',
-        zIndex: 1, // Behind main content
+        zIndex: 1,
       }}
     />
   );

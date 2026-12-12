@@ -157,25 +157,37 @@ const SettingsPage: React.FC = () => {
         </div>
       </div>
 
-      {/* Sakura Effect Toggle */}
+      {/* Sakura Petals Density */}
       <div style={{ marginBottom: '30px' }}>
-        <h3 style={{ borderBottom: '2px solid var(--bg-secondary)', paddingBottom: '10px', marginBottom: '15px' }}>🌸 Efectos de Fondo</h3>
-        <div className="grid-2">
-          <SelectBtn text="Lluvia de Sakura 🌸" sel={state.sakuraEnabled} onClick={() => updateState({ sakuraEnabled: true })} />
-          <SelectBtn text="Sin Pétalos 🚫" sel={!state.sakuraEnabled} onClick={() => updateState({ sakuraEnabled: false })} />
+        <h3 style={{ borderBottom: '2px solid var(--bg-secondary)', paddingBottom: '10px', marginBottom: '15px' }}>🌸 Caída de Pétalos de Sakura</h3>
+        <div className="grid-3">
+          <SelectBtn text="Abundante 🌸🌸" sel={state.sakuraDensity === 'high' && state.sakuraEnabled} onClick={() => updateState({ sakuraEnabled: true, sakuraDensity: 'high' })} />
+          <SelectBtn text="Normal 🌸" sel={state.sakuraDensity === 'normal' && state.sakuraEnabled} onClick={() => updateState({ sakuraEnabled: true, sakuraDensity: 'normal' })} />
+          <SelectBtn text="Desactivado 🚫" sel={state.sakuraDensity === 'none' || !state.sakuraEnabled} onClick={() => updateState({ sakuraEnabled: false, sakuraDensity: 'none' })} />
+        </div>
+      </div>
+
+      {/* Button Styles */}
+      <div style={{ marginBottom: '30px' }}>
+        <h3 style={{ borderBottom: '2px solid var(--bg-secondary)', paddingBottom: '10px', marginBottom: '15px' }}>🔘 Estilo de Botones</h3>
+        <div className="grid-3">
+          <SelectBtn text="Cápsula 💊" sel={state.buttonStyle === 'btn-pill'} onClick={() => updateState({ buttonStyle: 'btn-pill' })} />
+          <SelectBtn text="Redondeado 🟢" sel={state.buttonStyle === 'btn-rounded'} onClick={() => updateState({ buttonStyle: 'btn-rounded' })} />
+          <SelectBtn text="Cuadrado ⬛" sel={state.buttonStyle === 'btn-square'} onClick={() => updateState({ buttonStyle: 'btn-square' })} />
         </div>
       </div>
 
       {/* Mode */}
       <div style={{ marginBottom: '30px' }}>
-        <h3 style={{ borderBottom: '2px solid var(--bg-secondary)', paddingBottom: '10px', marginBottom: '15px' }}>🌓 Modo de Pantalla</h3>
+        <h3 style={{ borderBottom: '2px solid var(--bg-secondary)', paddingBottom: '10px', marginBottom: '15px' }}>🌓 Modo de Pantalla & Contraste</h3>
         <div className="grid-2">
           <button
-            onClick={() => updateState({ mode: 'light' })}
+            type="button"
+            onClick={() => updateState({ mode: 'light', highContrast: false })}
             style={{
-              backgroundColor: state.mode === 'light' ? 'var(--primary-color)' : 'var(--bg-secondary)',
-              color: state.mode === 'light' ? 'var(--primary-text)' : 'var(--text-main)',
-              border: `2px solid ${state.mode === 'light' ? 'var(--primary-text)' : 'transparent'}`,
+              backgroundColor: state.mode === 'light' && !state.highContrast ? 'var(--primary-color)' : 'var(--bg-secondary)',
+              color: state.mode === 'light' && !state.highContrast ? 'var(--primary-text)' : 'var(--text-main)',
+              border: `2px solid ${state.mode === 'light' && !state.highContrast ? 'var(--primary-text)' : 'transparent'}`,
               padding: '15px', borderRadius: 'var(--radius-card)', cursor: 'pointer', fontWeight: 600,
               display: 'flex', alignItems: 'center', justifyContent: 'center', gap: '8px'
             }}
@@ -183,11 +195,12 @@ const SettingsPage: React.FC = () => {
             <SunIcon size={20} /> Modo Claro
           </button>
           <button
-            onClick={() => updateState({ mode: 'dark-mode' })}
+            type="button"
+            onClick={() => updateState({ mode: 'dark-mode', highContrast: false })}
             style={{
-              backgroundColor: state.mode === 'dark-mode' ? 'var(--primary-color)' : 'var(--bg-secondary)',
-              color: state.mode === 'dark-mode' ? 'var(--primary-text)' : 'var(--text-main)',
-              border: `2px solid ${state.mode === 'dark-mode' ? 'var(--primary-text)' : 'transparent'}`,
+              backgroundColor: state.mode === 'dark-mode' && !state.highContrast ? 'var(--primary-color)' : 'var(--bg-secondary)',
+              color: state.mode === 'dark-mode' && !state.highContrast ? 'var(--primary-text)' : 'var(--text-main)',
+              border: `2px solid ${state.mode === 'dark-mode' && !state.highContrast ? 'var(--primary-text)' : 'transparent'}`,
               padding: '15px', borderRadius: 'var(--radius-card)', cursor: 'pointer', fontWeight: 600,
               display: 'flex', alignItems: 'center', justifyContent: 'center', gap: '8px'
             }}
@@ -257,6 +270,7 @@ const SettingsPage: React.FC = () => {
 
 const ColorBtn = ({ bg, label, sel, onClick }: any) => (
   <button
+    type="button"
     onClick={onClick}
     title={label}
     style={{
@@ -273,6 +287,7 @@ const ColorBtn = ({ bg, label, sel, onClick }: any) => (
 
 const SelectBtn = ({ text, sel, onClick }: any) => (
   <button
+    type="button"
     onClick={onClick}
     style={{
       backgroundColor: sel ? 'var(--primary-color)' : 'var(--bg-secondary)',
